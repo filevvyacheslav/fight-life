@@ -1321,6 +1321,12 @@
       }
 
       $form[0].reset();
+      $form.find('.js-phone-mask').each(function () {
+        var $phone = $(this);
+        if ($phone.prop('inputmask')) {
+          $phone.val('');
+        }
+      });
       $form.find('.js-modal-field').removeClass('is-focused is-filled is-error');
       $form.find('.js-modal-error').removeClass('is-visible').text('');
       $form.find('.js-modal-success').removeClass('is-visible').text('');
@@ -1341,12 +1347,37 @@
       });
     }
 
+    // Ленивая инициализация маски телефона (один раз при первом открытии модального окна или фокусе),
+    // чтобы до открытия модалки на #order-phone не висел обработчик paste с preventDefault() (PageSpeed Insights 100)
+    function ensurePhoneMask($scope) {
+      if (!$.fn.inputmask || !$scope || !$scope.length) {
+        return;
+      }
+
+      var $targets = $scope.filter('.js-phone-mask').add($scope.find('.js-phone-mask'));
+      $targets.each(function () {
+        var $phone = $(this);
+        if (!$phone.prop('inputmask')) {
+          $phone.inputmask({
+            mask: '+49 9999 999 999',
+            placeholder: '_',
+            inputmode: 'tel',
+            showMaskOnHover: false,
+            showMaskOnFocus: true,
+            clearMaskOnLostFocus: true,
+            clearIncomplete: false
+          });
+        }
+      });
+    }
+
     function openModal($modal, $trigger) {
       if (!$modal || !$modal.length) {
         return;
       }
 
       $lastTrigger = $trigger || null;
+      ensurePhoneMask($modal);
       resetModalForm($modal);
       lockBodyScroll();
 
@@ -1354,21 +1385,6 @@
         $modal.find('.js-modal-input').first().trigger('focus');
       });
     }
-
-    // Инициализация маски телефона через jQuery-плагин jquery.inputmask
-    $modals.find('.js-phone-mask').each(function () {
-      var $phone = $(this);
-      if ($.fn.inputmask) {
-        $phone.inputmask({
-          mask: '+49 9999 999 999',
-          placeholder: '_',
-          showMaskOnHover: false,
-          showMaskOnFocus: true,
-          clearMaskOnLostFocus: true,
-          clearIncomplete: false
-        });
-      }
-    });
 
     // Плавающие лейблы: клик по всей обёртке поля, фокус, ввод и потеря фокуса
     $modals.on('click', '.js-modal-field', function (event) {
@@ -1378,7 +1394,11 @@
     });
 
     $modals.on('focus', '.js-modal-input', function () {
-      $(this).closest('.js-modal-field').addClass('is-focused');
+      var $input = $(this);
+      if ($input.hasClass('js-phone-mask')) {
+        ensurePhoneMask($input);
+      }
+      $input.closest('.js-modal-field').addClass('is-focused');
     });
 
     $modals.on('blur', '.js-modal-input', function () {
@@ -1456,6 +1476,12 @@
 
       // Для WordPress: здесь выполняется $.ajax() на admin-ajax.php (или интеграция с CF7 / WPForms)
       $form[0].reset();
+      $form.find('.js-phone-mask').each(function () {
+        var $phone = $(this);
+        if ($phone.prop('inputmask')) {
+          $phone.val('');
+        }
+      });
       $form.find('.js-modal-field').removeClass('is-focused is-filled is-error');
       $success.text('Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet.').addClass('is-visible');
     });
