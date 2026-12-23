@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Блок 11: Портфолио / Интерактивная карта проектов (PORTFOLIOSEITE „FIGHT LIFE“)
+   Реализация на Leaflet + Leaflet.markercluster (тёмная тема, кластеризация).
+   Вёрстка маркеров, кластеров и всплывающей плашки полностью готова под
+   последующее подключение Google Maps API в WordPress.
+   ========================================================================== */
+
+.portfolio__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  margin-bottom: var(--gap-block-content);
+}
+
+.portfolio__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+.portfolio__subtitle {
+  max-width: 1060px;
+  color: var(--color-white);
+}
+
+/* Контейнер карты: 100% рабочей области контейнера, скругление 4px */
+.portfolio__map-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #343332;
+}
+
+.portfolio__map {
+  width: 100%;
+  height: 600px;
+  background-color: #343332;
+  font-family: var(--font-base);
+}
+
+/* Тёмная стилизация тайлов OpenStreetMap под базовый тон #343332 */
+.portfolio__map .leaflet-tile-pane {
+  filter: grayscale(100%) invert(100%) contrast(0.55) brightness(0.78) sepia(4%);
+}
+
+/* Стилизация кнопок масштабирования Leaflet под тёмную тему */
+.portfolio__map .leaflet-control-zoom {
+  border: 1px solid var(--color-dark);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio__map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  background-color: var(--color-gray-dark);
+  color: var(--color-white);
+  border-bottom-color: var(--color-dark);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.portfolio__map .leaflet-control-zoom a:hover,
+.portfolio__map .leaflet-control-zoom a:focus-visible {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.portfolio__map .leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--color-gray);
+  font-size: 11px;
+}
+
+.portfolio__map .leaflet-control-attribution a {
+  color: var(--color-gray-light);
+}
+
+/* --------------------------------------------------------------------------
+   Кастомный маркер (красный пин)
+   Размер: 40px (ПК) / 30px (планшет и мобильный)
+   -------------------------------------------------------------------------- */
+
+.portfolio-marker {
+  background: transparent;
+  border: none;
+}
+
+.portfolio-marker__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-base);
+  transform-origin: center bottom;
+}
+
+.portfolio-marker:hover .portfolio-marker__img,
+.portfolio-marker.is-active .portfolio-marker__img {
+  transform: scale(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   Кластер маркеров (Leaflet.markercluster)
+   Красный (#FF0000, hover #CA0000) с белой жирной цифрой количества точек
+   -------------------------------------------------------------------------- */
+
+.portfolio-cluster {
+  background: transparent;
+  border: none;
+}
+
+.portfolio-cluster__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-base);
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 0 0 6px rgba(255, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.55);
+  transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.portfolio-cluster:hover .portfolio-cluster__badge {
+  background-color: var(--color-red-hover);
+  transform: scale(1.08);
+  box-shadow: 0 0 0 8px rgba(202, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Всплывающая плашка (попап / балун)
+   Сброс стандартного оформления Leaflet + фирменная белая карточка:
+   - Ширина: 380px (ПК) / 272px (планшет и мобильный)
+   - Скосы (чистый CSS, скругление 4px): 24px сверху слева, 16px снизу справа
+   - Внутренний отступ: 24px по кругу на всех устройствах
+   - Кнопка закрытия (×): снаружи справа сверху
+   - Треугольник-указатель: снизу по центру (40px ПК / 30px планшет и мобильный)
+   -------------------------------------------------------------------------- */
+
+.portfolio-leaflet-popup .leaflet-popup-content-wrapper {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.portfolio-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+  line-height: normal;
+}
+
+.portfolio-leaflet-popup .leaflet-popup-tip-container,
+.portfolio-leaflet-popup .leaflet-popup-close-button {
+  display: none;
+}
+
+.portfolio-popup {
+  position: relative;
+  width: 380px;
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.5));
+}
+
+/* Кнопка закрытия снаружи справа сверху от белой плашки */
+.portfolio-popup__close {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.portfolio-popup__close:hover,
+.portfolio-popup__close:focus-visible {
+  color: var(--color-red);
+}
+
+.portfolio-popup__close-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Белая карточка со скосом 24x24px сверху слева и 16x16px снизу справа (чистый CSS, r=4px) */
+.portfolio-popup__card {
+  padding: 24px;
+  background-color: var(--color-white);
+  border-radius: 0 4px 0 4px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.81px, #000 15.56px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    25px 25px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.81px, #000 15.56px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    25px 25px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Фото объекта: 100% ширины, пропорция 3:2, скосы 16x16px (.chamfer-both) */
+.portfolio-popup__media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--color-gray-light);
+}
+
+.portfolio-popup__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Текстовая часть плашки: отступ от фото 16px, между заголовком и описанием 8px */
+.portfolio-popup__body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.portfolio__map .portfolio-popup__title {
+  margin: 0;
+  color: var(--color-dark);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.portfolio__map .portfolio-popup__desc {
+  margin: 0;
+  color: var(--color-dark);
+  overflow-wrap: break-word;
+}
+
+/* Нижний треугольник-указатель (40px ПК / 30px планшет и мобильный) */
+.portfolio-popup__pointer {
+  display: block;
+  width: 40px;
+  height: 17px;
+  margin: -1px auto 0;
+  color: var(--color-white);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Планшет и мобильный (до 1199px)
+   Высота карты 500px, плашка 272px, треугольник-указатель 30px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .portfolio__head {
+    gap: 8px;
+  }
+
+  .portfolio__map {
+    height: 500px;
+  }
+
+  .portfolio-cluster__badge {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .portfolio-popup {
+    width: 272px;
+  }
+
+  .portfolio-popup__close {
+    left: calc(100% + 8px);
+  }
+
+  .portfolio-popup__pointer {
+    width: 30px;
+    height: 13px;
+  }
+}
+
+/* Узкие экраны (320px — 359px): компактный отступ крестика, чтобы плашка + крестик легко помещались */
+@media (max-width: 359px) {
+  .portfolio-popup__close {
+    left: calc(100% + 4px);
+  }
+}

@@ -1,100 +1,1861 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fight Life — 40 % Rabatt</title>
-  <meta name="description" content="Fight Life: Sichern Sie sich 40 % Rabatt auf ausgewählte Sportartikel.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIGHT LIFE — Kampfsportausrüstung, MMA, Boxen &amp; Gym-Ausstattung</title>
+  <meta name="description" content="FIGHT LIFE — Professionelle Ausrüstung für Kampfsport, MMA, Boxen und schlüsselfertige Gym-Ausstattung.">
+  <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
+
+  <!-- Предзагрузка локальных шрифтов WOFF2 и главного LCP-изображения -->
+  <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/orbitron-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fight-life-hero-slide-1.webp" as="image" fetchpriority="high">
+
+  <!-- Стили сторонних библиотек (Swiper для слайдеров, Leaflet + MarkerCluster для карты) -->
+  <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/plugins/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/plugins/leaflet-markercluster/MarkerCluster.css">
+
+  <!-- Стили проекта -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/categories.css">
+  <link rel="stylesheet" href="assets/css/promo-banner.css">
+  <link rel="stylesheet" href="assets/css/about-video.css">
+  <link rel="stylesheet" href="assets/css/advantages.css">
+  <link rel="stylesheet" href="assets/css/steps.css">
+  <link rel="stylesheet" href="assets/css/team.css">
+  <link rel="stylesheet" href="assets/css/clients.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/faq.css">
+  <link rel="stylesheet" href="assets/css/seo-block.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
 </head>
 <body>
-  <main class="page-blocks">
-    <div class="page-scene">
-      <div class="page-scene__content">
-    <section class="offer" aria-labelledby="offer-title">
-      <div class="offer__stage">
-        <div class="offer__copy">
-          <h1 id="offer-title">WIR HABEN JETZT AUF EINIGE ARTIKEL EINEN WAHNSINNS-RABATT VON 40 %!</h1>
-          <p>Stellen Sie noch heute Ihre Anfrage und sichern Sie sich Ihren Rabatt!</p>
-          <button class="cut-button" type="button" data-open-enquiry>ERHALTEN SIE EINEN RABATT</button>
+
+  <!-- ======================================================================
+       БЛОК: Шапка сайта (Header)
+       Для WordPress: выносится в header.php.
+       Верхняя полоса .header__top на планшете/мобильном автоматически
+       становится полноэкранным меню без дублирования HTML-разметки.
+       ====================================================================== -->
+  <header class="header js-header">
+
+    <!-- Верхняя строка (ПК) / Полноэкранное меню (Планшет и Мобильный) -->
+    <div id="site-mobile-menu" class="header__top js-menu-panel">
+      <div class="container header__top-inner">
+
+        <!-- Основная навигация (WP: wp_nav_menu) -->
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <ul class="header-nav__list">
+            <li class="header-nav__item">
+              <a href="#um" class="header-nav__link js-nav-link">Um</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#team" class="header-nav__link js-nav-link">Team</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#portfolio" class="header-nav__link js-nav-link">Portfolio</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#schluesselfertiger-service" class="header-nav__link js-nav-link">Schlüsselfertiger Service</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#faqs" class="header-nav__link js-nav-link">FAQs</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#kontakte" class="header-nav__link js-nav-link">Kontakte</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты, соцсети и переключатель языка -->
+        <div class="header__meta">
+          <a href="tel:+4915256029821" class="header-phone">+49 1525 602 98 21</a>
+
+          <ul class="header-socials" aria-label="Soziale Netzwerke">
+            <li class="header-socials__item">
+              <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Переключатель языка (WP: интеграция с WPML / Polylang) -->
+          <div class="lang-switcher js-lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__btn chamfer-both js-lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Sprache auswählen"
+            >
+              <svg class="lang-switcher__flag js-lang-current-flag" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-flag-de"></use>
+              </svg>
+              <span class="lang-switcher__code js-lang-current-code">DE</span>
+              <svg class="lang-switcher__arrow" width="10" height="10" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <ul class="lang-switcher__dropdown" role="listbox" aria-label="Verfügbare Sprachen">
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="ES"
+                  data-flag="icon-flag-es"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-es"></use>
+                    </svg>
+                    <span>Español</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option is-active js-lang-option"
+                  role="option"
+                  aria-selected="true"
+                  data-lang="DE"
+                  data-flag="icon-flag-de"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-de"></use>
+                    </svg>
+                    <span>Deutsch</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="EN"
+                  data-flag="icon-flag-en"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-en"></use>
+                    </svg>
+                    <span>English</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="FR"
+                  data-flag="icon-flag-fr"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-fr"></use>
+                    </svg>
+                    <span>Français</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="offer__gallery" role="img" aria-label="Schwarze und rote Sportgeräte: Boxsack, Hantelscheibe, Hantel, Medizinball, Laufband und Kraftstation.">
-          <img class="offer__mark" src="assets/brand-mark.svg" alt="" draggable="false">
-          <div class="product product--bag" data-speed="0.92" data-bottom="870"><img src="assets/punching-bag.png" alt="" draggable="false"></div>
-          <div class="product product--plate" data-speed="1.08" data-bottom="335"><img class="spin" src="assets/plate.png" alt="" draggable="false"></div>
-          <div class="product product--dumbbell" data-speed="1.04" data-bottom="820"><img src="assets/dumbbell.png" alt="" draggable="false"></div>
-          <div class="product product--ball" data-speed="0.96" data-bottom="1145"><img class="spin" src="assets/ball.png" alt="" draggable="false"></div>
-          <div class="product product--rack" data-speed="0.98" data-bottom="1660"><img src="assets/power-rack.png" alt="" draggable="false"></div>
-          <div class="product product--treadmill" data-speed="1" data-bottom="1660"><img src="assets/treadmill.png" alt="" draggable="false"></div>
+
+      </div>
+    </div>
+
+    <!-- Нижняя строка (ПК) / Основная шапка (Планшет и Мобильный) -->
+    <div class="header__bottom js-header-bottom">
+      <div class="container header__main">
+
+        <!-- Логотип: на главной странице без ссылки (div).
+             Для WordPress: на внутренних страницах оборачивать в <a href="/"> -->
+        <div class="header-logo">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="header-logo__img"
+            width="140"
+            height="62"
+          >
+        </div>
+
+        <!-- Связка «KATALOG + Поиск» (вплотную, отступ 0px) -->
+        <div class="header__search-group">
+          <a href="#katalog" class="header-catalog chamfer-tl">
+            <svg class="header-catalog__icon" width="20" height="20" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-catalog"></use>
+            </svg>
+            <span>KATALOG</span>
+          </a>
+
+          <!-- Форма поиска (WP: action="/", поле name="s") -->
+          <form class="header-search chamfer-br js-search-form" role="search" action="/" method="get" aria-label="Produktsuche">
+            <label for="header-search-input" class="sr-only">Produkte suchen</label>
+            <input
+              id="header-search-input"
+              type="search"
+              name="s"
+              class="header-search__input js-search-input"
+              placeholder="Suchen..."
+              autocomplete="off"
+            >
+            <button type="submit" class="header-search__submit" aria-label="Suche starten">
+              <svg class="header-search__icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-search"></use>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
+        <div class="header__actions">
+          <a href="#warenkorb" class="header-action" aria-label="Warenkorb, 5 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-cart"></use>
+            </svg>
+            <span class="header-action__label">Warenkorb</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">5</span>
+          </a>
+
+          <a href="#merkliste" class="header-action" aria-label="Merkliste, 72 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-heart"></use>
+            </svg>
+            <span class="header-action__label">Merkliste</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">72</span>
+          </a>
+
+          <a href="#login" class="header-action" aria-label="Login">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-user"></use>
+            </svg>
+            <span class="header-action__label">Login</span>
+          </a>
+        </div>
+
+        <!-- Кнопка открытия/закрытия полноэкранного меню (Планшет и Мобильный) -->
+        <button
+          type="button"
+          class="header-menu-btn chamfer-both js-menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="header-menu-btn__text">MENU</span>
+          <svg class="header-menu-btn__close" width="24" height="24" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+  <!-- /БЛОК: Шапка сайта -->
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ ГЛАВНОЙ СТРАНИЦЫ
+       Секции главной страницы будут добавляться пошагово на следующих этапах
+       ====================================================================== -->
+  <main id="main-content" class="site-main">
+
+    <!-- ====================================================================
+         БЛОК 1: Hero-слайдер (Swiper, автопереключение каждые 6 секунд)
+         Для WordPress:
+         - цикл слайдов (ACF Repeater / Custom Post Type);
+         - <h1> выводится строго в первом слайде (SEO), в остальных — <div class="hero__title title-h1">;
+         - у первого изображения НЕ ставить loading="lazy", оставить fetchpriority="high" (LCP).
+         ==================================================================== -->
+    <section class="hero" aria-label="FIGHT LIFE Highlights">
+      <div class="swiper hero__slider js-swiper js-hero-slider" data-swiper-preset="hero">
+        <div class="swiper-wrapper">
+
+          <!-- Слайд 1 (главный, с H1 и приоритетной загрузкой LCP) -->
+          <div class="swiper-slide hero__slide hero__slide--fighter">
+            <img
+              src="assets/img/fight-life-hero-slide-1.webp"
+              alt="FIGHT LIFE — Professionelle Box- und Kampfsportausrüstung"
+              class="hero__bg"
+              width="2160"
+              height="866"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <div class="hero__overlay" aria-hidden="true"></div>
+            <div class="container hero__content">
+              <div class="hero__text">
+                <h1 class="hero__title title-h1">FIGHT LIFE</h1>
+                <p class="hero__subtitle text-p1">Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios</p>
+              </div>
+              <div class="hero__actions">
+                <a href="#rueckruf" class="btn-primary chamfer-both js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 2 (для WP-цикла: заголовок без дублирования H1) -->
+          <div class="swiper-slide hero__slide">
+            <img
+              src="assets/img/fight-life-hero-slide-2.webp"
+              alt="FIGHT LIFE — Professionelle MMA-Käfige und Oktagone"
+              class="hero__bg"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="hero__overlay" aria-hidden="true"></div>
+            <div class="container hero__content">
+              <div class="hero__text">
+                <div class="hero__title title-h1">MMA CAGES</div>
+                <p class="hero__subtitle text-p1">Individuelle Oktagone und Turnierkäfige nach internationalen Wettkampfstandards für Ihren Club</p>
+              </div>
+              <div class="hero__actions">
+                <a href="#rueckruf" class="btn-primary chamfer-both js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 3 -->
+          <div class="swiper-slide hero__slide">
+            <img
+              src="assets/img/fight-life-hero-slide-3.webp"
+              alt="FIGHT LIFE — Schlüsselfertige Ausstattung für Fitness- und Kampfsportstudios"
+              class="hero__bg"
+              width="1280"
+              height="764"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="hero__overlay" aria-hidden="true"></div>
+            <div class="container hero__content">
+              <div class="hero__text">
+                <div class="hero__title title-h1">GYM SETUP</div>
+                <p class="hero__subtitle text-p1">Schlüsselfertige Konzepte von der 3D-Planung bis zur Montage hochwertiger Trainingsgeräte</p>
+              </div>
+              <div class="hero__actions">
+                <a href="#rueckruf" class="btn-primary chamfer-both js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слайд 4 -->
+          <div class="swiper-slide hero__slide">
+            <img
+              src="assets/img/fight-life-hero-slide-4.webp"
+              alt="FIGHT LIFE — Profi-Ausrüstung für Champions und Teams"
+              class="hero__bg"
+              width="2752"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="hero__overlay" aria-hidden="true"></div>
+            <div class="container hero__content">
+              <div class="hero__text">
+                <div class="hero__title title-h1">PRO TEAMS</div>
+                <p class="hero__subtitle text-p1">Bewährte Markenqualität für Profikämpfer, Trainer und führende Kampfsportakademien in Europa</p>
+              </div>
+              <div class="hero__actions">
+                <a href="#rueckruf" class="btn-primary chamfer-both js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Общая навигация Hero-слайдера (зафиксирована снизу в контейнере) -->
+        <div class="hero-nav">
+          <div class="container hero-nav__inner">
+            <!-- Левый прогрессбар (1px) -->
+            <div class="hero-nav__track hero-nav__track--left js-hero-track-left" aria-hidden="true">
+              <span class="hero-nav__fill js-hero-fill-left"></span>
+            </div>
+
+            <!-- Стрелка «Назад» -->
+            <button type="button" class="hero-nav__arrow hero-nav__arrow--prev js-hero-prev" aria-label="Vorheriger Slide">
+              <svg class="hero-nav__arrow-icon" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+              </svg>
+            </button>
+
+            <!-- Счётчик слайдов (формат 01 /04) -->
+            <div class="hero-nav__counter" aria-live="polite">
+              <span class="hero-nav__current js-hero-current">01</span>
+              <span class="hero-nav__total js-hero-total">/04</span>
+            </div>
+
+            <!-- Стрелка «Вперёд» -->
+            <button type="button" class="hero-nav__arrow hero-nav__arrow--next js-hero-next" aria-label="Nächster Slide">
+              <svg class="hero-nav__arrow-icon" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-arrow-right"></use>
+              </svg>
+            </button>
+
+            <!-- Правый прогрессбар (1px, тянется до правого края контейнера) -->
+            <div class="hero-nav__track hero-nav__track--right js-hero-track-right" aria-hidden="true">
+              <span class="hero-nav__fill js-hero-fill-right"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- /БЛОК 1: Hero-слайдер -->
+
+    <!-- ====================================================================
+         БЛОК 2: Категории каталога (SPORTGERÄTEKATEGORIEN)
+         Для WordPress / WooCommerce:
+         - вывод категорий product_cat в цикле (get_terms / WP_Term_Query);
+         - ссылка карточки ведёт на get_term_link($term).
+         ==================================================================== -->
+    <section id="katalog" class="section categories" aria-labelledby="categories-title">
+      <div class="container">
+        <h2 id="categories-title" class="section__title title-h2">SPORTGERÄTEKATEGORIEN</h2>
+
+        <div class="categories__grid">
+
+          <!-- Категория 1 -->
+          <a href="#kategorie-kampfsport" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-kampfsport.webp"
+                  alt="Kampfsportausrüstung — Boxsack und Ringausstattung"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">KAMPFSPORTAUSRÜSTUNG</span>
+            </span>
+          </a>
+
+          <!-- Категория 2 -->
+          <a href="#kategorie-functional" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-functional.webp"
+                  alt="Funktionelle Trainingsgeräte — Medizinball und Battle Ropes"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FUNKTIONELLE TRAININGSGERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 3 -->
+          <a href="#kategorie-freie-gewichte" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-freie-gewichte.webp"
+                  alt="Freie Gewichte — Kurzhantel-Set im Ständer"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FREIE GEWICHTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 4 -->
+          <a href="#kategorie-street-workout" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-street-workout.webp"
+                  alt="Street-Workout-Geräte — Klimmzugstange und Trainingsgerüst"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">STREET-WORKOUT-GERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 5 -->
+          <a href="#kategorie-fitnesszubehoer" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-fitnesszubehoer.webp"
+                  alt="Fitnesszubehör — Trainingsmatte, Kurzhanteln und Handtuch"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FITNESSZUBEHÖR</span>
+            </span>
+          </a>
+
+          <!-- Категория 6 -->
+          <a href="#kategorie-regale-lager" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-regale-lager.webp"
+                  alt="Regale und Lager — Aufbewahrungssystem für Hanteln und Gewichtsscheiben"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">REGALE UND LAGER</span>
+            </span>
+          </a>
+
+          <!-- Категория 7 -->
+          <a href="#kategorie-kraft-cardio" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-kraft-cardio.webp"
+                  alt="Kraft- und Cardio-Trainingsgeräte — Laufbänder im Studio"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">KRAFT-/CARDIO-TRAININGSGERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 8 -->
+          <a href="#kategorie-andere" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-andere.webp"
+                  alt="Andere Ausstattung — Trainingsraum mit Gummibodenbelag"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">ANDERE</span>
+            </span>
+          </a>
+
         </div>
       </div>
     </section>
-    <section class="about" aria-labelledby="about-title">
-      <div class="about__stage">
-        <div class="about__intro">
-          <div class="about__header">
-            <h2 id="about-title">EIN PAAR WORTE<br>ZU FIGHT LIFE!</h2>
-            <div class="about__paragraphs">
-              <p class="about__paragraph">Wir sind professionelle Hersteller und Lieferanten von Sportgeräten für Fitnessstudios, Kampfsportschulen und Functional-Training-Hallen sowie Outdoor-Trainingsflächen mit über 10 Jahren Erfahrung in der Sportbranche.</p>
-              <p class="about__paragraph" aria-hidden="true">Unsere Spezialisierung liegt in der schlüsselfertigen Realisierung kompletter Fitnessstudios inklusive umfassender technischer Beratung und Planung.</p>
-              <p class="about__paragraph" aria-hidden="true">Wir sind überzeugt, dass eine Sporthalle nicht nur mit professionellen Geräten ausgestattet sein, sondern auch ästhetisch ansprechend wirken sollte.</p>
+    <!-- /БЛОК 2: Категории каталога -->
+
+    <!-- ====================================================================
+         БЛОК 3: Промо-баннер 1 (Скидка 40 %)
+         Переиспользуемый компонент .promo-banner (используется повторно ниже).
+         Для WordPress:
+         - фон .promo-banner__bg легко заменяется через ACF Image (выводится <img> с object-fit: cover);
+         - фото атлета .promo-banner__athlete выводится отдельным <img> (PNG/WebP с прозрачностью).
+         ==================================================================== -->
+    <section class="section promo-banner" aria-labelledby="promo-discount-title">
+      <!-- Слой 1: фоновое изображение всей секции -->
+      <img
+        src="assets/img/fight-life-promo-bg.webp"
+        alt=""
+        class="promo-banner__bg"
+        width="1678"
+        height="937"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      >
+
+      <div class="container promo-banner__inner">
+        <div class="promo-banner__content">
+          <div class="promo-banner__text">
+            <h2 id="promo-discount-title" class="promo-banner__title title-h2">WIR HABEN JETZT AUF EINIGE ARTIKEL EINEN WAHNSINNS-RABATT VON 40&nbsp;%!</h2>
+            <p class="promo-banner__desc text-p2">Stellen Sie noch heute Ihre Anfrage und sichern Sie sich Ihren Rabatt!</p>
+          </div>
+          <div class="promo-banner__actions">
+            <a href="#rabatt-anfrage" class="btn-primary chamfer-both promo-banner__btn js-open-modal" data-modal="order">ERHALTEN SIE EINEN RABATT</a>
+          </div>
+        </div>
+
+        <div class="promo-banner__media">
+          <!-- Слой 2: декоративный SVG-логотип (прозрачность 20%) строго за фото -->
+          <img
+            src="assets/img/fight-life-emblem-watermark.svg"
+            alt=""
+            class="promo-banner__watermark"
+            width="520"
+            height="524"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+          <!-- Слой 3: фотография атлета с гантелями (WebP с альфа-каналом) -->
+          <img
+            src="assets/img/fight-life-promo-athlete.webp"
+            alt="Athlet mit Kurzhanteln — 40 % Rabatt bei FIGHT LIFE"
+            class="promo-banner__athlete"
+            width="1365"
+            height="729"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 3: Промо-баннер 1 -->
+
+    <!-- ====================================================================
+         БЛОК 4 + БЛОК 5: Единая скролл-сцена «О компании» -> «Видеоблок»
+         Управление фазами скролла выполняется через jQuery (initAboutVideoScene):
+         Фаза 1: прокрутка описания с 3 видимых строк до конца (любой объём текста WP);
+         Фаза 2: горизонтальная прокрутка галереи фото (любое кол-во фото WP);
+         Фаза 3: плавная смена блока «О компании» на «Видеоблок».
+         ==================================================================== -->
+    <section id="um" class="section about-scene js-about-scene" aria-labelledby="about-title">
+      <div class="about-scene__sticky js-about-sticky">
+        <div class="about-scene__stage">
+
+          <!-- Слой 1: О компании -->
+          <div class="about-scene__layer about-block js-about-layer">
+            <div class="container">
+              <div class="about-block__head">
+                <h2 id="about-title" class="about-block__title title-h2">EIN PAAR WORTE ZU FIGHT LIFE!</h2>
+
+                <!-- Для WordPress: окно высотой 3 строки, скрипт динамически прокручивает весь текст (любое кол-во абзацев) -->
+                <div class="about-block__desc-wrap js-about-text-wrap">
+                  <div class="about-block__desc-inner js-about-text-inner">
+                    <p class="about-block__desc text-p2">Wir sind professionelle Hersteller und Lieferanten von Sportgeräten für Fitnessstudios, Kampfsportschulen und Functional-Training-Hallen sowie Outdoor-Trainingsflächen mit über 10 Jahren Erfahrung in der Sportbranche.</p>
+                    <p class="about-block__desc text-p2">Unsere Spezialisierung liegt in der schlüsselfertigen Realisierung kompletter Fitnessstudios inklusive umfassender technischer Beratung und Planung.</p>
+                    <p class="about-block__desc text-p2">Wir sind überzeugt, dass eine Sporthalle nicht nur mit professionellen Geräten ausgestattet sein, sondern auch ästhetisch ansprechend wirken sollte.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Горизонтальная фотогалерея (WP: цикл ACF Gallery, любое количество фото) -->
+            <div class="about-gallery js-about-gallery">
+              <div class="about-gallery__track js-about-gallery-track">
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-1.webp"
+                    alt="FIGHT LIFE — Modernes Fitnessstudio mit Kraftgeräten"
+                    class="about-gallery__img"
+                    width="1005"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-2.webp"
+                    alt="FIGHT LIFE — Professioneller MMA-Oktagon im UFC Gym"
+                    class="about-gallery__img"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-3.webp"
+                    alt="FIGHT LIFE — Turnierkäfig für MMA-Meisterschaften"
+                    class="about-gallery__img"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-4.webp"
+                    alt="FIGHT LIFE — Functional-Training-Halle mit Kunstrasen und Battle Ropes"
+                    class="about-gallery__img"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
             </div>
           </div>
-          <div class="about__gallery" aria-label="Unsere realisierten Projekte">
-            <div class="about__track">
-              <img src="assets/project-fitness.png" width="670" height="400" alt="Fitnessstudio mit professionellen Kraftgeräten und rotem Lüftungssystem" draggable="false">
-              <img src="assets/project-ufc.png" width="600" height="400" alt="UFC Gym mit einem Octagon und beleuchtetem Trainingsbereich" draggable="false">
-              <img src="assets/project-arena.png" width="533" height="400" alt="Kampfsportarena mit einem Octagon für Wettkämpfe" draggable="false">
-              <img src="assets/project-functional.png" width="600" height="400" alt="Functional-Training-Halle mit Kunstrasen, Seilen und Kraftgeräten" draggable="false">
+
+          <!-- Слой 2: Видеоблок (TOP TEAM SIBERIA) -->
+          <div class="about-scene__layer video-block js-video-layer">
+            <div class="container">
+              <!-- Для WordPress: укажите ссылку на YouTube embed или MP4 в атрибуте data-video-src -->
+              <div class="video-card js-video-card" data-video-src="">
+                <div class="video-card__frame">
+                  <img
+                    src="assets/img/fight-life-video-poster.webp"
+                    alt="TOP TEAM SIBERIA — Schlüsselfertige Kampfsportakademie von FIGHT LIFE"
+                    class="video-card__poster"
+                    width="1312"
+                    height="734"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="video-card__shade" aria-hidden="true"></div>
+
+                  <button
+                    type="button"
+                    class="video-card__play btn-primary chamfer-both js-video-play"
+                    aria-label="Video abspielen"
+                  >
+                    <svg class="video-card__play-icon" width="32" height="32" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-play"></use>
+                    </svg>
+                  </button>
+
+                  <!-- Контейнер активного видеоплеера -->
+                  <div class="video-card__player js-video-player" aria-hidden="true">
+                    <button
+                      type="button"
+                      class="video-card__close js-video-close"
+                      aria-label="Video schließen"
+                    >
+                      <svg width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-close"></use>
+                      </svg>
+                    </button>
+                    <div class="video-card__embed js-video-mount"></div>
+                  </div>
+                </div>
+
+                <h2 class="video-card__title title-h2">OUR "TURNKEY" MADE PROJECT, THE GREATEST MARTIAL ARTS ACADEMY, "TOP TEAM". MARTIAL ARTS.</h2>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 4 + БЛОК 5 -->
+
+    <!-- ====================================================================
+         БЛОК 6: Преимущества (UNSERE VORTEILE)
+         Для WordPress: вывод карточек из ACF Repeater.
+         SVG-иконки выведены инлайн для прямой CSS/jQuery-анимации контуров
+         (stroke-dashoffset) при появлении в области видимости и при наведении.
+         ==================================================================== -->
+    <section id="vorteile" class="section advantages js-advantages" aria-labelledby="advantages-title">
+      <div class="container">
+        <h2 id="advantages-title" class="section__title title-h2">UNSERE VORTEILE</h2>
+
+        <div class="advantages__grid">
+
+          <!-- Карточка 1: QUALITÄT -->
+          <article class="advantage-card chamfer-both js-advantage-card">
+            <div class="advantage-card__inner chamfer-both">
+              <div class="advantage-card__icon-wrap">
+                <svg class="advantage-card__svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path class="advantage-svg__outline" pathLength="100" d="M20 46.0508C19.216 45.5948 18.304 45.3335 17.3333 45.3335H8C3.58933 45.3335 0 48.9228 0 53.3335V56.0002C0 60.4108 3.58933 64.0002 8 64.0002H20H22.6667V61.3335V50.6668C22.5922 48.6039 22.0358 47.6287 20 46.0508ZM2.66667 56.0002V53.3335C2.66667 50.3922 5.05867 48.0002 8 48.0002H17.3333C18.8053 48.0002 20 49.1975 20 50.6668V61.3335H8C5.05867 61.3335 2.66667 58.9415 2.66667 56.0002Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M41.3333 39.3762C39.9173 38.1068 38.048 37.3335 36 37.3335H28C23.5893 37.3335 20 40.9228 20 45.3335V46.0508V50.6668V61.3335V64.0002H22.6667H41.3333H44V61.3335V45.3335C43.8468 42.7635 43.2803 41.4739 41.3333 39.3762ZM22.6667 45.3335C22.6667 42.3922 25.0587 40.0002 28 40.0002H36C38.9413 40.0002 41.3333 42.3922 41.3333 45.3335V61.3335H22.6667V50.6668V45.3335Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M56 29.3335H49.3333C44.9226 29.3335 41.3333 32.9228 41.3333 37.3335V39.3762V45.3335V61.3335V64.0002H44H56C60.4106 64.0002 64 60.4108 64 56.0002V37.3335C64 32.9228 60.4106 29.3335 56 29.3335ZM61.3333 56.0002C61.3333 58.9415 58.9413 61.3335 56 61.3335H44V45.3335V37.3335C44 34.3922 46.392 32.0002 49.3333 32.0002H56C58.9413 32.0002 61.3333 34.3922 61.3333 37.3335V56.0002Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M1.04265 29.1335L4.02665 31.5629L2.84798 35.1069C2.47998 36.2749 2.89331 37.5522 3.87198 38.2855C4.37331 38.6642 4.97331 38.8615 5.60265 38.8615C6.17331 38.8615 6.72798 38.6935 7.21065 38.3735L10.6933 36.0429L14.24 38.3522C15.2666 39.0189 16.6026 38.9655 17.576 38.2215C18.5493 37.4749 18.9466 36.1895 18.5493 35.0002L17.336 31.5415L20.3066 29.1229C21.232 28.3442 21.576 27.0589 21.16 25.9229C20.744 24.7869 19.656 24.0242 18.4453 24.0242H14.7173L13.376 20.2562C12.9573 19.1309 11.8693 18.3735 10.6666 18.3735C9.46398 18.3735 8.37865 19.1309 7.95198 20.2722L6.61598 24.0215H2.88798C1.67998 24.0215 0.591979 24.7842 0.178645 25.9095C-0.240021 27.0429 0.0986453 28.3282 1.03998 29.1282L1.04265 29.1335ZM2.88798 26.6909H7.55731C8.12265 26.6909 8.62398 26.3362 8.81331 25.8055L10.464 21.1709H10.8693L12.52 25.8055C12.7066 26.3362 13.2106 26.6909 13.776 26.6909H18.4453L18.6053 27.0695L14.9253 30.0695C14.488 30.4242 14.32 31.0135 14.5093 31.5442L16.032 35.8855L15.6906 36.1202L11.408 33.3309C10.9626 33.0402 10.384 33.0429 9.93865 33.3389L5.73065 36.1575C5.69065 36.1842 5.65065 36.1975 5.60265 36.1975L5.38398 35.9282L6.84798 31.5309C7.02131 31.0055 6.85331 30.4242 6.42398 30.0775L2.72531 27.0695L2.89065 26.6962L2.88798 26.6909Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M22.376 18.467L25.36 20.8964L24.1814 24.4404C23.8134 25.6084 24.2267 26.8857 25.2054 27.619C25.7067 27.9977 26.3067 28.195 26.936 28.195C27.5067 28.195 28.0614 28.027 28.544 27.707L32.0267 25.3764L35.5734 27.6857C36.6 28.3524 37.936 28.2964 38.9094 27.555C39.8827 26.8084 40.28 25.523 39.8827 24.3337L38.6694 20.875L41.64 18.4564C42.5654 17.6777 42.9094 16.3924 42.4934 15.2564C42.0774 14.1204 40.9894 13.3577 39.7787 13.3577H36.0507L34.7094 9.5897C34.2907 8.46436 33.2027 7.70703 32 7.70703C30.7974 7.70703 29.712 8.46436 29.2854 9.6057L27.9494 13.355H24.2214C23.0134 13.355 21.9254 14.1177 21.512 15.243C21.0934 16.3764 21.432 17.6617 22.3734 18.4617L22.376 18.467ZM24.2214 16.0244H28.8907C29.456 16.0244 29.9574 15.6697 30.1467 15.139L31.7974 10.5044H32.2027L33.8534 15.139C34.04 15.6697 34.544 16.0244 35.1094 16.0244H39.7787L39.9387 16.403L36.2587 19.403C35.8214 19.7577 35.6534 20.347 35.8427 20.8777L37.3654 25.219L37.024 25.4537L32.7414 22.6644C32.296 22.3737 31.7174 22.379 31.272 22.6724L27.064 25.491C27.024 25.5177 26.984 25.531 26.936 25.531L26.7174 25.2617L28.1814 20.8644C28.3547 20.339 28.1867 19.7577 27.7574 19.411L24.0587 16.403L24.224 16.0297L24.2214 16.0244Z"/>
+                  <path class="advantage-svg__accent" pathLength="100" d="M43.7093 10.7576L46.6933 13.1869L45.5147 16.7309C45.1467 17.8989 45.56 19.1762 46.5413 19.9122C47.04 20.2829 47.6533 20.4856 48.2693 20.4856C48.84 20.4856 49.3947 20.3176 49.8773 19.9976L53.36 17.6669L56.9067 19.9762C57.9333 20.6456 59.272 20.5869 60.2427 19.8456C61.216 19.0989 61.6133 17.8136 61.216 16.6242L60.0027 13.1656L62.9733 10.7469C63.8987 9.96823 64.2427 8.68289 63.8267 7.54689C63.4107 6.41089 62.3227 5.64822 61.112 5.64822H57.384L56.0427 1.88023C55.624 0.754892 54.536 -0.00244141 53.3333 -0.00244141C52.1307 -0.00244141 51.0453 0.754892 50.6187 1.89623L49.2827 5.64556H45.5547C44.3493 5.64556 43.2587 6.40556 42.8453 7.53356C42.4267 8.66422 42.7653 9.95222 43.7067 10.7522L43.7093 10.7576ZM45.5547 8.31489H50.224C50.7893 8.31489 51.2907 7.96022 51.48 7.42956L53.1307 2.79489H53.536L55.1867 7.42956C55.3733 7.96022 55.8773 8.31489 56.4427 8.31489H61.112L61.272 8.69356L57.592 11.6936C57.1547 12.0482 56.9867 12.6376 57.176 13.1682L58.6987 17.5096L58.3573 17.7442L54.0747 14.9549C53.6267 14.6642 53.0507 14.6696 52.6053 14.9629L48.3973 17.7816C48.3573 17.8082 48.3173 17.8216 48.2693 17.8216L48.0507 17.5522L49.5147 13.1549C49.688 12.6296 49.52 12.0482 49.0907 11.7016L45.392 8.69356L45.5573 8.32022L45.5547 8.31489Z"/>
+                </svg>
+              </div>
+              <div class="advantage-card__text">
+                <h3 class="advantage-card__title title-h4">QUALITÄT</h3>
+                <p class="advantage-card__desc text-p4">Da wir mit über 20 qualitätsgeprüften Herstellern zusammenarbeiten, können wir unseren Kunden völlig individuelle Lösungen anbieten</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 2: SERVICE -->
+          <article class="advantage-card chamfer-both js-advantage-card">
+            <div class="advantage-card__inner chamfer-both">
+              <div class="advantage-card__icon-wrap">
+                <svg class="advantage-card__svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path class="advantage-svg__outline" pathLength="100" d="M37.3333 54.6668C37.3333 55.4028 36.736 56.0002 36 56.0002H28C27.264 56.0002 26.6666 55.4028 26.6666 54.6668C26.6666 53.9308 27.264 53.3335 28 53.3335H36C36.736 53.3335 37.3333 53.9308 37.3333 54.6668Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M52 29.3333C51.264 29.3333 50.6667 29.9307 50.6667 30.6667V45.3333H13.3333V44C13.3333 43.264 12.736 42.6667 12 42.6667C11.264 42.6667 10.6667 43.264 10.6667 44V52C10.6667 58.616 16.0507 64 22.6667 64H41.3333C47.9493 64 53.3333 58.616 53.3333 52V30.6667C53.3333 29.9307 52.736 29.3333 52 29.3333ZM41.3333 61.3333H22.6667C17.52 61.3333 13.3333 57.1467 13.3333 52V48H50.6667V52C50.6667 57.1467 46.48 61.3333 41.3333 61.3333ZM12.2747 6C14.416 2.29867 18.3973 0 22.6667 0H32C32.736 0 33.3333 0.597333 33.3333 1.33333C33.3333 2.06933 32.736 2.66667 32 2.66667H22.6667C19.3467 2.66667 16.248 4.456 14.5813 7.33333C14.2107 7.976 13.3867 8.18667 12.76 7.82133C12.1227 7.45067 11.904 6.63733 12.2747 6Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M22.2 41.8375C24.0213 43.0482 26.6667 41.7468 26.6587 39.3975L26.664 21.3388C26.664 16.9388 23.0667 13.3388 18.6667 13.3362H8.00267L8 13.3335C3.58133 13.3335 0 16.9148 0 21.3335V29.3308C0 33.7522 3.58133 37.3335 8 37.3335H15.6587L22.2027 41.8402L22.2 41.8375ZM2.66667 29.3335V21.3362C2.66667 18.3948 5.06133 16.0028 8.00267 16.0028H18.6667C21.608 16.0082 24 18.4002 23.9973 21.3415L23.992 39.4055C23.992 39.4828 23.976 39.5122 23.944 39.5442C23.8907 39.5975 23.8053 39.6322 23.712 39.6428L17.168 35.1362C16.7227 34.8295 16.1947 34.6668 15.656 34.6668H8C5.05867 34.6668 2.66667 32.2748 2.66667 29.3335Z"/>
+                  <path class="advantage-svg__accent" pathLength="100" d="M55.9999 0H45.3333C40.9333 0.00533333 37.3359 3.60533 37.3359 8.00533L37.3413 26.064C37.3359 28.4133 39.9786 29.7147 41.7999 28.504L48.3439 23.9973H56.0026C60.4213 23.9973 64.0026 20.416 64.0026 15.9973V8C63.9999 3.584 60.4186 0 55.9999 0ZM61.3333 15.9973C61.3333 18.9387 58.9413 21.3307 55.9999 21.3307H48.3413C47.7999 21.3307 47.2746 21.4933 46.8293 21.8L40.2613 26.296C40.1919 26.296 40.1066 26.2587 40.0533 26.208C40.0213 26.176 40.0053 26.144 40.0053 26.0613L39.9999 8.00267C39.9999 5.06133 42.3919 2.66933 45.3306 2.66667H55.9946C58.9359 2.66667 61.3279 5.056 61.3279 7.99733V15.9947L61.3333 15.9973Z"/>
+                </svg>
+              </div>
+              <div class="advantage-card__text">
+                <h3 class="advantage-card__title title-h4">SERVICE</h3>
+                <p class="advantage-card__desc text-p4">Wir bieten Ihnen eine professionelle 30-minütige Beratung mit unserem Spezialisten und sind rund um die Uhr für Sie erreichbar. Unsere Mitarbeiter antworten Ihnen umgehend und erstellen Ihnen innerhalb eines Tages ein Angebot</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 3: PREISPOLITIK -->
+          <article class="advantage-card chamfer-both js-advantage-card">
+            <div class="advantage-card__inner chamfer-both">
+              <div class="advantage-card__icon-wrap">
+                <svg class="advantage-card__svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path class="advantage-svg__accent" pathLength="100" d="M62.625 35.75H25.3335V38.5H62.625V35.75Z"/>
+                  <path class="advantage-svg__accent" pathLength="100" d="M62.625 41.75H24.2865V44.5H62.625V41.75Z"/>
+                  <path class="advantage-svg__accent" pathLength="100" d="M54.125 58.5H48.7438C46.3314 58.5 44.3688 56.5374 44.3688 54.125C44.3688 51.7126 46.3314 49.75 48.7438 49.75H54.125C56.5374 49.75 58.5 51.7126 58.5 54.125C58.5 56.5374 56.5374 58.5 54.125 58.5ZM48.7438 52.5C47.8478 52.5 47.1188 53.229 47.1188 54.125C47.1188 55.021 47.8478 55.75 48.7438 55.75H54.125C55.021 55.75 55.75 55.021 55.75 54.125C55.75 53.229 55.021 52.5 54.125 52.5H48.7438Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M58.625 30.2498H24.1791C21.7441 26.9181 17.8085 24.7495 13.3751 24.7495C6 24.7495 0 30.7495 0 38.1246C0 45.4998 6 51.4998 13.3751 51.4998C14.1854 51.4998 14.979 51.4273 15.75 51.2885V58.6248C15.75 61.5885 18.1613 63.9998 21.125 63.9998H58.625C61.5887 63.9998 64 61.5885 64 58.6248V35.6248C64 32.661 61.5887 30.2498 58.625 30.2498ZM2.75 38.1246C2.75 32.2659 7.51638 27.4995 13.3751 27.4995C19.2339 27.4995 24.0002 32.2659 24.0002 38.1246C24.0002 43.9834 19.2339 48.7498 13.3751 48.7498C7.51638 48.7498 2.75 43.9834 2.75 38.1246ZM61.25 58.6248C61.25 60.0721 60.0725 61.2498 58.625 61.2498H21.125C19.6775 61.2498 18.5 60.0721 18.5 58.6248V50.4783C23.3393 48.4633 26.7502 43.6851 26.7502 38.1246C26.7502 36.31 26.3864 34.579 25.7288 32.9998H58.625C60.0725 32.9998 61.25 34.1774 61.25 35.6248V58.6248Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M37.5042 12.0205C36.587 11.6962 35.5755 11.307 35.0286 10.878C34.9688 10.8311 34.9035 10.6407 34.9525 10.3805C34.9763 10.254 35.0861 9.83163 35.4985 9.7075C36.4395 9.42375 37.042 9.89463 37.1071 9.94888C37.3521 10.175 37.6518 10.2902 38.0116 10.2902C38.771 10.2902 39.3866 9.67462 39.3866 8.91525C39.3866 8.51562 39.215 8.15687 38.9427 7.90562L38.9438 7.9045C38.6213 7.60713 38.0512 7.2465 37.3108 7.03862V6.875C37.3108 6.11563 36.6952 5.5 35.9358 5.5C35.1765 5.5 34.5608 6.11563 34.5608 6.875V7.1235C33.3733 7.5395 32.4938 8.578 32.2502 9.871C32.015 11.119 32.4293 12.334 33.3316 13.0416C34.189 13.7142 35.4033 14.1944 36.5878 14.613C37.3352 14.8771 37.411 15.4148 37.343 15.8191C37.2462 16.3948 36.7617 17.017 35.9267 17.0225C34.9725 17.0287 34.7228 16.9897 34.0161 16.5275C33.3806 16.1116 32.5283 16.2899 32.1127 16.9254C31.697 17.5609 31.8751 18.413 32.5106 18.8289C33.2818 19.3335 33.8892 19.5775 34.5608 19.6886V19.8749C34.5608 20.6342 35.1765 21.2499 35.9358 21.2499C36.6952 21.2499 37.3108 20.6342 37.3108 19.8749V19.542C38.8458 19.0094 39.8265 17.6334 40.055 16.2751C40.3731 14.3823 39.3481 12.6723 37.5042 12.0205Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M35.9999 26.7502C43.3749 26.7502 49.375 20.7502 49.375 13.3751C49.375 6 43.375 0 35.9999 0C28.6248 0 22.6248 6 22.6248 13.3751C22.6248 20.7502 28.6249 26.7502 35.9999 26.7502ZM35.9999 2.75C41.8586 2.75 46.625 7.51638 46.625 13.3751C46.625 19.2339 41.8586 24.0002 35.9999 24.0002C30.1411 24.0002 25.3748 19.2339 25.3748 13.3751C25.3748 7.51638 30.1411 2.75 35.9999 2.75Z"/>
+                  <path class="advantage-svg__outline" pathLength="100" d="M14.8795 36.77C13.9622 36.4458 12.9507 36.0565 12.4038 35.6275C12.3441 35.5806 12.2787 35.3903 12.3277 35.13C12.3515 35.0035 12.4613 34.5811 12.8736 34.4569C13.8145 34.1736 14.4116 34.6411 14.4766 34.6954C14.7216 34.9215 15.0268 35.0398 15.3866 35.0398C16.146 35.0398 16.7616 34.4241 16.7616 33.6648C16.7616 33.265 16.5901 32.9064 16.3177 32.6551L16.3187 32.654C15.9962 32.3566 15.4261 31.9961 14.6857 31.7883V31.6245C14.6857 30.8651 14.0701 30.2495 13.3107 30.2495C12.5513 30.2495 11.9357 30.8651 11.9357 31.6245V31.8729C10.7482 32.289 9.86871 33.3275 9.62509 34.6205C9.38996 35.8685 9.80434 37.0835 10.7065 37.7911C11.5638 38.4638 12.7782 38.9439 13.9627 39.3625C14.7101 39.6266 14.7858 40.1643 14.718 40.5686C14.6212 41.1443 14.1367 41.7665 13.3016 41.772C12.348 41.7785 12.0978 41.7394 11.391 41.277C10.7556 40.8615 9.90334 41.0395 9.48759 41.675C9.07184 42.3104 9.24996 43.1626 9.88546 43.5784C10.6567 44.083 11.2641 44.327 11.9357 44.4381V44.6244C11.9357 45.3838 12.5513 45.9994 13.3107 45.9994C14.0701 45.9994 14.6857 45.3838 14.6857 44.6244V44.2915C16.2207 43.7589 17.2015 42.3829 17.4298 41.0246C17.7483 39.1318 16.7233 37.4218 14.8795 36.77Z"/>
+                </svg>
+              </div>
+              <div class="advantage-card__text">
+                <h3 class="advantage-card__title title-h4">PREISPOLITIK</h3>
+                <p class="advantage-card__desc text-p4">Dank unserer breiten Produktpalette können wir für jedes Budget die passende Ausrüstung für unsere Kunden anbieten. Von den einfachsten und kostengünstigsten Lösungen bis hin zu den exklusivsten Premium-Produkten</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 6: Преимущества -->
+
+    <!-- ====================================================================
+         БЛОК 7: 5 шагов сотрудничества (5 SCHRITTE ZUR ZUSAMMENARBEIT MIT FIGHT LIFE)
+         Для WordPress: вывод шагов через ACF Repeater.
+         Иконки выведены инлайн для индивидуальной CSS/jQuery-анимации
+         внутренних элементов при появлении в области видимости и при наведении.
+         ==================================================================== -->
+    <section id="schluesselfertiger-service" class="section steps js-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <h2 id="steps-title" class="section__title title-h2">5 SCHRITTE ZUR ZUSAMMENARBEIT MIT FIGHT LIFE</h2>
+
+        <ol class="steps__list">
+
+          <!-- Шаг 1: Телефон + сообщение -->
+          <li class="steps__item">
+            <span class="steps__badge chamfer-both"><span class="steps__badge-text">SCHRITT </span>1</span>
+            <article class="step-card js-step-card">
+              <div class="step-card__icon">
+                <svg class="step-card__svg step-svg-1" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path class="step-svg-1__phone" d="M50.082 40.6681C49.2257 39.814 48.0655 39.3343 46.856 39.3343C45.6465 39.3343 44.4863 39.814 43.63 40.6681L42.03 42.2801C41.0423 43.2703 39.7515 43.901 38.3634 44.0718C36.9754 44.2425 35.5702 43.9434 34.372 43.2221C28.801 39.8726 24.1368 35.2076 20.788 29.6361C20.0673 28.4382 19.7684 27.0334 19.9392 25.6457C20.1099 24.2581 20.7404 22.9677 21.73 21.9801L23.342 20.3801C24.1962 19.5238 24.6759 18.3637 24.6759 17.1541C24.6759 15.9446 24.1962 14.7845 23.342 13.9281L17.522 8.10814C16.6659 7.25347 15.5057 6.77344 14.296 6.77344C13.0863 6.77344 11.9261 7.25347 11.07 8.10814L7.67 11.5081C6.047 13.121 4.90816 15.1562 4.38254 17.3832C3.85691 19.6101 3.9655 21.9398 4.696 24.1081C7.45045 32.295 12.0627 39.7331 18.1716 45.8399C24.2805 51.9468 31.7202 56.5565 39.908 59.3081C41.1724 59.7314 42.4967 59.9482 43.83 59.9501C45.4434 59.9489 47.0406 59.6288 48.5299 59.0082C50.0192 58.3877 51.3711 57.4789 52.508 56.3341L55.908 52.9341C56.7627 52.0781 57.2427 50.9178 57.2427 49.7081C57.2427 48.4985 56.7627 47.3382 55.908 46.4821L50.082 40.6681ZM54.482 51.5261L51.082 54.9261C49.7323 56.2869 48.0279 57.2417 46.1625 57.6819C44.2971 58.1221 42.3456 58.03 40.53 57.4161C32.6368 54.76 25.4659 50.312 19.5792 44.4209C13.6926 38.5297 9.25014 31.3554 6.6 23.4601C5.98617 21.6449 5.89314 19.6941 6.33148 17.8287C6.76981 15.9633 7.72196 14.258 9.08 12.9061L12.48 9.50614C12.9608 9.02592 13.6125 8.75618 14.292 8.75618C14.9715 8.75618 15.6232 9.02592 16.104 9.50614L21.924 15.3261C22.4032 15.8074 22.6723 16.459 22.6723 17.1381C22.6723 17.8173 22.4032 18.4689 21.924 18.9501L20.312 20.5501C19.0069 21.8531 18.1754 23.5554 17.9499 25.3858C17.7245 27.2162 18.1181 29.0694 19.068 30.6501C22.5873 36.5025 27.4877 41.4028 33.34 44.9221C34.9208 45.8721 36.7739 46.2657 38.6043 46.0402C40.4347 45.8148 42.137 44.9833 43.44 43.6781L45.04 42.0661C45.5208 41.5859 46.1725 41.3162 46.852 41.3162C47.5315 41.3162 48.1832 41.5859 48.664 42.0661L54.484 47.8861C54.9642 48.3669 55.234 49.0186 55.234 49.6981C55.234 50.3777 54.9642 51.0294 54.484 51.5101L54.482 51.5261Z" fill="white"/>
+                  <path class="step-svg-1__bubble" d="M57.342 3H34.658C33.6878 3.00106 32.7577 3.38707 32.0719 4.07328C31.386 4.75949 31.0005 5.68982 31 6.66V21.34C31.0005 22.3102 31.386 23.2405 32.0719 23.9267C32.7577 24.6129 33.6878 24.9989 34.658 25H37V30C37.0001 30.177 37.0472 30.3508 37.1364 30.5036C37.2257 30.6565 37.3539 30.7829 37.508 30.87C37.6577 30.9559 37.8274 31.0007 38 31C38.181 31.0001 38.3587 30.951 38.514 30.858L48.278 25H57.342C58.3122 24.9989 59.2423 24.6129 59.9281 23.9267C60.614 23.2405 60.9995 22.3102 61 21.34V6.66C60.9995 5.68982 60.614 4.75949 59.9281 4.07328C59.2423 3.38707 58.3122 3.00106 57.342 3ZM59 21.34C59 21.7799 58.8254 22.2018 58.5145 22.5131C58.2036 22.8243 57.7819 22.9995 57.342 23H48C47.8189 22.9991 47.641 23.0483 47.486 23.142L39 28.234V24C39 23.7348 38.8946 23.4804 38.7071 23.2929C38.5196 23.1054 38.2652 23 38 23H34.658C34.2181 22.9995 33.7964 22.8243 33.4855 22.5131C33.1746 22.2018 33 21.7799 33 21.34V6.66C33 6.22009 33.1746 5.79816 33.4855 5.48691C33.7964 5.17566 34.2181 5.00053 34.658 5H57.342C57.7819 5.00053 58.2036 5.17566 58.5145 5.48691C58.8254 5.79816 59 6.22009 59 6.66V21.34Z" fill="#FF0000"/>
+                  <path class="step-svg-1__line--1" d="M54 9H38C37.7348 9 37.4804 9.10536 37.2929 9.29289C37.1054 9.48043 37 9.73478 37 10C37 10.2652 37.1054 10.5196 37.2929 10.7071C37.4804 10.8946 37.7348 11 38 11H54C54.2652 11 54.5196 10.8946 54.7071 10.7071C54.8946 10.5196 55 10.2652 55 10C55 9.73478 54.8946 9.48043 54.7071 9.29289C54.5196 9.10536 54.2652 9 54 9Z" fill="#FF0000"/>
+                  <path class="step-svg-1__line--2" d="M46 15H38C37.7348 15 37.4804 15.1054 37.2929 15.2929C37.1054 15.4804 37 15.7348 37 16C37 16.2652 37.1054 16.5196 37.2929 16.7071C37.4804 16.8946 37.7348 17 38 17H46C46.2652 17 46.5196 16.8946 46.7071 16.7071C46.8946 16.5196 47 16.2652 47 16C47 15.7348 46.8946 15.4804 46.7071 15.2929C46.5196 15.1054 46.2652 15 46 15Z" fill="#FF0000"/>
+                </svg>
+              </div>
+              <div class="step-card__content">
+                <h3 class="step-card__title title-h4">ERSTER ANRUF</h3>
+                <p class="step-card__desc text-p4">Wir bieten Ihnen eine kostenlose und professionelle Beratung, die Ihnen hilft, die optimale Lösung für Ihr Fitnessstudio zu finden. Jedes Mitglied unseres Teams verfügt über mindestens fünf Jahre Berufserfahrung im Rechtsbereich. Unser Unternehmen arbeitet nach dem Prinzip der individuellen Betreuung jedes einzelnen Mandanten.</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- Шаг 2: Чек-лист -->
+          <li class="steps__item">
+            <span class="steps__badge chamfer-both"><span class="steps__badge-text">SCHRITT </span>2</span>
+            <article class="step-card js-step-card">
+              <div class="step-card__icon">
+                <svg class="step-card__svg step-svg-2" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path class="step-svg-2__mark step-svg-2__mark--1" d="M7.24433 15.6932C7.57599 16.0442 8.03732 16.2428 8.51994 16.2428H8.52767C9.01299 16.2406 9.47595 16.0376 9.80621 15.6819L18.5749 6.23905C19.2348 5.52869 19.1936 4.41785 18.4832 3.75816C17.7728 3.09835 16.662 3.13966 16.0024 3.85002L8.50859 11.9199L5.23459 8.45628C4.56882 7.75165 3.45763 7.72028 2.75311 8.38641C2.04848 9.05242 2.01724 10.1635 2.68325 10.868L7.24433 15.6932Z" fill="#FF0000"/>
+                  <path class="step-svg-2__mark step-svg-2__mark--2" d="M7.24433 36.7489C7.57599 37.0997 8.03732 37.2985 8.51994 37.2985H8.52767C9.01299 37.2962 9.47595 37.0933 9.80621 36.7375L18.5751 27.2947C19.2348 26.5842 19.1936 25.4735 18.4832 24.8138C17.7726 24.154 16.662 24.1953 16.0024 24.9057L8.50871 32.9755L5.23459 29.5119C4.56882 28.8073 3.45763 28.7759 2.75311 29.4421C2.04848 30.1081 2.01724 31.2192 2.68325 31.9237L7.24433 36.7489Z" fill="white"/>
+                  <path class="step-svg-2__mark step-svg-2__mark--3" d="M10.8908 42.9873C5.98834 42.9873 2 46.9756 2 51.878C2.44693 63.6565 19.3362 63.6533 19.7815 51.8779C19.7814 46.9756 15.793 42.9873 10.8908 42.9873ZM10.8908 57.2579C7.92423 57.2579 5.51086 54.8446 5.51086 51.8781C5.78132 44.7509 16.0012 44.7527 16.2705 51.8782C16.2705 54.8446 13.8571 57.2579 10.8908 57.2579Z" fill="white"/>
+                  <path class="step-svg-2__bar--1" d="M24.9772 8.11487H60.2556C62.5822 8.0285 62.5805 4.68955 60.2556 4.604H24.9772C22.6506 4.69025 22.6523 8.02932 24.9772 8.11487Z" fill="#FF0000"/>
+                  <path class="step-svg-2__bar--2" d="M24.9772 14.9274H48.8468C51.1734 14.841 51.1717 11.5021 48.8468 11.4165H24.9772C22.6506 11.5029 22.6523 14.8419 24.9772 14.9274Z" fill="#FF0000"/>
+                  <path class="step-svg-2__bar--3" d="M60.2556 25.6606H24.9772C22.6506 25.747 22.6523 29.086 24.9772 29.1715H60.2556C62.5822 29.0851 62.5805 25.7461 60.2556 25.6606Z" fill="white"/>
+                  <path class="step-svg-2__bar--4" d="M24.9772 35.9835H48.8468C51.1734 35.8972 51.1717 32.5582 48.8468 32.4727H24.9772C22.6506 32.559 22.6523 35.898 24.9772 35.9835Z" fill="white"/>
+                  <path class="step-svg-2__bar--5" d="M60.2556 46.7163H24.9772C22.6506 46.8027 22.6523 50.1416 24.9772 50.2272H60.2556C62.5822 50.1408 62.5805 46.8019 60.2556 46.7163Z" fill="white"/>
+                  <path class="step-svg-2__bar--6" d="M48.8468 53.5288H24.9772C22.6506 53.6152 22.6523 56.9541 24.9772 57.0397H48.8468C51.1734 56.9533 51.1717 53.6144 48.8468 53.5288Z" fill="white"/>
+                </svg>
+              </div>
+              <div class="step-card__content">
+                <h3 class="step-card__title title-h4">VORBEREITUNG DES OFFIZIELLEN ANGEBOTS</h3>
+                <p class="step-card__desc text-p4">Unsere Manager erstellen Ihnen umgehend drei Angebote für die gewünschte Ausrüstung - eine budgetfreundliche, eine optimale und eine Premium-Variante. Nach Ihrer Auswahl klären wir alle Details, insbesondere die Logistik, und stellen Ihnen den offiziellen Vertrag und die Rechnung aus.</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- Шаг 3: Стопка монет + выкатывающаяся красная монета $ -->
+          <li class="steps__item">
+            <span class="steps__badge chamfer-both"><span class="steps__badge-text">SCHRITT </span>3</span>
+            <article class="step-card js-step-card">
+              <div class="step-card__icon">
+                <svg class="step-card__svg step-svg-3" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Статичная стопка монет -->
+                  <path d="M40.6094 23.6952V13.1953C40.6094 10.2488 38.5082 7.57543 34.6931 5.66789C31.2523 3.94748 26.7154 3 21.918 3C17.1108 3 12.5375 3.94556 9.0405 5.66234C5.14532 7.57486 3 10.25 3 13.1953V44.0078C3 46.9531 5.14532 49.6284 9.0405 51.5408C12.5375 53.2576 17.1108 54.2031 21.918 54.2031C23.8448 54.2031 25.7295 54.0493 27.5384 53.7495L25.5588 50.5973C24.3739 50.734 23.1569 50.8047 21.918 50.8047C17.6819 50.8047 13.5343 49.9611 10.5383 48.4901C7.90734 47.1985 6.39844 45.5648 6.39844 44.0078V39.733C7.16014 40.315 8.04238 40.8553 9.0405 41.3454C12.5375 43.0623 17.1108 44.0078 21.918 44.0078C22.5104 44.0078 23.1028 43.9929 23.6913 43.9639L23.6997 40.5591C23.1093 40.5915 22.5142 40.6094 21.918 40.6094C17.6819 40.6094 13.5343 39.7658 10.5383 38.2948C7.90734 37.0032 6.39844 35.3694 6.39844 33.8125V29.5378C7.16014 30.1198 8.04238 30.6601 9.0405 31.1502C12.5375 32.8669 17.1108 33.8125 21.918 33.8125C23.2299 33.8125 24.5169 33.7422 25.7719 33.6042L28.5134 29.71C26.4431 30.1771 24.2273 30.4141 21.918 30.4141C17.6819 30.4141 13.5343 29.5705 10.5383 28.0995C7.90734 26.8079 6.39844 25.1741 6.39844 23.6172V19.116C7.16014 19.6979 8.04238 20.2382 9.0405 20.7283C12.5375 22.4451 17.1108 23.3906 21.918 23.3906C26.7154 23.3906 31.2523 22.4431 34.6931 20.7227C35.6401 20.2492 36.4811 19.7286 37.2109 19.1683V24.3237L40.6094 23.6952ZM21.918 6.39844C17.6819 6.39844 13.5343 7.24204 10.5383 8.713C7.90734 10.0046 6.39844 11.6384 6.39844 13.1953C6.39844 14.7522 7.90734 16.386 10.5383 17.6776C13.5343 19.1486 17.6819 19.9922 21.918 19.9922C30.9304 19.9922 37.2109 16.4101 37.2109 13.1953C37.2109 9.9805 30.9304 6.39844 21.918 6.39844Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  <!-- Катящаяся красная монета $ -->
+                  <g class="step-svg-3__coin">
+                    <circle cx="42.3" cy="42.3001" r="16.9867" fill="#0B0B0B" stroke="#FF0000" stroke-width="3.42665"/>
+                    <path d="M42.3086 37.2109C43.2455 37.2109 44.0078 37.963 44.0078 38.8875H47.4062C47.4062 36.6821 45.9856 34.8018 44.0078 34.1035V30.4141H40.6094V34.1048C38.6316 34.8062 37.2109 36.6949 37.2109 38.9102C37.2109 41.721 39.4977 44.0078 42.3086 44.0078C43.2455 44.0078 44.0078 44.7701 44.0078 45.707C44.0078 46.644 43.2455 47.4062 42.3086 47.4062C41.3716 47.4062 40.6094 46.644 40.6094 45.707H37.2109C37.2109 47.9222 38.6316 49.811 40.6094 50.5124V54.1805H44.0078V50.5124C45.9856 49.811 47.4062 47.9222 47.4062 45.707C47.4062 42.8962 45.1194 40.6094 42.3086 40.6094C41.3716 40.6094 40.6094 39.8471 40.6094 38.9102C40.6094 37.9732 41.3716 37.2109 42.3086 37.2109Z" fill="#FF0000"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="step-card__content">
+                <h3 class="step-card__title title-h4">ZAHLUNG UND PRODUKTIONSBEGINN</h3>
+                <p class="step-card__desc text-p4">Nächster Schritt nach Vertragsunterzeichnung: Sie leisten eine Anzahlung und die magische Produktion der Fight Life-Fabrik startet!</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- Шаг 4: Грузовик + выезжающие слева линии движения -->
+          <li class="steps__item">
+            <span class="steps__badge chamfer-both"><span class="steps__badge-text">SCHRITT </span>4</span>
+            <article class="step-card js-step-card">
+              <div class="step-card__icon">
+                <svg class="step-card__svg step-svg-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Статичный грузовик -->
+                  <path d="M63.3053 30.6174L59.4281 27.0209C59.1637 26.7757 58.961 26.4716 58.8363 26.1334L55.7915 17.8652C55.356 16.7 54.5758 15.6951 53.5548 14.9846C52.5337 14.274 51.3204 13.8916 50.0765 13.8881H45.4631V12.5939C45.4631 12.0373 45.242 11.5035 44.8484 11.1099C44.4548 10.7163 43.921 10.4952 43.3645 10.4952H15.4836C15.0687 10.4903 14.6683 10.6474 14.3675 10.9331C14.0667 11.2188 13.8891 11.6106 13.8726 12.0251C13.8687 12.2323 13.9062 12.4382 13.9828 12.6308C14.0594 12.8234 14.1737 12.9987 14.3188 13.1467C14.464 13.2946 14.6372 13.4121 14.8283 13.4923C15.0194 13.5725 15.2246 13.6138 15.4318 13.6139H42.3443V27.1447C42.3443 27.7013 42.5654 28.2351 42.959 28.6287C43.3526 29.0222 43.8864 29.2434 44.443 29.2434H57.117L60.8811 32.6309V45.2672H57.4686C57.1288 43.7803 56.2942 42.4527 55.1016 41.5018C53.9089 40.551 52.4288 40.0332 50.9035 40.0332C49.3782 40.0332 47.898 40.551 46.7054 41.5018C45.5127 42.4527 44.6782 43.7803 44.3383 45.2672H33.8375C33.4976 43.7803 32.6631 42.4527 31.4704 41.5018C30.2778 40.551 28.7976 40.0332 27.2723 40.0332C25.747 40.0332 24.2669 40.551 23.0742 41.5018C21.8816 42.4527 21.047 43.7803 20.7072 45.2672H15.4835C15.0686 45.2623 14.6681 45.4195 14.3673 45.7053C14.0665 45.991 13.889 46.3829 13.8726 46.7975C13.8687 47.0047 13.9062 47.2106 13.9828 47.4032C14.0594 47.5957 14.1737 47.7711 14.3188 47.919C14.464 48.0669 14.6372 48.1844 14.8283 48.2646C15.0194 48.3448 15.2246 48.3861 15.4318 48.3861H20.7335C21.0947 49.8472 21.9348 51.1453 23.1199 52.0731C24.3051 53.0009 25.7668 53.5051 27.2719 53.5051C28.777 53.5051 30.2387 53.0009 31.4239 52.0731C32.609 51.1453 33.4491 49.8472 33.8103 48.3861H44.3648C44.726 49.8472 45.5662 51.1453 46.7513 52.0731C47.9364 53.0009 49.3982 53.5051 50.9033 53.5051C52.4084 53.5051 53.8701 53.0009 55.0552 52.0731C56.2403 51.1453 57.0805 49.8472 57.4417 48.3861H61.9013C62.4579 48.3861 62.9917 48.165 63.3852 47.7715C63.7788 47.3779 63.9999 46.8442 64 46.2876V32.1771C63.9997 31.883 63.9378 31.5922 63.8181 31.3235C63.6985 31.0549 63.5238 30.8143 63.3053 30.6174ZM45.4631 26.1251V17.0066H50.0765C50.6838 17.0083 51.2763 17.195 51.7748 17.5419C52.2733 17.8889 52.6543 18.3795 52.8668 18.9485L55.525 26.1251H45.4631ZM27.272 50.386C26.5566 50.386 25.8572 50.1738 25.2624 49.7764C24.6675 49.3789 24.2039 48.814 23.9302 48.153C23.6564 47.4921 23.5848 46.7648 23.7243 46.0631C23.8639 45.3615 24.2084 44.717 24.7143 44.2111C25.2202 43.7053 25.8647 43.3608 26.5664 43.2212C27.268 43.0817 27.9953 43.1533 28.6563 43.4271C29.3172 43.7009 29.8821 44.1645 30.2796 44.7594C30.677 45.3542 30.8891 46.0536 30.8891 46.769C30.888 47.728 30.5065 48.6473 29.8284 49.3254C29.1503 50.0035 28.2309 50.3849 27.272 50.386ZM50.9033 50.386C50.1879 50.386 49.4886 50.1739 48.8937 49.7764C48.2989 49.379 47.8352 48.8141 47.5614 48.1531C47.2877 47.4922 47.216 46.7649 47.3556 46.0632C47.4951 45.3616 47.8396 44.717 48.3455 44.2112C48.8514 43.7053 49.4959 43.3608 50.1976 43.2212C50.8992 43.0817 51.6265 43.1533 52.2875 43.4271C52.9484 43.7009 53.5133 44.1645 53.9108 44.7594C54.3082 45.3542 54.5204 46.0536 54.5203 46.769C54.5192 47.7279 54.1378 48.6473 53.4597 49.3254C52.7817 50.0035 51.8623 50.3849 50.9033 50.386Z" fill="white"/>
+                  <!-- 3 линии движения слева -->
+                  <path class="step-svg-4__line--1" d="M8.77288 22.3373H26.4571C26.8707 22.3373 27.2674 22.173 27.5599 21.8805C27.8523 21.588 28.0166 21.1914 28.0166 20.7778C28.0166 20.3642 27.8523 19.9675 27.5599 19.675C27.2674 19.3826 26.8707 19.2183 26.4571 19.2183H8.77288C8.35927 19.2183 7.96261 19.3826 7.67015 19.675C7.37768 19.9675 7.21338 20.3642 7.21338 20.7778C7.21338 21.1914 7.37768 21.588 7.67015 21.8805C7.96261 22.173 8.35927 22.3373 8.77288 22.3373Z" fill="#FF0000"/>
+                  <path class="step-svg-4__line--2" d="M28.0167 29.4404C28.0167 29.0268 27.8524 28.6302 27.5599 28.3377C27.2674 28.0452 26.8708 27.8809 26.4572 27.8809H1.55955C1.35358 27.8791 1.14929 27.9181 0.958477 27.9956C0.767659 28.0731 0.594093 28.1877 0.447798 28.3327C0.301504 28.4777 0.185381 28.6502 0.106133 28.8403C0.0268857 29.0305 -0.013916 29.2344 -0.013916 29.4404C-0.013916 29.6463 0.0268857 29.8503 0.106133 30.0404C0.185381 30.2305 0.301504 30.403 0.447798 30.548C0.594093 30.693 0.767659 30.8076 0.958477 30.8851C1.14929 30.9627 1.35358 31.0016 1.55955 30.9998H26.4572C26.8708 30.9998 27.2674 30.8355 27.5599 30.5431C27.8523 30.2506 28.0166 29.854 28.0167 29.4404Z" fill="#FF0000"/>
+                  <path class="step-svg-4__line--3" d="M18.1423 38.1033C18.1423 37.8985 18.1019 37.6958 18.0236 37.5066C17.9452 37.3174 17.8303 37.1455 17.6855 37.0007C17.5407 36.8559 17.3688 36.741 17.1796 36.6626C16.9905 36.5843 16.7877 36.5439 16.5829 36.5439H5.74402C5.33285 36.5476 4.93978 36.7135 4.65033 37.0056C4.36088 37.2976 4.19849 37.6922 4.19849 38.1034C4.19849 38.5146 4.36088 38.9091 4.65033 39.2012C4.93978 39.4932 5.33285 39.6591 5.74402 39.6628H16.5829C16.9965 39.6628 17.3931 39.4985 17.6856 39.206C17.978 38.9135 18.1423 38.5169 18.1423 38.1033Z" fill="#FF0000"/>
+                </svg>
+              </div>
+              <div class="step-card__content">
+                <h3 class="step-card__title title-h4">VERSANDORGANISATION</h3>
+                <p class="step-card__desc text-p4">Sobald die Produktion abgeschlossen ist, senden wir Ihnen Bilder zur Bestätigung der Qualität und der Einhaltung der Vorgaben und organisieren den Versand direkt an unsere Kunden.</p>
+              </div>
+            </article>
+          </li>
+
+          <!-- Шаг 5: Монтаж / рука с ключом (выезжает снизу от края карточки) -->
+          <li class="steps__item">
+            <span class="steps__badge chamfer-both"><span class="steps__badge-text">SCHRITT </span>5</span>
+            <article class="step-card js-step-card">
+              <div class="step-card__icon">
+                <svg class="step-card__svg step-svg-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M49.754 26.07L49.845 25.801C50.0606 25.1482 50.0454 24.4412 49.802 23.7982C49.5586 23.1553 49.1018 22.6154 48.508 22.269L47.567 21.683C46.8877 21.2716 46.08 21.1266 45.3 21.276C45.1309 20.5235 44.6864 19.8615 44.054 19.42L42.082 18.036C41.3842 17.6119 40.5513 17.4689 39.752 17.636C39.5495 16.8467 39.0501 16.1661 38.358 15.736L35.57 14.027C34.8772 13.6024 34.0489 13.4573 33.253 13.621C33.0524 12.8333 32.5494 12.1563 31.853 11.737L29.07 10.025C28.6576 9.76932 28.1928 9.61001 27.7102 9.55893C27.2277 9.50785 26.7398 9.56633 26.283 9.73C25.8657 9.87775 25.4871 10.1178 25.1754 10.4322C24.8637 10.7467 24.6271 11.1274 24.483 11.546L24.318 12.031L23.66 13.962L21.82 19.38L23.805 19.76L26.374 12.193C26.4217 12.0581 26.4993 11.9358 26.6009 11.8352C26.7026 11.7346 26.8257 11.6583 26.961 11.612C27.1356 11.5508 27.3217 11.5298 27.5056 11.5504C27.6894 11.571 27.8663 11.6327 28.023 11.731L30.808 13.444C31.0138 13.5553 31.1749 13.7341 31.2644 13.9503C31.3538 14.1665 31.366 14.4068 31.299 14.631L29.038 21.3L30.958 21.871L32.885 16.193C32.9328 16.0594 33.0101 15.9382 33.1112 15.8387C33.2123 15.7391 33.3346 15.6637 33.469 15.618C33.6424 15.5568 33.8273 15.5357 34.01 15.5561C34.1927 15.5766 34.3684 15.638 34.524 15.736L37.306 17.441C37.5117 17.5563 37.6732 17.7369 37.7648 17.9542C37.8564 18.1715 37.873 18.4132 37.812 18.641L37.522 19.479C37.508 19.514 37.496 19.547 37.49 19.566L34.321 28.896L33.969 29.93C33.6779 30.5172 33.1785 30.9749 32.5682 31.214C31.9579 31.453 31.2805 31.4562 30.668 31.223C30.0449 31.0149 29.5119 30.5995 29.158 30.046C29.8376 29.8895 30.4889 29.6291 31.089 29.274C31.8775 28.8134 32.5627 28.1955 33.1021 27.4586C33.6414 26.7218 34.0233 25.8818 34.224 24.991C34.3488 24.4386 34.2574 23.8593 33.9686 23.3721C33.6798 22.8849 33.2155 22.5267 32.671 22.371L30.958 21.871L29.038 21.3L23.805 19.76L21.82 19.38C20.8702 19.3641 19.9356 19.6187 19.125 20.114L17.606 21.543C17.3789 21.8645 17.1909 22.212 17.046 22.578L13.946 30.724C13.3105 32.3931 13.0909 34.1918 13.3062 35.9648C13.5216 37.7377 14.1654 39.4316 15.182 40.9L20.474 48.545C20.8211 49.0461 21.0067 49.6414 21.006 50.251V63C21.006 63.2652 21.1114 63.5196 21.2989 63.7071C21.4864 63.8946 21.7408 64 22.006 64C22.2712 64 22.5256 63.8946 22.7131 63.7071C22.9007 63.5196 23.006 63.2652 23.006 63V50.252C23.0074 49.236 22.6979 48.2439 22.119 47.409L16.827 39.762C15.9954 38.5609 15.4687 37.1753 15.2924 35.7251C15.116 34.2748 15.2954 32.8034 15.815 31.438L18.915 23.292C19.1876 22.5817 19.7192 22.0011 20.4028 21.6671C21.0864 21.3331 21.8712 21.2705 22.599 21.492L32.114 24.292C32.1678 24.3062 32.2142 24.3404 32.2438 24.3875C32.2733 24.4347 32.2838 24.4914 32.273 24.546C32.132 25.1713 31.864 25.7608 31.4855 26.2781C31.1071 26.7954 30.6263 27.2294 30.073 27.553C29.5042 27.8908 28.8718 28.1076 28.2154 28.1898C27.5589 28.2721 26.8926 28.218 26.258 28.031L22.025 26.944C21.768 26.8777 21.4952 26.9162 21.2666 27.051C21.038 27.1859 20.8723 27.406 20.806 27.663C20.7397 27.92 20.7782 28.1928 20.913 28.4214C21.0479 28.65 21.268 28.8157 21.525 28.882L23.043 29.271L25.031 38.22C25.0926 38.4747 25.2516 38.6951 25.474 38.8337C25.6964 38.9724 25.9643 39.0182 26.2201 38.9613C26.4759 38.9044 26.6991 38.7494 26.8418 38.5296C26.9845 38.3098 27.0352 38.0428 26.983 37.786L25.215 29.829L25.732 29.961C26.1531 30.0801 26.5848 30.1581 27.021 30.194C27.2555 30.8342 27.6226 31.4176 28.0984 31.906C28.5742 32.3943 29.1478 32.7766 29.7817 33.0277C30.4156 33.2787 31.0954 33.393 31.7765 33.3629C32.4577 33.3328 33.1248 33.159 33.734 32.853C33.9292 33.488 34.2691 34.069 34.7269 34.5504C35.1847 35.0318 35.748 35.4003 36.3724 35.627C36.9969 35.8538 37.6654 35.9325 38.3254 35.857C38.9854 35.7815 39.6189 35.5539 40.176 35.192C40.6473 36.0054 41.4044 36.6143 42.3 36.9C42.6005 36.9988 42.9123 37.0586 43.228 37.078L45.215 36.647C45.9527 36.251 46.514 35.5915 46.787 34.8L48.9 28.579L49.754 26.07ZM41.7062 33.5927C41.7194 33.7775 41.7693 33.9578 41.853 34.123V34.12C42.0708 34.5251 42.4327 34.8337 42.8672 34.9847C43.3017 35.1356 43.777 35.1179 44.199 34.935C44.3602 34.8579 44.5046 34.7497 44.6237 34.6165C44.7428 34.4833 44.8344 34.3278 44.893 34.159L47.953 25.159C48.0189 24.9353 48.006 24.6957 47.9165 24.4804C47.8269 24.2651 47.6661 24.087 47.461 23.976L46.521 23.39C46.3665 23.2943 46.1924 23.2347 46.0116 23.2157C45.8308 23.1966 45.6481 23.2186 45.477 23.28C45.3409 23.3266 45.2171 23.4033 45.1148 23.5044C45.0124 23.6056 44.9342 23.7285 44.886 23.864L44.317 25.543C44.2799 25.6391 44.2279 25.7289 44.163 25.809C44.0621 25.945 43.9275 26.0523 43.7725 26.1205C43.6175 26.1887 43.4474 26.2154 43.279 26.198C43.2014 26.1974 43.1242 26.1874 43.049 26.168C42.7979 26.0828 42.5908 25.9014 42.4734 25.6636C42.356 25.4258 42.3379 25.1512 42.423 24.9L43.329 22.211C43.3959 21.9994 43.3906 21.7716 43.3139 21.5634C43.2371 21.3552 43.0933 21.1785 42.905 21.061L40.982 19.708C40.8341 19.6242 40.6702 19.5725 40.501 19.5565C40.3317 19.5405 40.161 19.5604 40 19.615C39.8658 19.6573 39.7424 19.7286 39.6387 19.8238C39.5351 19.919 39.4536 20.0358 39.4 20.166L35.671 31.155C35.5163 31.6915 35.5801 32.2674 35.8483 32.7571C36.1166 33.2468 36.5676 33.6105 37.103 33.769C37.6237 33.9597 38.198 33.9412 38.7054 33.7174C39.2127 33.4937 39.6137 33.0821 39.824 32.569L39.864 32.455C39.87 32.433 39.876 32.412 39.883 32.391L41.133 28.701C41.2205 28.4529 41.4023 28.2492 41.6389 28.1342C41.8755 28.0192 42.1479 28.0021 42.3971 28.0865C42.6463 28.171 42.8521 28.3502 42.97 28.5854C43.0879 28.8206 43.1084 29.0928 43.027 29.343L41.799 32.97C41.792 32.996 41.784 33.022 41.776 33.047C41.7167 33.2225 41.693 33.408 41.7062 33.5927Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+                  <path d="M20.818 9.97888L24.318 12.0309L23.66 13.9619L21.82 19.3799C20.8703 19.364 19.9356 19.6186 19.125 20.1139L17.606 21.5429L15.064 20.0569C13.0709 21.0901 10.7968 21.4501 8.58204 21.0829C8.32054 21.0383 8.08744 20.8917 7.93404 20.6753C7.78063 20.4589 7.71948 20.1904 7.76404 19.9289C7.8086 19.6674 7.95521 19.4343 8.17163 19.2809C8.38805 19.1275 8.65654 19.0663 8.91804 19.1109C10.8702 19.4316 12.8729 19.0538 14.574 18.0439C14.7274 17.9541 14.9018 17.9067 15.0795 17.9067C15.2572 17.9067 15.4317 17.9541 15.585 18.0439L19.125 20.1139C19.9356 19.6186 20.8703 19.364 21.82 19.3799L23.66 13.9619L19.324 11.4199C19.1727 11.3311 19.0474 11.2041 18.9607 11.0515C18.874 10.899 18.8289 10.7263 18.83 10.5509C18.845 9.05517 18.4672 7.58171 17.7344 6.27772C17.0016 4.97373 15.9394 3.88485 14.654 3.11988C13.4595 2.42154 12.1083 2.03532 10.7252 1.99687C9.34206 1.95842 7.97151 2.26898 6.74004 2.89988L12.009 5.93688C12.6705 6.33124 13.1497 6.97062 13.3425 7.71617C13.5354 8.46173 13.4263 9.25326 13.039 9.91888L11.139 13.2539C10.7552 13.9191 10.124 14.4056 9.38304 14.6076C8.64205 14.8095 7.8513 14.7104 7.18304 14.3319L1.91604 11.2529C2.01563 12.5412 2.39901 13.7916 3.0387 14.9143C3.67838 16.037 4.55853 17.0043 5.61604 17.7469C5.83431 17.8975 5.9838 18.1287 6.03162 18.3896C6.07944 18.6504 6.02168 18.9196 5.87104 19.1379C5.71709 19.3519 5.48624 19.498 5.22691 19.5456C4.96757 19.5931 4.6999 19.5384 4.48004 19.3929C3.16942 18.4871 2.08403 17.2927 1.30737 15.9016C0.530705 14.5106 0.083462 12.9599 4.08667e-05 11.3689C-0.0204436 11.017 0.0536665 10.666 0.214672 10.3525C0.375678 10.0389 0.617706 9.77419 0.915613 9.5858C1.21352 9.3974 1.55644 9.2922 1.90875 9.28114C2.26106 9.27008 2.6099 9.35355 2.91904 9.52288L8.20004 12.6069C8.40426 12.7204 8.64513 12.7485 8.87 12.685C9.09486 12.6215 9.28543 12.4715 9.40004 12.2679L11.3 8.92488C11.4232 8.71664 11.4608 8.46871 11.4049 8.23331C11.3489 7.99791 11.2038 7.79341 11 7.66288L5.72404 4.57588C5.42761 4.39008 5.18511 4.12976 5.02074 3.82093C4.85638 3.5121 4.77589 3.16556 4.78733 2.8159C4.79876 2.46624 4.90172 2.1257 5.08592 1.82827C5.27011 1.53084 5.52911 1.28693 5.83704 1.12088C7.36733 0.338774 9.06985 -0.0456115 10.7877 0.00314615C12.5056 0.0519038 14.1836 0.532236 15.667 1.39988C17.1689 2.29149 18.4258 3.54215 19.3248 5.03955C20.2239 6.53694 20.737 8.23419 20.818 9.97888Z" fill="#FF0000"/>
+                  <path d="M58.854 26.6699C57.4869 25.8731 55.9536 25.4042 54.3746 25.3001C52.7956 25.196 51.214 25.4595 49.754 26.0699L48.9 28.5789C49.0891 28.5859 49.2762 28.5383 49.439 28.4419C50.7071 27.6838 52.1553 27.2796 53.6328 27.2715C55.1102 27.2634 56.5627 27.6517 57.839 28.3959C59.0387 29.1142 60.0488 30.1096 60.7846 31.2986C61.5204 32.4877 61.9605 33.8357 62.068 35.2299L56.809 32.1489C56.4815 31.9594 56.1196 31.8368 55.7444 31.7884C55.3691 31.74 54.9879 31.7667 54.623 31.8669C54.2529 31.9669 53.9063 32.1397 53.6037 32.3751C53.301 32.6105 53.0482 32.9038 52.86 33.2379L50.948 36.5829C50.5671 37.2507 50.4638 38.0415 50.6606 38.7848C50.8574 39.528 51.3385 40.1641 52 40.5559L57.254 43.5899C56.1893 44.1288 55.0208 44.4317 53.8284 44.478C52.6359 44.5243 51.4475 44.313 50.3441 43.8583C49.2407 43.4037 48.2484 42.7165 47.4347 41.8435C46.621 40.9706 46.0051 39.9324 45.629 38.7999C45.629 38.7833 45.6228 38.7667 45.6167 38.7505C45.6143 38.7442 45.612 38.738 45.61 38.7319C45.3976 38.0547 45.265 37.3549 45.215 36.6469L43.228 37.0779C43.3066 37.8282 43.461 38.5687 43.689 39.2879C43.6952 39.3156 43.7029 39.343 43.712 39.3699C44.1673 40.7865 44.9249 42.0873 45.9326 43.1823C46.9402 44.2772 48.1737 45.1401 49.5477 45.7112C50.9218 46.2823 52.4035 46.5481 53.8904 46.49C55.3772 46.4319 56.8337 46.0514 58.159 45.3749C58.4688 45.2096 58.7295 44.9657 58.9151 44.6678C59.1007 44.3698 59.2046 44.0282 59.2163 43.6774C59.2281 43.3265 59.1473 42.9788 58.9821 42.669C58.8168 42.3593 58.573 42.0985 58.275 41.9129L53 38.8269C52.796 38.6978 52.6496 38.4949 52.5914 38.2605C52.5333 38.0261 52.5679 37.7784 52.688 37.5689L54.6 34.2249C54.7158 34.0225 54.9055 33.8729 55.1294 33.8076C55.3532 33.7423 55.5936 33.7664 55.8 33.8749L61.061 36.9559C61.3697 37.1248 61.7177 37.2086 62.0694 37.199C62.4212 37.1893 62.764 37.0864 63.0629 36.9007C63.3618 36.7151 63.6061 36.4535 63.7708 36.1425C63.9354 35.8316 64.0145 35.4824 64 35.1309C63.9052 33.4059 63.3858 31.7311 62.4881 30.2551C61.5904 28.779 60.3421 27.5475 58.854 26.6699Z" fill="#FF0000"/>
+                  <path d="M43.01 63.0002V49.5602C43.0102 49.3027 43.0438 49.0462 43.11 48.7972L44.16 44.8472C44.198 44.7191 44.2099 44.5846 44.195 44.4517C44.1801 44.3188 44.1388 44.1903 44.0734 44.0737C44.0079 43.9571 43.9198 43.8548 43.8142 43.7729C43.7085 43.6909 43.5875 43.631 43.4583 43.5966C43.3291 43.5622 43.1944 43.5541 43.062 43.5727C42.9296 43.5914 42.8023 43.6363 42.6876 43.705C42.5728 43.7737 42.4731 43.8647 42.3941 43.9726C42.3152 44.0805 42.2587 44.2031 42.228 44.3332L41.178 48.2832C41.0681 48.7 41.013 49.1293 41.014 49.5602V63.0002C41.014 63.2655 41.1193 63.5198 41.3069 63.7073C41.4944 63.8949 41.7488 64.0002 42.014 64.0002C42.2792 64.0002 42.5336 63.8949 42.7211 63.7073C42.9086 63.5198 43.014 63.2655 43.014 63.0002H43.01Z" fill="white"/>
+                </svg>
+              </div>
+              <div class="step-card__content">
+                <h3 class="step-card__title title-h4">EMPFANG UND MONTAGE</h3>
+                <p class="step-card__desc text-p4">Nach Erhalt der Ware unterstützen wir Sie bei der Montage und Inbetriebnahme unserer Geräte.</p>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+
+        <div class="steps__footer">
+          <a href="#rueckruf" class="btn-primary chamfer-both steps__btn js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 7: 5 шагов сотрудничества -->
+
+    <!-- ====================================================================
+         БЛОК 8: Команда (TOP-MANAGEMENT)
+         Для WordPress: вывод через Custom Post Type / ACF Repeater.
+         - при отсутствии миниатюры (!has_post_thumbnail()) выводить модификатор
+           .team-card__media--empty без тега <img> (отображается серый квадрат #C8C8C8);
+         - сверить домен почты info@fitlife-sport.com с актуальным доменом сайта.
+         ==================================================================== -->
+    <section id="team" class="section team" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" class="section__title title-h2">TOP-MANAGEMENT</h2>
+
+        <div class="team__grid">
+
+          <!-- Руководитель 1: Alex Boston -->
+          <article class="team-card chamfer-both">
+            <div class="team-card__inner chamfer-both">
+              <div class="team-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-team-alex-boston.webp"
+                  alt="Alex Boston — Mitgründer &amp; CEO von FIGHT LIFE"
+                  class="team-card__img"
+                  width="560"
+                  height="556"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+
+              <div class="team-card__body">
+                <div class="team-card__header">
+                  <h3 class="team-card__name title-h3">Alex Boston</h3>
+                  <p class="team-card__role text-p5">Mitgründer &amp; CEO</p>
+                </div>
+
+                <div class="team-card__desc">
+                  <p class="text-p4">Alex hat es sich zum Ziel gesetzt, die schönsten Sportprojekte der Welt zu realisieren. Im Laufe seiner Karriere entwarf und baute er über 300 erstklassige Fitnessstudios und mehr als 100 herausragende Turnierkäfige, Boxringe und vieles mehr. Über sechs Jahre lang eignete er sich in Deutschland umfassendes Wissen über modernste Produktionstechnologien der Sportindustrie an.</p>
+                  <p class="text-p4">Unser Visionär verfügt über immense Erfahrung und zählt zu den bekanntesten Innovatoren der gesamten Sportbranche.</p>
+                </div>
+
+                <div class="team-card__footer">
+                  <div class="team-card__contacts">
+                    <a href="tel:+4915256029821" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-phone"></use>
+                      </svg>
+                      <span>+49 1525 602 98 21</span>
+                    </a>
+                    <!-- WP: сверить домен fitlife-sport.com -->
+                    <a href="mailto:info@fitlife-sport.com" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-mail"></use>
+                      </svg>
+                      <span>info@fitlife-sport.com</span>
+                    </a>
+                  </div>
+
+                  <ul class="header-socials" aria-label="Soziale Netzwerke von Alex Boston">
+                    <li class="header-socials__item">
+                      <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Руководитель 2: Bob Kas -->
+          <article class="team-card chamfer-both">
+            <div class="team-card__inner chamfer-both">
+              <div class="team-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-team-bob-kas.webp"
+                  alt="Bob Kas — Mitbegründer &amp; Leiter des internationalen Exports"
+                  class="team-card__img"
+                  width="1068"
+                  height="1068"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+
+              <div class="team-card__body">
+                <div class="team-card__header">
+                  <h3 class="team-card__name title-h3">Bob Kas</h3>
+                  <p class="team-card__role text-p5">Mitbegründer &amp; Leiter des internationalen Exports</p>
+                </div>
+
+                <div class="team-card__desc">
+                  <p class="text-p4">Bob hat die Anzahl der Partner und Regionen, mit denen Fight Life zusammenarbeitet, erhöht. Er hat die Kernmitglieder des Teams gefunden und ihnen geholfen, ihre einzigartigen Talente im Arbeitsprozess zum Ausdruck zu bringen</p>
+                </div>
+
+                <div class="team-card__footer">
+                  <div class="team-card__contacts">
+                    <a href="tel:+4915256029821" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-phone"></use>
+                      </svg>
+                      <span>+49 1525 602 98 21</span>
+                    </a>
+                    <!-- WP: сверить домен fitlife-sport.com -->
+                    <a href="mailto:info@fitlife-sport.com" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-mail"></use>
+                      </svg>
+                      <span>info@fitlife-sport.com</span>
+                    </a>
+                  </div>
+
+                  <ul class="header-socials" aria-label="Soziale Netzwerke von Bob Kas">
+                    <li class="header-socials__item">
+                      <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Руководитель 3: Tim Goldman (пример состояния без фото: .team-card__media--empty) -->
+          <article class="team-card chamfer-both">
+            <div class="team-card__inner chamfer-both">
+              <div class="team-card__media team-card__media--empty chamfer-both" aria-hidden="true"></div>
+
+              <div class="team-card__body">
+                <div class="team-card__header">
+                  <h3 class="team-card__name title-h3">Tim Goldman</h3>
+                  <p class="team-card__role text-p5">Mitgründer &amp; CEO</p>
+                </div>
+
+                <div class="team-card__desc">
+                  <p class="text-p4">...</p>
+                </div>
+
+                <div class="team-card__footer">
+                  <div class="team-card__contacts">
+                    <a href="tel:+4915256029821" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-phone"></use>
+                      </svg>
+                      <span>+49 1525 602 98 21</span>
+                    </a>
+                    <!-- WP: сверить домен fitlife-sport.com -->
+                    <a href="mailto:info@fitlife-sport.com" class="team-card__contact text-p4">
+                      <svg class="team-card__contact-icon" width="16" height="16" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-mail"></use>
+                      </svg>
+                      <span>info@fitlife-sport.com</span>
+                    </a>
+                  </div>
+
+                  <ul class="header-socials" aria-label="Soziale Netzwerke von Tim Goldman">
+                    <li class="header-socials__item">
+                      <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                        </svg>
+                      </a>
+                    </li>
+                    <li class="header-socials__item">
+                      <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 8: Команда -->
+
+    <!-- ====================================================================
+         БЛОК 9: Клиенты (WIR LIEBEN UNSERE KUNDEN) — слайдер логотипов (Swiper)
+         Для WordPress: вывод логотипов из ACF Gallery / Repeater в цикле.
+         Сейчас выведены 10 слайдов (5 логотипов × 2) для демонстрации прокрутки и пагинации.
+         ==================================================================== -->
+    <section id="unsere-kunden" class="section clients js-clients" aria-labelledby="clients-title">
+      <div class="container">
+        <div class="clients__head">
+          <h2 id="clients-title" class="clients__title title-h2">WIR LIEBEN UNSERE KUNDEN</h2>
+          <p class="clients__subtitle text-p2">Unsere Lieblingskunden teilen ihre Eindrücke</p>
+        </div>
+
+        <div class="swiper clients__slider js-swiper" data-swiper-preset="clients">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-shogun-team.webp" alt="Shogun Team" class="clients__logo" width="220" height="220" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-universum-box.webp" alt="Universum Box Promotion" class="clients__logo" width="260" height="161" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-ufc-gym.webp" alt="UFC Gym" class="clients__logo" width="260" height="82" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-uaemmaf.webp" alt="UAEMMAF — UAE Mixed Martial Arts Federation" class="clients__logo" width="191" height="220" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-top-team.webp" alt="Top Team Siberia" class="clients__logo" width="227" height="220" loading="lazy" decoding="async">
+            </div>
+            <!-- Дубль 5 логотипов (итого 10 слайдов для наглядной прокрутки и пагинации) -->
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-shogun-team.webp" alt="Shogun Team" class="clients__logo" width="220" height="220" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-universum-box.webp" alt="Universum Box Promotion" class="clients__logo" width="260" height="161" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-ufc-gym.webp" alt="UFC Gym" class="clients__logo" width="260" height="82" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-uaemmaf.webp" alt="UAEMMAF — UAE Mixed Martial Arts Federation" class="clients__logo" width="191" height="220" loading="lazy" decoding="async">
+            </div>
+            <div class="swiper-slide clients__slide">
+              <img src="assets/img/fight-life-client-top-team.webp" alt="Top Team Siberia" class="clients__logo" width="227" height="220" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
-        <div class="project-video" aria-hidden="true" inert>
-          <img class="project-video__poster" src="assets/video-background.png" alt="Martial-Arts-Akademie Top Team">
-          <h2 class="project-video__title">OUR "TURNKEY" MADE PROJECT, THE GREATEST<br>MARTIAL-ARTS ACADEMY, "TOP TEAM". MARTIAL ARTS.</h2>
-          <button class="project-video__play" type="button" aria-label="Video abspielen (demnächst verfügbar)" aria-disabled="true">
-            <img src="assets/play.svg" width="32" height="32" alt="">
+
+        <!-- Навигация слайдера: глобальные кнопки .slider-btn + динамическая пагинация -->
+        <div class="clients__controls">
+          <button type="button" class="slider-btn slider-btn--prev chamfer-tl js-clients-prev" aria-label="Vorheriger Kunde">
+            <svg class="slider-btn__icon" width="16" height="16" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+            </svg>
+          </button>
+
+          <div class="clients__pagination js-clients-pagination"></div>
+
+          <button type="button" class="slider-btn slider-btn--next chamfer-br js-clients-next" aria-label="Nächster Kunde">
+            <svg class="slider-btn__icon" width="16" height="16" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-arrow-right"></use>
+            </svg>
           </button>
         </div>
       </div>
     </section>
+    <!-- /БЛОК 9: Клиенты -->
+
+    <!-- ====================================================================
+         БЛОК 10: Промо-баннер 2 (повторное использование компонента .promo-banner)
+         Для WordPress: тот же шаблон-компонент, заменены только тексты и src/alt фото.
+         ==================================================================== -->
+    <section class="section promo-banner" aria-labelledby="promo-gym-title">
+      <img
+        src="assets/img/fight-life-promo-bg.webp"
+        alt=""
+        class="promo-banner__bg"
+        width="1678"
+        height="937"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      >
+
+      <div class="container promo-banner__inner">
+        <div class="promo-banner__content">
+          <div class="promo-banner__text">
+            <h2 id="promo-gym-title" class="promo-banner__title title-h2">INFORMIEREN SIE SICH ÜBER DIE RAUMLÖSUNGEN UNSERES NEUEN FITNESSSTUDIOS!</h2>
+            <p class="promo-banner__desc text-p2">Einmal im Monat informieren wir Sie über unsere neuesten Fitnessgeräte, Rabatte und Aktionen.</p>
+          </div>
+          <div class="promo-banner__actions">
+            <a href="#rabatt-anfrage" class="btn-primary chamfer-both promo-banner__btn js-open-modal" data-modal="order">ERHALTEN SIE EINEN RABATT</a>
+          </div>
+        </div>
+
+        <div class="promo-banner__media">
+          <img
+            src="assets/img/fight-life-emblem-watermark.svg"
+            alt=""
+            class="promo-banner__watermark"
+            width="520"
+            height="524"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+          <img
+            src="assets/img/fight-life-promo-athlete-2.webp"
+            alt="Athlet am Cardiogerät — Raumlösungen für Fitnessstudios von FIGHT LIFE"
+            class="promo-banner__athlete"
+            width="1164"
+            height="870"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 10: Промо-баннер 2 -->
+
+    <!-- ====================================================================
+         БЛОК 11: Портфолио / Интерактивная карта проектов (PORTFOLIOSEITE „FIGHT LIFE“)
+         Для WordPress:
+         - Данные объектов выводятся из CPT/ACF в JSON внутри .js-portfolio-map-data
+           (wp_json_encode) с полями address, lat, lng, title, description, image.
+         - Сейчас для работы без API-ключа подключены Leaflet + Leaflet.markercluster.
+         - При переносе на Google Maps API достаточно заменить инициализацию в
+           initPortfolioMap() (assets/js/main.js), сохранив JSON-структуру, иконку
+           маркера и готовую вёрстку .portfolio-popup / .portfolio-cluster.
+         ==================================================================== -->
+    <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="portfolio__head">
+          <h2 id="portfolio-title" class="portfolio__title title-h2">PORTFOLIOSEITE „FIGHT LIFE“</h2>
+          <p class="portfolio__subtitle text-p2">Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios</p>
+        </div>
+
+        <div class="portfolio__map-wrap">
+          <div class="portfolio__map js-portfolio-map" role="region" aria-label="Interaktive Projektkarte FIGHT LIFE"></div>
+
+          <!-- WP: массив объектов портфолио (выводить через wp_json_encode) -->
+          <script type="application/json" class="js-portfolio-map-data">
+            [
+              {
+                "address": "Hamburg, Deutschland",
+                "lat": 53.5511,
+                "lng": 9.9937,
+                "title": "PORTFOLIOSEITE „FIGHT LIFE“",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Hamburg-Altona, Deutschland",
+                "lat": 53.5620,
+                "lng": 9.9350,
+                "title": "MMA ARENA HAMBURG",
+                "description": "Schlüsselfertiger Turnierkäfig und Boxring für professionelles Kampfsporttraining sowie individuelle Mattenausstattung nach europäischen Sicherheitsstandards.",
+                "image": "assets/img/fight-life-about-2.webp"
+              },
+              {
+                "address": "Hamburg-Wandsbek, Deutschland",
+                "lat": 53.5755,
+                "lng": 10.0840,
+                "title": "BOXCLUB NORD",
+                "description": "Komplette Ausstattung mit schweren Boxsäcken, Aufhängesystemen, Kraftgeräten und stoßdämpfendem Sportboden.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Hamburg-Harburg, Deutschland",
+                "lat": 53.4606,
+                "lng": 9.9839,
+                "title": "FUNCTIONAL DOJO ELBE",
+                "description": "Funktionales Trainingsstudio mit maßgefertigten Rigs, freien Gewichten und professionellem Kampfsportbereich.",
+                "image": "assets/img/fight-life-about-1.webp"
+              },
+              {
+                "address": "Norderstedt, Deutschland",
+                "lat": 53.6960,
+                "lng": 9.9920,
+                "title": "KAMPFSPORTZENTRUM NORD",
+                "description": "Modernes Kampfsport-Dojo mit professionellem Oktagon, Wandpolsterung und Trainingsgeräten für MMA und Kickboxen.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Berlin-Mitte, Deutschland",
+                "lat": 52.5200,
+                "lng": 13.4050,
+                "title": "PORTFOLIOSEITE „FIGHT LIFE“",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Berlin-Charlottenburg, Deutschland",
+                "lat": 52.5065,
+                "lng": 13.3041,
+                "title": "CAPITAL FIGHT ACADEMY",
+                "description": "Vollständig ausgestattete MMA- und Grappling-Akademie mit Turnierkäfig, Ring und Kraftzone.",
+                "image": "assets/img/fight-life-about-3.webp"
+              },
+              {
+                "address": "Berlin-Kreuzberg, Deutschland",
+                "lat": 52.4991,
+                "lng": 13.4033,
+                "title": "URBAN BOXING GYM",
+                "description": "Individuell geplanter Boxclub mit professionellem Wettkampfring und kompletter Trainingsausrüstung.",
+                "image": "assets/img/fight-life-about-4.webp"
+              },
+              {
+                "address": "Köln, Deutschland",
+                "lat": 50.9375,
+                "lng": 6.9603,
+                "title": "RHEIN FIGHT CLUB",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Maßgeschneiderte Komplettlösung aus einer Hand.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Frankfurt am Main, Deutschland",
+                "lat": 50.1109,
+                "lng": 8.6821,
+                "title": "MAIN PERFORMANCE STUDIO",
+                "description": "Schlüsselfertiges Fitness- und Kampfsportstudio mit hochwertigem Oktagon, Cardiobereich und Freihantelzone.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Stuttgart, Deutschland",
+                "lat": 48.7758,
+                "lng": 9.1829,
+                "title": "SÜD MARTIAL ARTS",
+                "description": "Professionelle Ausstattung für Kampfsportakademien: Käfige, Ringe, Mattenflächen und individuelle Farbgestaltung.",
+                "image": "assets/img/fight-life-about-2.webp"
+              },
+              {
+                "address": "München, Deutschland",
+                "lat": 48.1351,
+                "lng": 11.5820,
+                "title": "BAVARIA COMBAT ARENA",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Komplettausstattung für Wettkampf und Training.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              }
+            ]
+          </script>
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 11: Портфолио / Интерактивная карта проектов -->
+
+    <!-- ====================================================================
+         БЛОК 12: Вопросы и ответы (FAQS) + Карточка обратной связи / контактов
+         Для WordPress:
+         - левая колонка (вопросы и ответы): вывод через ACF Repeater, у первого
+           пункта по умолчанию добавляется класс .is-open и aria-expanded="true";
+         - правая колонка (контакты и соцсети): вывод из ACF Options Page;
+         - сверить домен почты info@fitlife-sport.com с актуальным доменом сайта.
+         ==================================================================== -->
+    <section id="faqs" class="section faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="section__title title-h2">FAQS</h2>
+
+        <div class="faq__layout">
+
+          <!-- Левая колонка: Аккордеон (кликабельна вся плашка целиком, 1-й вопрос открыт по умолчанию) -->
+          <div class="faq__list">
+
+            <!-- Вопрос 1 (открыт по умолчанию) -->
+            <article class="faq-item chamfer-both is-open js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WIE STELLEN SIE DIE LANGLEBIGKEIT IHRER TRAININGSGERÄTE SICHER?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="true"
+                    aria-controls="faq-answer-1"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-1" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Unsere Ausrüstung wird speziell für den intensiven Dauereinsatz in modernen Studios entwickelt und gefertigt. Jeder einzelne Produktionsschritt unterliegt klaren technischen Vorgaben und sorgfältigen Materialprüfungen.</p>
+                    <p>Bevor ein Gerät unser Werk verlässt, durchläuft es mehrere Belastungs- und Sicherheitskontrollen. Wir setzen auf verstärkte Stahlkonstruktionen, abriebfeste Polsterungen und präzise verarbeitete Schweißnähte. Durch diese konsequente Qualitätskontrolle erhalten unsere Kunden langlebige Lösungen, die im täglichen Trainingsbetrieb zuverlässig funktionieren und über viele Jahre hinweg einen hohen Standard halten.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 2 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WO WERDEN DIE GERÄTE HERGESTELLT UND WIE LÄUFT DER VERSAND AB?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-2"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-2" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Die Fertigung erfolgt in spezialisierten Partnerwerken nach europäischen Industriestandards. Nach Abschluss der Produktion übernehmen wir die komplette Transportplanung und liefern direkt bis an Ihren Standort.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 3 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">KÖNNEN FARBEN UND LOGOS INDIVIDUELL AN UNSER STUDIO ANGEPASST WERDEN?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-3"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-3" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Ja, nahezu alle Rahmenfarben, Polsterbezüge und Schutzflächen lassen sich an Ihr eigenes Studiokonzept anpassen. Auf Wunsch integrieren wir zudem Ihr Logo direkt in die Polsterung oder auf den Rahmenelementen.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 4 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WELCHE GARANTIEN UND SERVICELEISTUNGEN ERHALTE ICH NACH DEM KAUF?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-4"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-4" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Auf alle Konstruktionen und Verschleißteile gelten transparente Garantiebedingungen. Darüber hinaus stehen wir Ihnen bei Wartungsfragen, Ersatzteilbestellungen sowie bei späteren Erweiterungen Ihrer Trainingsfläche jederzeit zur Verfügung.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Правая колонка: Карточка обратной связи и контактов (якорь #kontakte из шапки и подвала) -->
+          <aside id="kontakte" class="faq-contact" aria-label="Kontakt und Rückruf">
+            <div class="faq-contact__inner">
+              <h3 class="faq-contact__title title-h3">Wenn Sie noch Fragen haben oder Sie benötigen die beste Sportausrüstung, Nehmen Sie gerne Kontakt mit uns auf!</h3>
+
+              <div class="faq-contact__info">
+                <a href="tel:+4915256029821" class="faq-contact__phone">+49 1525 602 98 21</a>
+                <div class="faq-contact__meta">
+                  <!-- WP: сверить домен fitlife-sport.com -->
+                  <a href="mailto:info@fitlife-sport.com" class="faq-contact__email text-p2">info@fitlife-sport.com</a>
+                  <p class="faq-contact__address text-p2">Deutschland, Frankfurt am Main</p>
+                </div>
+              </div>
+
+              <a href="#rueckruf" class="btn-primary chamfer-both faq-contact__btn js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+
+              <div class="faq-contact__socials">
+                <h3 class="faq-contact__socials-title title-h3">Wir sind in den sozialen Medien unterwegs</h3>
+                <ul class="faq-contact__socials-list" aria-label="Soziale Netzwerke FIGHT LIFE">
+                  <li>
+                    <a href="https://www.facebook.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://wa.me/4915256029821" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.youtube.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+    <!-- /БЛОК 12: Вопросы и ответы (FAQS) -->
+
+    <!-- ====================================================================
+         БЛОК 13: SEO-блок (сворачиваемый / разворачиваемый текст)
+         Для WordPress: заголовок и текст выводятся из ACF / редактора страницы.
+         ==================================================================== -->
+    <section class="section seo-block js-seo-block" aria-labelledby="seo-block-title">
+      <div class="container">
+        <h2 id="seo-block-title" class="seo-block__title title-h2">PROFESSIONELLE FITNESSGERÄTE UND SPORTAUSRÜSTUNG FÜR IHR STUDIO</h2>
+
+        <div id="seo-block-text" class="seo-block__text text-p4 js-seo-text">
+          <p>Fight Life ist Ihr zuverlässiger Partner für professionelle Fitnessgeräte, hochwertige Sportausrüstung und die ganzheitliche Ausstattung moderner Trainingsflächen. Unser Sortiment umfasst langlebige Kraft- und Cardiogeräte, Freihanteln, funktionale Rigs sowie professionelle Kampfsportausrüstung für Fitnessstudios, CrossFit-Boxen und Kampfsportschulen.</p>
+          <p>Bei jedem Projekt legen wir höchsten Wert auf Ergonomie, Sicherheit und erstklassige Verarbeitungsqualität. Dank unserer direkten Zusammenarbeit mit geprüften Herstellern realisieren wir individuelle Raumkonzepte – von der ersten 3D-Planung über maßgeschneiderte Ring- und Käfigsysteme bis hin zu Outdoor-Trainingsanlagen.</p>
+          <p>Unser erfahrenes Team begleitet Sie persönlich in jeder Phase: von der bedarfsgerechten Beratung und transparenten Angebotserstellung bis hin zur termingerechten Lieferung und fachgerechten Montage vor Ort. So schaffen Sie eine Trainingsumgebung, die Ihre Mitglieder nachhaltig begeistert.</p>
+        </div>
+
+        <button
+          type="button"
+          class="seo-block__toggle text-p4 js-seo-toggle"
+          aria-expanded="false"
+          aria-controls="seo-block-text"
+          data-label-more="Lesen Sie mehr..."
+          data-label-less="Weniger anzeigen"
+        >Lesen Sie mehr...</button>
+      </div>
+    </section>
+    <!-- /БЛОК 13: SEO-блок -->
+
+  </main>
+
+  <!-- ======================================================================
+       БЛОК 14: Подвал сайта (Footer)
+       Для WordPress: выносится в footer.php; 3 колонки меню через wp_nav_menu.
+       На главной логотип выводится без ссылки (на внутренних — обернуть в <a href="/">).
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Колонка бренда (на ПК слева, на планшете и мобильном переносится вниз через CSS order) -->
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="footer__logo-img"
+            width="220"
+            height="90"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <p class="footer__copyright text-p5">&copy; 2015, Fitness Life LLC</p>
+      </div>
+
+      <!-- Колонка меню 1 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-1">
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <ul class="footer__list">
+          <li><a href="#um" class="footer__link text-p4">Über Unternehmen</a></li>
+          <li><a href="#team" class="footer__link text-p4">Gründer</a></li>
+          <li><a href="#unsere-kunden" class="footer__link text-p4">Kunden / Partner</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 2 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-2">
+        <h3 id="footer-nav-2" class="footer__heading title-h4">ÜBER DAS PRODUKT</h3>
+        <ul class="footer__list">
+          <li><a href="#katalog" class="footer__link text-p4">Katalog</a></li>
+          <li><a href="#schluesselfertiger-service" class="footer__link text-p4">FL-schlüsselfertiger Service</a></li>
+          <li><a href="#portfolio" class="footer__link text-p4">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 3 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-3">
+        <h3 id="footer-nav-3" class="footer__heading title-h4">HELFEN</h3>
+        <ul class="footer__list">
+          <li><a href="#faqs" class="footer__link text-p4">FAQs</a></li>
+          <li><a href="#schluesselfertiger-service" class="footer__link text-p4">Wie es funktioniert</a></li>
+          <li><a href="#kontakte" class="footer__link text-p4">Kontakte</a></li>
+          <li><a href="#impressum" class="footer__link text-p4">Impressum</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+  <!-- /БЛОК 14: Подвал сайта -->
+
+  <!-- ======================================================================
+       МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ (YOUR ORDER)
+       Для WordPress:
+       - переиспользуемый компонент, открывается любым триггером с классом
+         .js-open-modal и атрибутом data-modal="order";
+       - заголовок, подзаголовок и текст кнопки легко переопределяются через
+         настройки ACF/формы или data-атрибуты триггера;
+       - форма готова к интеграции с Contact Form 7, WPForms или кастомным
+         AJAX-обработчиком (admin-ajax.php) в initOrderModal() (assets/js/main.js).
+       ====================================================================== -->
+  <div
+    id="modal-order"
+    class="modal js-modal"
+    data-modal="order"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-order-title"
+    aria-hidden="true"
+  >
+    <div class="modal__backdrop">
+      <div class="modal__wrap">
+
+        <!-- Кнопка закрытия (крестик снаружи окна с отступом 8px) -->
+        <button
+          type="button"
+          class="modal__close js-modal-close"
+          aria-label="Fenster schließen"
+        >
+          <svg class="modal__close-icon" width="32" height="32" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <div class="modal__dialog">
+          <form class="modal-form js-modal-form" action="#" method="post" novalidate>
+
+            <!-- Шапка окна (WP: тексты настраиваются в ACF / настройках формы) -->
+            <div class="modal-form__head">
+              <h2 id="modal-order-title" class="modal-form__title title-h2">YOUR ORDER</h2>
+              <p class="modal-form__subtitle text-p3">Füllen Sie die Felder aus und nach der Bestätigung wird sich der Manager mit Ihnen in Verbindung setzen, um die Bestellung weiter zu bearbeiten</p>
+            </div>
+
+            <!-- Поле 1: Имя -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-name" class="modal-field__label">Ihr Name</label>
+              <input
+                id="order-name"
+                type="text"
+                name="name"
+                class="modal-field__input js-modal-input js-order-name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <!-- Поле 2: Телефон с маской (плагин jquery.inputmask) -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-phone" class="modal-field__label">Ihre Telefonnummer (bevorzugt bei WhatsApp)</label>
+              <input
+                id="order-phone"
+                type="tel"
+                name="phone"
+                class="modal-field__input js-modal-input js-order-phone js-phone-mask"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <!-- Поле 3: E-Mail -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-email" class="modal-field__label">E-Mail</label>
+              <input
+                id="order-email"
+                type="email"
+                name="email"
+                class="modal-field__input js-modal-input js-order-email"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <!-- Чекбокс согласия с политикой конфиденциальности (по умолчанию выключен) -->
+            <label class="modal-checkbox">
+              <input type="checkbox" name="privacy" class="modal-checkbox__input sr-only js-order-agree">
+              <span class="modal-checkbox__box" aria-hidden="true">
+                <svg class="modal-checkbox__icon" width="12" height="12" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-check"></use>
+                </svg>
+              </span>
+              <span class="modal-checkbox__text text-p5">Ich stimme der Verarbeitung personenbezogener Daten in Übereinstimmung mit der <a href="#einwilligung" class="modal-checkbox__link">Einwilligung zur Verarbeitung personenbezogener Daten zu</a> und bestätige, dass ich die <a href="#datenschutz" class="modal-checkbox__link">Datenschutzrichtlinie gelesen habe</a>.</span>
+            </label>
+
+            <!-- Сообщение об ошибке валидации (по умолчанию скрыто) -->
+            <p class="modal-form__error text-p3 js-modal-error" role="alert" aria-live="polite"></p>
+
+            <!-- Сообщение об успешной отправке (заглушка до интеграции AJAX / CF7) -->
+            <p class="modal-form__success text-p3 js-modal-success" role="status" aria-live="polite"></p>
+
+            <!-- Кнопка отправки (WP: текст кнопки можно менять через настройки формы) -->
+            <button type="submit" class="btn-primary chamfer-both modal-form__submit">URLAUBSANTRAG</button>
+
+          </form>
+        </div>
+
       </div>
     </div>
-  </main>
-  <section class="benefits" aria-labelledby="benefits-title">
-    <h2 id="benefits-title">UNSERE VORTEILE</h2>
-    <div class="benefits__grid">
-      <article class="benefit-card" tabindex="0" aria-labelledby="benefit-quality-title">
-        <svg class="benefit-card__frame" viewBox="0 0 421 390" preserveAspectRatio="none" aria-hidden="true"><path d="M18 1H417Q420 1 420 4V372L403 389H4Q1 389 1 386V18Z" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-        <svg class="benefit-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="quality-clip"><rect width="64" height="64"/></clipPath></defs><g clip-path="url(#quality-clip)"><g data-icon-part="" data-x="0" data-y="68" data-delay="0" data-scale="1"><path d="M20 46.0508C19.216 45.5948 18.304 45.3335 17.3333 45.3335H8C3.58933 45.3335 0 48.9228 0 53.3335V56.0002C0 60.4108 3.58933 64.0002 8 64.0002H20H22.6667V61.3335V50.6668C22.5922 48.6039 22.0358 47.6287 20 46.0508ZM2.66667 56.0002V53.3335C2.66667 50.3922 5.05867 48.0002 8 48.0002H17.3333C18.8053 48.0002 20 49.1975 20 50.6668V61.3335H8C5.05867 61.3335 2.66667 58.9415 2.66667 56.0002Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="68" data-delay="140" data-scale="1"><path d="M41.3333 39.3762C39.9173 38.1068 38.048 37.3335 36 37.3335H28C23.5893 37.3335 20 40.9228 20 45.3335V46.0508V50.6668V61.3335V64.0002H22.6667H41.3333H44V61.3335V45.3335C43.8468 42.7635 43.2803 41.4739 41.3333 39.3762ZM22.6667 45.3335C22.6667 42.3922 25.0587 40.0002 28 40.0002H36C38.9413 40.0002 41.3333 42.3922 41.3333 45.3335V61.3335H22.6667V50.6668V45.3335Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="68" data-delay="280" data-scale="1"><path d="M56 29.3335H49.3334C44.9227 29.3335 41.3334 32.9228 41.3334 37.3335V39.3762V45.3335V61.3335V64.0002H44H56C60.4107 64.0002 64 60.4108 64 56.0002V37.3335C64 32.9228 60.4107 29.3335 56 29.3335ZM61.3334 56.0002C61.3334 58.9415 58.9414 61.3335 56 61.3335H44V45.3335V37.3335C44 34.3922 46.392 32.0002 49.3334 32.0002H56C58.9414 32.0002 61.3334 34.3922 61.3334 37.3335V56.0002Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="-48" data-delay="420" data-scale="1"><path d="M1.04271 29.1335L4.02671 31.5629L2.84804 35.1069C2.48004 36.2749 2.89337 37.5522 3.87204 38.2855C4.37337 38.6642 4.97337 38.8615 5.60271 38.8615C6.17337 38.8615 6.72804 38.6935 7.21071 38.3735L10.6934 36.0429L14.24 38.3522C15.2667 39.0189 16.6027 38.9655 17.576 38.2215C18.5494 37.4749 18.9467 36.1895 18.5494 35.0002L17.336 31.5415L20.3067 29.1229C21.232 28.3442 21.576 27.0589 21.16 25.9229C20.744 24.7869 19.656 24.0242 18.4454 24.0242H14.7174L13.376 20.2562C12.9574 19.1309 11.8694 18.3735 10.6667 18.3735C9.46404 18.3735 8.37871 19.1309 7.95204 20.2722L6.61604 24.0215H2.88804C1.68004 24.0215 0.59204 24.7842 0.178706 25.9095C-0.23996 27.0429 0.0987064 28.3282 1.04004 29.1282L1.04271 29.1335ZM2.88804 26.6909H7.55737C8.12271 26.6909 8.62404 26.3362 8.81337 25.8055L10.464 21.1709H10.8694L12.52 25.8055C12.7067 26.3362 13.2107 26.6909 13.776 26.6909H18.4454L18.6054 27.0695L14.9254 30.0695C14.488 30.4242 14.32 31.0135 14.5094 31.5442L16.032 35.8855L15.6907 36.1202L11.408 33.3309C10.9627 33.0402 10.384 33.0429 9.93871 33.3389L5.73071 36.1575C5.69071 36.1842 5.65071 36.1975 5.60271 36.1975L5.38404 35.9282L6.84804 31.5309C7.02137 31.0055 6.85337 30.4242 6.42404 30.0775L2.72537 27.0695L2.89071 26.6962L2.88804 26.6909Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="-48" data-delay="560" data-scale="1"><path d="M22.376 18.467L25.36 20.8964L24.1813 24.4404C23.8133 25.6084 24.2266 26.8857 25.2053 27.619C25.7066 27.9977 26.3066 28.195 26.936 28.195C27.5066 28.195 28.0613 28.027 28.544 27.707L32.0266 25.3764L35.5733 27.6857C36.6 28.3524 37.936 28.2964 38.9093 27.555C39.8826 26.8084 40.28 25.523 39.8826 24.3337L38.6693 20.875L41.64 18.4564C42.5653 17.6777 42.9093 16.3924 42.4933 15.2564C42.0773 14.1204 40.9893 13.3577 39.7786 13.3577H36.0506L34.7093 9.5897C34.2906 8.46436 33.2026 7.70703 32 7.70703C30.7973 7.70703 29.712 8.46436 29.2853 9.6057L27.9493 13.355H24.2213C23.0133 13.355 21.9253 14.1177 21.512 15.243C21.0933 16.3764 21.432 17.6617 22.3733 18.4617L22.376 18.467ZM24.2213 16.0244H28.8906C29.456 16.0244 29.9573 15.6697 30.1466 15.139L31.7973 10.5044H32.2026L33.8533 15.139C34.04 15.6697 34.544 16.0244 35.1093 16.0244H39.7786L39.9386 16.403L36.2586 19.403C35.8213 19.7577 35.6533 20.347 35.8426 20.8777L37.3653 25.219L37.024 25.4537L32.7413 22.6644C32.296 22.3737 31.7173 22.379 31.272 22.6724L27.064 25.491C27.024 25.5177 26.984 25.531 26.936 25.531L26.7173 25.2617L28.1813 20.8644C28.3546 20.339 28.1866 19.7577 27.7573 19.411L24.0586 16.403L24.224 16.0297L24.2213 16.0244Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="-48" data-delay="700" data-scale="1"><path d="M43.7093 10.7576L46.6933 13.1869L45.5147 16.7309C45.1467 17.8989 45.56 19.1762 46.5413 19.9122C47.04 20.2829 47.6533 20.4856 48.2693 20.4856C48.84 20.4856 49.3947 20.3176 49.8773 19.9976L53.36 17.6669L56.9067 19.9762C57.9333 20.6456 59.272 20.5869 60.2427 19.8456C61.216 19.0989 61.6133 17.8136 61.216 16.6242L60.0027 13.1656L62.9733 10.7469C63.8987 9.96823 64.2427 8.68289 63.8267 7.54689C63.4107 6.41089 62.3227 5.64822 61.112 5.64822H57.384L56.0427 1.88023C55.624 0.754892 54.536 -0.00244141 53.3333 -0.00244141C52.1307 -0.00244141 51.0453 0.754892 50.6187 1.89623L49.2827 5.64556H45.5547C44.3493 5.64556 43.2587 6.40556 42.8453 7.53356C42.4267 8.66422 42.7653 9.95222 43.7067 10.7522L43.7093 10.7576ZM45.5547 8.31489H50.224C50.7893 8.31489 51.2907 7.96022 51.48 7.42956L53.1307 2.79489H53.536L55.1867 7.42956C55.3733 7.96022 55.8773 8.31489 56.4427 8.31489H61.112L61.272 8.69356L57.592 11.6936C57.1547 12.0482 56.9867 12.6376 57.176 13.1682L58.6987 17.5096L58.3573 17.7442L54.0747 14.9549C53.6267 14.6642 53.0507 14.6696 52.6053 14.9629L48.3973 17.7816C48.3573 17.8082 48.3173 17.8216 48.2693 17.8216L48.0507 17.5522L49.5147 13.1549C49.688 12.6296 49.52 12.0482 49.0907 11.7016L45.392 8.69356L45.5573 8.32022L45.5547 8.31489Z" fill="#FF0000"/></g></g></svg>
-        <h3 id="benefit-quality-title">QUALITÄT</h3>
-        <p>Da wir mit über 20 qualitätsgeprüften Herstellern zusammenarbeiten, können wir unseren Kunden völlig individuelle Lösungen anbieten</p>
-      </article>
-      <article class="benefit-card" tabindex="0" aria-labelledby="benefit-service-title">
-        <svg class="benefit-card__frame" viewBox="0 0 421 390" preserveAspectRatio="none" aria-hidden="true"><path d="M18 1H417Q420 1 420 4V372L403 389H4Q1 389 1 386V18Z" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-        <svg class="benefit-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="service-clip"><rect width="64" height="64"/></clipPath></defs><g clip-path="url(#service-clip)"><g data-icon-part="" data-x="0" data-y="0" data-delay="0" data-scale="0.75"><path d="M37.3334 54.6668C37.3334 55.4028 36.7361 56.0002 36.0001 56.0002H28.0001C27.2641 56.0002 26.6667 55.4028 26.6667 54.6668C26.6667 53.9308 27.2641 53.3335 28.0001 53.3335H36.0001C36.7361 53.3335 37.3334 53.9308 37.3334 54.6668Z" fill="white"/><path d="M52 29.3333C51.264 29.3333 50.6667 29.9307 50.6667 30.6667V45.3333H13.3333V44C13.3333 43.264 12.736 42.6667 12 42.6667C11.264 42.6667 10.6667 43.264 10.6667 44V52C10.6667 58.616 16.0507 64 22.6667 64H41.3333C47.9493 64 53.3333 58.616 53.3333 52V30.6667C53.3333 29.9307 52.736 29.3333 52 29.3333ZM41.3333 61.3333H22.6667C17.52 61.3333 13.3333 57.1467 13.3333 52V48H50.6667V52C50.6667 57.1467 46.48 61.3333 41.3333 61.3333Z M12.2747 6C14.416 2.29867 18.3973 0 22.6667 0H32C32.736 0 33.3333 0.597333 33.3333 1.33333C33.3333 2.06933 32.736 2.66667 32 2.66667H22.6667C19.3467 2.66667 16.248 4.456 14.5813 7.33333C14.2107 7.976 13.3867 8.18667 12.76 7.82133C12.1227 7.45067 11.904 6.63733 12.2747 6Z" fill="white"/></g><g data-icon-part="" data-x="-68" data-y="0" data-delay="240" data-scale="1"><path d="M22.2 41.8375C24.0213 43.0482 26.6667 41.7468 26.6587 39.3975L26.664 21.3388C26.664 16.9388 23.0667 13.3388 18.6667 13.3362H8.00267L8 13.3335C3.58133 13.3335 0 16.9148 0 21.3335V29.3308C0 33.7522 3.58133 37.3335 8 37.3335H15.6587L22.2027 41.8402L22.2 41.8375ZM2.66667 29.3335V21.3362C2.66667 18.3948 5.06133 16.0028 8.00267 16.0028H18.6667C21.608 16.0082 24 18.4002 23.9973 21.3415L23.992 39.4055C23.992 39.4828 23.976 39.5122 23.944 39.5442C23.8907 39.5975 23.8053 39.6322 23.712 39.6428L17.168 35.1362C16.7227 34.8295 16.1947 34.6668 15.656 34.6668H8C5.05867 34.6668 2.66667 32.2748 2.66667 29.3335Z" fill="white"/></g><g data-icon-part="" data-x="68" data-y="0" data-delay="440" data-scale="1"><path d="M55.9999 0H45.3333C40.9333 0.00533333 37.3359 3.60533 37.3359 8.00533L37.3413 26.064C37.3359 28.4133 39.9786 29.7147 41.7999 28.504L48.3439 23.9973H56.0026C60.4213 23.9973 64.0026 20.416 64.0026 15.9973V8C63.9999 3.584 60.4186 0 55.9999 0ZM61.3333 15.9973C61.3333 18.9387 58.9413 21.3307 55.9999 21.3307H48.3413C47.7999 21.3307 47.2746 21.4933 46.8293 21.8L40.2613 26.296C40.1919 26.296 40.1066 26.2587 40.0533 26.208C40.0213 26.176 40.0053 26.144 40.0053 26.0613L39.9999 8.00267C39.9999 5.06133 42.3919 2.66933 45.3306 2.66667H55.9946C58.9359 2.66667 61.3279 5.056 61.3279 7.99733V15.9947L61.3333 15.9973Z" fill="#FF0000"/></g></g></svg>
-        <h3 id="benefit-service-title">SERVICE</h3>
-        <p>Wir bieten Ihnen eine professionelle 30-minütige Beratung mit unserem Spezialisten und sind rund um die Uhr für Sie erreichbar. Unsere Mitarbeiter antworten Ihnen umgehend und erstellen Ihnen innerhalb eines Tages ein Angebot</p>
-      </article>
-      <article class="benefit-card" tabindex="0" aria-labelledby="benefit-money-title">
-        <svg class="benefit-card__frame" viewBox="0 0 421 390" preserveAspectRatio="none" aria-hidden="true"><path d="M18 1H417Q420 1 420 4V372L403 389H4Q1 389 1 386V18Z" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-        <svg class="benefit-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="money-clip"><rect width="64" height="64"/></clipPath></defs><g clip-path="url(#money-clip)"><g data-icon-part="" data-x="72" data-y="0" data-delay="0" data-scale="1"><path d="M62.6252 35.75H25.3337V38.5H62.6252V35.75Z" fill="#FF0000"/><path d="M62.6251 41.75H24.2866V44.5H62.6251V41.75Z" fill="#FF0000"/><path d="M54.1251 58.5H48.7439C46.3315 58.5 44.3689 56.5374 44.3689 54.125C44.3689 51.7126 46.3315 49.75 48.7439 49.75H54.1251C56.5375 49.75 58.5001 51.7126 58.5001 54.125C58.5001 56.5374 56.5375 58.5 54.1251 58.5ZM48.7439 52.5C47.8479 52.5 47.1189 53.229 47.1189 54.125C47.1189 55.021 47.8479 55.75 48.7439 55.75H54.1251C55.0211 55.75 55.7501 55.021 55.7501 54.125C55.7501 53.229 55.0211 52.5 54.1251 52.5H48.7439Z" fill="#FF0000"/><path d="M24.18 31.625H58.625C60.834 31.625 62.625 33.416 62.625 35.625V58.625C62.625 60.834 60.834 62.625 58.625 62.625H21.125C18.916 62.625 17.125 60.834 17.125 58.625V50.8" stroke="white" stroke-width="2.75" stroke-linecap="round"/></g><g data-icon-part="" data-x="0" data-y="-68" data-delay="280" data-scale="1"><path d="M37.5042 12.0205C36.587 11.6962 35.5755 11.307 35.0286 10.878C34.9688 10.8311 34.9035 10.6407 34.9525 10.3805C34.9763 10.254 35.0861 9.83163 35.4985 9.7075C36.4395 9.42375 37.042 9.89463 37.1071 9.94888C37.3521 10.175 37.6518 10.2902 38.0116 10.2902C38.771 10.2902 39.3866 9.67462 39.3866 8.91525C39.3866 8.51562 39.215 8.15687 38.9427 7.90562L38.9438 7.9045C38.6213 7.60713 38.0512 7.2465 37.3108 7.03862V6.875C37.3108 6.11563 36.6952 5.5 35.9358 5.5C35.1765 5.5 34.5608 6.11563 34.5608 6.875V7.1235C33.3733 7.5395 32.4938 8.578 32.2502 9.871C32.015 11.119 32.4293 12.334 33.3316 13.0416C34.189 13.7142 35.4033 14.1944 36.5878 14.613C37.3352 14.8771 37.411 15.4148 37.343 15.8191C37.2462 16.3948 36.7617 17.017 35.9267 17.0225C34.9725 17.0287 34.7228 16.9897 34.0161 16.5275C33.3806 16.1116 32.5283 16.2899 32.1127 16.9254C31.697 17.5609 31.8751 18.413 32.5106 18.8289C33.2818 19.3335 33.8892 19.5775 34.5608 19.6886V19.8749C34.5608 20.6342 35.1765 21.2499 35.9358 21.2499C36.6952 21.2499 37.3108 20.6342 37.3108 19.8749V19.542C38.8458 19.0094 39.8265 17.6334 40.055 16.2751C40.3731 14.3823 39.3481 12.6723 37.5042 12.0205Z" fill="white"/><path d="M35.9999 26.7502C43.3749 26.7502 49.375 20.7502 49.375 13.3751C49.375 6 43.375 0 35.9999 0C28.6248 0 22.6248 6 22.6248 13.3751C22.6248 20.7502 28.6249 26.7502 35.9999 26.7502ZM35.9999 2.75C41.8586 2.75 46.625 7.51638 46.625 13.3751C46.625 19.2339 41.8586 24.0002 35.9999 24.0002C30.1411 24.0002 25.3748 19.2339 25.3748 13.3751C25.3748 7.51638 30.1411 2.75 35.9999 2.75Z" fill="white"/></g><g data-icon-part="" data-x="0" data-y="-68" data-delay="480" data-scale="1"><circle cx="13.375" cy="38.125" r="12" stroke="white" stroke-width="2.75"/><path d="M14.8796 36.77C13.9623 36.4458 12.9508 36.0565 12.404 35.6275C12.3442 35.5806 12.2788 35.3903 12.3278 35.13C12.3516 35.0035 12.4615 34.5811 12.8737 34.4569C13.8146 34.1736 14.4117 34.6411 14.4767 34.6954C14.7217 34.9215 15.027 35.0398 15.3867 35.0398C16.1461 35.0398 16.7617 34.4241 16.7617 33.6648C16.7617 33.265 16.5902 32.9064 16.3178 32.6551L16.3188 32.654C15.9963 32.3566 15.4262 31.9961 14.6858 31.7883V31.6245C14.6858 30.8651 14.0702 30.2495 13.3108 30.2495C12.5515 30.2495 11.9358 30.8651 11.9358 31.6245V31.8729C10.7483 32.289 9.86884 33.3275 9.62521 34.6205C9.39009 35.8685 9.80446 37.0835 10.7066 37.7911C11.564 38.4638 12.7783 38.9439 13.9628 39.3625C14.7102 39.6266 14.786 40.1643 14.7181 40.5686C14.6213 41.1443 14.1368 41.7665 13.3017 41.772C12.3481 41.7785 12.098 41.7394 11.3911 41.277C10.7557 40.8615 9.90346 41.0395 9.48771 41.675C9.07196 42.3104 9.25009 43.1626 9.88559 43.5784C10.6568 44.083 11.2642 44.327 11.9358 44.4381V44.6244C11.9358 45.3838 12.5515 45.9994 13.3108 45.9994C14.0702 45.9994 14.6858 45.3838 14.6858 44.6244V44.2915C16.2208 43.7589 17.2016 42.3829 17.43 41.0246C17.7485 39.1318 16.7235 37.4218 14.8796 36.77Z" fill="white"/></g></g></svg>
-        <h3 id="benefit-money-title">PREISPOLITIK</h3>
-        <p>Dank unserer breiten Produktpalette können wir für jedes Budget die passende Ausrüstung für unsere Kunden anbieten. Von den einfachsten und kostengünstigsten Lösungen bis hin zu den exklusivsten Premium-Produkten</p>
-      </article>
-    </div>
-  </section>
+  </div>
+  <!-- /МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ -->
 
-  <dialog class="enquiry">
-    <button class="enquiry__close" type="button" aria-label="Schließen">×</button>
-    <h2>IHREN RABATT SICHERN</h2>
-    <p>40 % auf ausgewählte Artikel.</p>
-    <p class="enquiry__note">Dies ist eine Designvorschau. Das Anfrageformular wird in der finalen Website ergänzt.</p>
-    <button class="cut-button" type="button" data-close-enquiry>SCHLIESSEN</button>
-  </dialog>
+  <!-- Сторонние плагины (локально) -->
+  <script src="assets/plugins/jquery/jquery.min.js" defer></script>
+  <script src="assets/plugins/jquery-inputmask/jquery.inputmask.min.js" defer></script>
+  <script src="assets/plugins/swiper/swiper-bundle.min.js" defer></script>
+  <script src="assets/plugins/leaflet/leaflet.js" defer></script>
+  <script src="assets/plugins/leaflet-markercluster/leaflet.markercluster.js" defer></script>
+
+  <!-- Скрипты проекта -->
+  <script src="assets/js/sprite-fallback.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

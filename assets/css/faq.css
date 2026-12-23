@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Блок 12: Вопросы и ответы (FAQS) + Карточка обратной связи / контактов
+   - Левая колонка: аккордеон (кликабельна вся плашка, рамка 1px #222221).
+   - Правая колонка: карточка контактов (580px ПК, рамка 1px #FF0000,
+     скосы 40x40px сверху слева и 16x16px снизу справа, чистый CSS).
+   ========================================================================== */
+
+.faq__layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   Левая колонка: аккордеон
+   -------------------------------------------------------------------------- */
+
+.faq__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Двойная обёртка для непрерывной рамки 1px на скосах 16x16px */
+.faq-item {
+  width: 100%;
+  padding: 1px;
+  background-color: var(--color-dark);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.faq-item:hover {
+  background-color: #3a3a39;
+}
+
+.faq-item__inner {
+  width: 100%;
+  padding: 32px 40px;
+  background-color: var(--color-bg);
+}
+
+.faq-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.faq-item__question {
+  margin: 0;
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+/* Кнопка открытия/закрытия: размеры и скос идентичны .slider-btn--next */
+.faq-item__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 46px;
+  background-color: var(--color-gray-dark);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.faq-item__toggle-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  /* Исходная иконка смотрит влево: -90deg = вниз (закрыто), 90deg = вверх (открыто) */
+  transform: rotate(-90deg);
+  transition: transform var(--transition-base);
+}
+
+/* Открытое состояние пункта FAQ */
+.faq-item.is-open .faq-item__toggle {
+  background-color: var(--color-red);
+}
+
+.faq-item.is-open:hover .faq-item__toggle {
+  background-color: var(--color-red-hover);
+}
+
+.faq-item.is-open .faq-item__toggle-icon {
+  transform: rotate(90deg);
+}
+
+/* Ответ (по умолчанию скрыт, раскрывается через jQuery) */
+.faq-item__body {
+  display: none;
+}
+
+.faq-item.is-open .faq-item__body {
+  display: block;
+}
+
+.faq-item__answer {
+  padding-top: 16px;
+  color: var(--color-gray);
+}
+
+.faq-item__answer p + p {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Правая колонка: карточка обратной связи и контактов
+   Ширина 580px (ПК), высота строго по контенту, красная рамка 1px,
+   скос 40x40px сверху слева и 16x16px снизу справа (чистый CSS, r=4px)
+   -------------------------------------------------------------------------- */
+
+.faq-contact,
+.faq-contact__inner {
+  border-radius: 0 4px 0 4px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    37.66px 0,
+    0 37.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    41.66px 0,
+    0 41.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    37.66px 0,
+    0 37.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    41.66px 0,
+    0 41.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  mask-repeat: no-repeat;
+}
+
+.faq-contact {
+  flex: 0 0 580px;
+  width: 580px;
+  align-self: flex-start;
+  padding: 1px;
+  background-color: var(--color-red);
+}
+
+.faq-contact__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+  width: 100%;
+  padding: 50px;
+  background-color: var(--color-bg);
+}
+
+.faq-contact__title {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.faq-contact__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Телефон: Overpass Bold 700, 40px ПК / 30px планшет / 26px мобильный */
+.faq-contact__phone {
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--color-red);
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.faq-contact__phone:hover,
+.faq-contact__phone:focus-visible {
+  color: var(--color-red-hover);
+}
+
+.faq-contact__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.faq-contact__email {
+  color: var(--color-white);
+  transition: color var(--transition-base);
+}
+
+.faq-contact__email:hover,
+.faq-contact__email:focus-visible {
+  color: var(--color-red);
+}
+
+.faq-contact__address {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.faq-contact__socials {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.faq-contact__socials-title {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.faq-contact__socials-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.faq-contact__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transition: opacity var(--transition-base);
+}
+
+.faq-contact__social-link:hover,
+.faq-contact__social-link:focus-visible {
+  opacity: 0.8;
+}
+
+.faq-contact__social-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Промежуточный десктоп (1200px — 1399px) */
+@media (max-width: 1399px) {
+  .faq__layout {
+    gap: 48px;
+  }
+
+  .faq-contact {
+    flex-basis: 500px;
+    width: 500px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): вертикальная раскладка, отступ 24px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .faq__layout {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .faq__list {
+    width: 100%;
+  }
+
+  .faq-item__inner {
+    padding: 24px;
+  }
+
+  .faq-item__head {
+    gap: 16px;
+  }
+
+  .faq-item__toggle {
+    width: 50px;
+    height: 36px;
+  }
+
+  .faq-contact {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .faq-contact__inner {
+    gap: 24px;
+    padding: 40px;
+  }
+
+  .faq-contact__phone {
+    font-size: 30px;
+  }
+
+  .faq-contact__meta {
+    margin-top: 16px;
+  }
+
+  .faq-contact__socials {
+    gap: 16px;
+  }
+
+  .faq-contact__social-link {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .faq-contact__inner {
+    padding: 24px;
+  }
+
+  .faq-contact__phone {
+    font-size: 26px;
+  }
+
+  .faq-contact__btn {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

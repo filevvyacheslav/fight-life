@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Секция: Клиенты (WIR LIEBEN UNSERE KUNDEN) — слайдер логотипов (Swiper)
+   Обрезка строго по ширине контента контейнера, пролистывание по 1 логотипу
+   ========================================================================== */
+
+.clients__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: var(--gap-block-content);
+  text-align: center;
+}
+
+.clients__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.clients__subtitle {
+  color: var(--color-white);
+}
+
+/* Контейнер слайдера: строгая обрезка по ширине контента */
+.clients__slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.clients__slider .swiper-wrapper {
+  align-items: center;
+}
+
+/* Один слайд-логотип: ширина auto под реальные пропорции */
+.clients__slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 220px;
+}
+
+/* Универсальные ограничения логотипов под загрузки из админки WordPress */
+.clients__logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 260px;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+/* Нижняя панель навигации: [Prev] — [Пагинация по центру] — [Next] */
+.clients__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: var(--gap-block-content);
+}
+
+/* Пагинация: прямоугольники 30x3px (ПК/планшет) и 16x3px (мобильный), перенос рядов */
+.clients__pagination {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 7px;
+  width: auto;
+}
+
+.clients__pagination .swiper-pagination-bullet {
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin: 0 !important;
+  border-radius: 0;
+  background-color: var(--color-gray-dark);
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.clients__pagination .swiper-pagination-bullet:hover {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.clients__pagination .swiper-pagination-bullet-active {
+  background-color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): gap заголовка 8px, логотипы max 130x110px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .clients__head {
+    gap: 8px;
+  }
+
+  .clients__slide {
+    height: 110px;
+  }
+
+  .clients__logo {
+    max-width: 130px;
+    max-height: 110px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): прямоугольники пагинации 16x3px с переносом в ряды
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .clients__pagination .swiper-pagination-bullet {
+    width: 16px;
+  }
+}

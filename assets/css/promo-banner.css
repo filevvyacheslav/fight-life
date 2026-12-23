@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Переиспользуемый компонент: Промо-баннер (.promo-banner)
+   Слои:
+   1. Фоновое изображение (.promo-banner__bg) — на всю ширину и высоту секции.
+   2. Декоративный SVG-логотип 20% (.promo-banner__watermark) — строго за фото.
+   3. Фотография с прозрачностью (.promo-banner__athlete) — поверх логотипа.
+   ========================================================================== */
+
+.promo-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Слой 1: фоновая картинка на всю площадь секции без повторов */
+.promo-banner__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Двухколоночная сетка внутри общего контейнера */
+.promo-banner__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: 32px;
+}
+
+/* Левая колонка: текст + кнопка */
+.promo-banner__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.promo-banner__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.promo-banner__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.promo-banner__desc {
+  max-width: 540px;
+  color: var(--color-white);
+}
+
+/* Единый отступ между текстовой и контентной/кнопочной частью */
+.promo-banner__actions {
+  margin-top: var(--gap-block-content);
+}
+
+/* Правая колонка: SVG-подложка + фото поверх неё, прижатое к нижнему краю */
+.promo-banner__media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100%;
+}
+
+/* Слой 2: декоративный SVG-логотип на 100% высоты блока строго за фото */
+.promo-banner__watermark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Слой 3: фото атлета с альфа-каналом поверх SVG-логотипа */
+.promo-banner__athlete {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 132%;
+  max-width: 890px;
+  height: auto;
+  filter: drop-shadow(30px 24px 44px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Промежуточный десктоп (1200px — 1399px) */
+@media (max-width: 1399px) {
+  .promo-banner__inner {
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): отступы текста 48px сверху/снизу, gap 8px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .promo-banner__inner {
+    grid-template-columns: minmax(0, 355px) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .promo-banner__content {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .promo-banner__text {
+    gap: 8px;
+  }
+
+  .promo-banner__athlete {
+    width: 145%;
+    max-width: 560px;
+    transform: translateX(8%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): вертикальная композиция
+   Текст -> Кнопка на 100% -> Фото поверх SVG-логотипа (ширина 100% контейнера)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .promo-banner__inner {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .promo-banner__content {
+    padding-top: 32px;
+    padding-bottom: 0;
+  }
+
+  .promo-banner__desc {
+    max-width: 100%;
+  }
+
+  .promo-banner__actions {
+    width: 100%;
+  }
+
+  .promo-banner__btn {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .promo-banner__media {
+    margin-top: 24px;
+    min-height: 0;
+  }
+
+  /* На мобильном SVG-логотип растянут по ширине контентной части (100%) внизу за фото */
+  .promo-banner__watermark {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    transform: none;
+  }
+
+  .promo-banner__athlete {
+    width: 126%;
+    max-width: 420px;
+    transform: none;
+  }
+}

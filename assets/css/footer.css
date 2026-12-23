@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Блок 14: Подвал сайта (Footer)
+   Для WordPress: выносится в footer.php (3 области меню wp_nav_menu).
+   Единая HTML-разметка без дублирования:
+   - ПК: 4 колонки в ряд (лого + копирайт слева, прижатый к нижнему краю).
+   - Планшет: 3 колонки меню сверху, бренд (лого слева, копирайт справа) снизу.
+   - Мобильный: 1 отцентрированная колонка (3 меню -> лого -> копирайт).
+   ========================================================================== */
+
+.footer {
+  margin-top: var(--section-gap);
+  border-top: 1px solid var(--color-gray-dark);
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 32px;
+}
+
+/* Колонка бренда: логотип сверху, копирайт прижат к нижнему краю на ПК */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  width: 220px;
+}
+
+.footer__logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.footer__copyright {
+  margin: 0;
+  color: var(--color-gray);
+}
+
+/* Колонки меню подвала */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer__heading {
+  margin: 0;
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer__link {
+  color: var(--color-gray);
+  transition: color var(--transition-base);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--color-red);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (640px — 1199px):
+   1-й ряд — 3 колонки меню; 2-й ряд — логотип слева, копирайт справа по центру Y
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .footer {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .footer__inner {
+    flex-wrap: wrap;
+    row-gap: 44px;
+    column-gap: 24px;
+  }
+
+  .footer__col {
+    order: 1;
+  }
+
+  .footer__brand {
+    order: 2;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer__logo {
+    width: 100px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px):
+   1 колонка по центру: 3 меню -> бренд (лого + копирайт с gap 16px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .footer {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer__col {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer__list {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer__brand {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+}

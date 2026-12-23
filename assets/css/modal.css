@@ -1,0 +1,399 @@
+/* ==========================================================================
+   Этап 11: Переиспользуемое модальное окно обратной связи / заказа (YOUR ORDER)
+   - Затемнение фона: rgba(0, 0, 0, 0.8), центрирование с вертикальным скроллом.
+   - Ширина окна: 630px (ПК) / 480px (Планшет) / 312px (Мобильный).
+   - Скосы окна (чистый CSS, r=4px): 24x24px сверху слева, 16x16px снизу справа.
+   - Крестик закрытия снаружи с отступом 8px (справа на ПК/планшете, сверху на мобильном).
+   - Поля ввода с плавающими лейблами (70px ПК / 60px планшет и мобильный).
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  display: none;
+  overflow-y: auto;
+  padding: 32px 16px;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal__backdrop {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__wrap {
+  position: relative;
+  width: 630px;
+  max-width: calc(100% - 80px);
+  margin: auto;
+}
+
+/* Кнопка закрытия (крестик снаружи окна с отступом 8px справа на ПК и планшете) */
+.modal__close {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.modal__close:hover,
+.modal__close:focus-visible {
+  color: var(--color-red);
+}
+
+.modal__close-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Тело окна: скос 24x24px (верхний левый) + 16x16px (нижний правый), r=4px, чистый CSS */
+.modal__dialog {
+  width: 100%;
+  padding: 50px;
+  background-color: var(--color-gray-light);
+  color: var(--color-dark);
+  border-radius: 0 4px 0 4px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.82px, #000 15.57px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    26px 26px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.82px, #000 15.57px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    26px 26px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  mask-repeat: no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   Форма внутри модального окна (вертикальный отступ 24px между всеми блоками)
+   -------------------------------------------------------------------------- */
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal-form__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.modal-form__title {
+  margin: 0;
+  color: var(--color-dark);
+  text-transform: uppercase;
+}
+
+.modal-form__subtitle {
+  margin: 0;
+  color: var(--color-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Поля ввода с плавающим лейблом (высота 70px ПК / 60px планшет и мобильный)
+   Связка «лейбл P6 + 6px + текст P4» вертикально отцентрирована внутри поля
+   -------------------------------------------------------------------------- */
+
+.modal-field {
+  position: relative;
+  width: 100%;
+  height: 70px;
+  background-color: var(--color-white);
+  cursor: text;
+}
+
+.modal-field.is-error {
+  box-shadow: inset 0 0 0 1px var(--color-red);
+}
+
+.modal-field__label {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 24px;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition:
+    top var(--transition-fast),
+    transform var(--transition-fast),
+    font-size var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.modal-field__input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 36px 24px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-dark);
+  caret-color: var(--color-dark);
+}
+
+.modal-field__input:focus-visible {
+  outline: none;
+}
+
+/* Активное состояние: фокус или наличие введённого значения */
+.modal-field.is-focused .modal-field__label,
+.modal-field.is-filled .modal-field__label {
+  top: 12px;
+  transform: translateY(0);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #888888;
+}
+
+/* --------------------------------------------------------------------------
+   Чекбокс согласия с политикой конфиденциальности
+   -------------------------------------------------------------------------- */
+
+.modal-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.modal-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 4px;
+  background-color: rgba(255, 0, 0, 0.2);
+  transition: background-color var(--transition-fast);
+}
+
+.modal-checkbox__icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  color: var(--color-white);
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.modal-checkbox__input:checked + .modal-checkbox__box {
+  background-color: var(--color-red);
+}
+
+.modal-checkbox__input:checked + .modal-checkbox__box .modal-checkbox__icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal-checkbox__input:focus-visible + .modal-checkbox__box {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.modal-checkbox__text {
+  color: var(--color-dark);
+}
+
+.modal-checkbox__link {
+  color: var(--color-red);
+  text-decoration: none;
+}
+
+.modal-checkbox__link:hover,
+.modal-checkbox__link:focus-visible {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Сообщение об ошибке валидации и заглушка успешной отправки
+   -------------------------------------------------------------------------- */
+
+.modal-form__error {
+  display: none;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-red);
+  text-align: center;
+}
+
+.modal-form__error.is-visible {
+  display: block;
+}
+
+.modal-form__success {
+  display: none;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-dark);
+  text-align: center;
+}
+
+.modal-form__success.is-visible {
+  display: block;
+}
+
+/* Кнопка отправки на всю ширину формы */
+.modal-form__submit {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): ширина окна 480px, padding 40px, поля 60px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .modal__wrap {
+    width: 480px;
+  }
+
+  .modal__dialog {
+    padding: 40px;
+  }
+
+  .modal-form__head {
+    gap: 8px;
+  }
+
+  .modal-form__subtitle {
+    font-size: 14px;
+  }
+
+  .modal-field {
+    height: 60px;
+  }
+
+  .modal-field__label {
+    left: 20px;
+    right: 20px;
+    font-size: 14px;
+  }
+
+  .modal-field__input {
+    padding: 31px 20px 9px;
+    font-size: 14px;
+  }
+
+  .modal-field.is-focused .modal-field__label,
+  .modal-field.is-filled .modal-field__label {
+    top: 10px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .modal-form__error,
+  .modal-form__success {
+    font-size: 15px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): ширина 312px, padding 24px, крестик 24px сверху справа
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .modal {
+    padding: 40px 4px 24px;
+  }
+
+  .modal__wrap {
+    width: calc(100% - 16px);
+    max-width: 312px;
+  }
+
+  .modal__close {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .modal__dialog {
+    padding: 24px;
+  }
+}

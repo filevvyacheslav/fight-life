@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Блок 13: SEO-блок (сворачиваемый / разворачиваемый текст)
+   - По умолчанию: ровно 3 строки с многоточием "..." в конце.
+   - По клику на "Lesen Sie mehr...": раскрываются 3 абзаца целиком,
+     кнопка меняется на "Weniger anzeigen".
+   ========================================================================== */
+
+.seo-block__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.seo-block__text {
+  color: var(--color-gray);
+}
+
+/* Свёрнутое состояние: 3 строки с многоточием на любой ширине экрана */
+.seo-block__text:not(.is-expanded) {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.seo-block__text:not(.is-expanded) p {
+  display: inline;
+}
+
+.seo-block__text:not(.is-expanded) p:not(:last-child)::after {
+  content: " ";
+}
+
+/* Развёрнутое состояние: полноценные 3 абзаца с отступами */
+.seo-block__text.is-expanded p {
+  display: block;
+}
+
+.seo-block__text.is-expanded p + p {
+  margin-top: 14px;
+}
+
+.seo-block__toggle {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 0;
+  color: var(--color-red);
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.seo-block__toggle:hover,
+.seo-block__toggle:focus-visible {
+  color: var(--color-red-hover);
+}
+
+@media (max-width: 1199px) {
+  .seo-block__title {
+    margin-bottom: 8px;
+  }
+}

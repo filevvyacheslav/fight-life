@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Единая скролл-сцена: Блок «О компании» -> Галерея -> «Видеоблок»
+   Секция сохраняет естественную высоту (соседние блоки сверху и снизу всегда видны),
+   а вся страница фиксируется на месте в центре экрана на время проигрывания фаз.
+   ========================================================================== */
+
+.about-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-scene__sticky {
+  position: relative;
+  width: 100%;
+}
+
+/* Два взаимозаменяемых слоя (О компании и Видеоблок) без лишнего вертикального зазора */
+.about-scene__stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.about-scene__layer {
+  width: 100%;
+  min-width: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.12s linear, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Слой 1: Блок «О компании» (EIN PAAR WORTE ZU FIGHT LIFE!)
+   Задаёт естественную высоту сцены, чтобы отступы между секциями были строго 120 / 72 / 48px
+   -------------------------------------------------------------------------- */
+
+.about-block {
+  position: relative;
+  z-index: 2;
+}
+
+.about-block__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.about-block__title {
+  flex: 0 0 auto;
+  max-width: 530px;
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+/* Окно прокрутки текста (видимы ровно первые 3 строки в исходном состоянии) */
+.about-block__desc-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: calc(3 * 1.6em);
+  overflow: hidden;
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* Лёгкий градиент снизу окна текста, подсказывающий о продолжении при скролле */
+.about-block__desc-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity var(--transition-fast);
+}
+
+.about-block__desc-wrap.is-text-end::after {
+  opacity: 0;
+}
+
+.about-block__desc-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  will-change: transform;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-block__desc {
+  color: var(--color-white);
+}
+
+/* Горизонтальная фотогалерея (старт по левому краю контейнера, вылет вправо) */
+.about-gallery {
+  margin-top: var(--gap-block-content);
+  padding-left: max(var(--container-padding), calc((100% - var(--container-max-width)) / 2 + var(--container-padding)));
+  overflow: hidden;
+}
+
+.about-gallery__track {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: max-content;
+  padding-right: var(--container-padding);
+  will-change: transform;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-gallery__item {
+  flex: 0 0 auto;
+  height: 400px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.about-gallery__img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Слой 2: «Видеоблок» (TOP TEAM SIBERIA)
+   Наложен строго поверх слоя «О компании» и плавно заменяет его в Фазе 3
+   -------------------------------------------------------------------------- */
+
+.video-block {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.98);
+}
+
+.video-block > .container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.video-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.video-card__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.video-card__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.video-card__frame:hover .video-card__poster {
+  transform: scale(1.02);
+}
+
+/* Лёгкий градиент снизу превью для чёткой читаемости заголовка */
+.video-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.15) 55%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+/* Кнопка Play (геометрия Кнопки 1 + белая иконка Play 32px / 20px) */
+.video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 112px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+}
+
+.video-card__play-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-white);
+}
+
+/* Заголовок видео поверх превью (ПК и планшет) */
+.video-card__title {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  z-index: 2;
+  color: var(--color-white);
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Контейнер встроенного плеера (активируется по клику на Play через jQuery) */
+.video-card__player {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+}
+
+.video-card.is-playing .video-card__player {
+  display: flex;
+}
+
+.video-card__embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-card__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: var(--color-white);
+}
+
+.video-card__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  color: var(--color-white);
+  background-color: rgba(0, 0, 0, 0.72);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.video-card__close:hover,
+.video-card__close:focus-visible {
+  background-color: var(--color-red);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px):
+   H2 max-width 280px, gap 64px, высота фото 240px, Play icon 20px,
+   заголовок видео max-width 510px с отступами 32px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .about-block__head {
+    gap: 64px;
+  }
+
+  .about-block__title {
+    max-width: 280px;
+  }
+
+  .about-block__desc-wrap {
+    font-size: 16px;
+  }
+
+  .about-block__desc-inner {
+    gap: 8px;
+  }
+
+  .about-gallery__item {
+    height: 240px;
+  }
+
+  .video-card__play {
+    width: 96px;
+  }
+
+  .video-card__play-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .video-card__title {
+    left: 32px;
+    right: 32px;
+    bottom: 32px;
+    max-width: 510px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px):
+   Текстовая шапка вертикально (gap 8px), высота фото 180px,
+   заголовок видео переносится ПОД видео (margin-top 16px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .about-block__head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-block__title {
+    max-width: 100%;
+  }
+
+  .about-block__desc-wrap {
+    width: 100%;
+  }
+
+  .about-gallery__item {
+    height: 180px;
+  }
+
+  .video-card {
+    height: auto;
+  }
+
+  .video-card__frame {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-card__play {
+    width: 84px;
+  }
+
+  /* На мобильном заголовок выводится под видео с отступом 16px */
+  .video-card__title {
+    position: static;
+    max-width: 100%;
+    margin-top: 16px;
+    pointer-events: auto;
+  }
+}

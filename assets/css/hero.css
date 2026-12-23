@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Секция: Первый блок главной страницы — Hero-слайдер
+   Высота: 580px (ПК) / 330px (Планшет) / 465px (Мобильный)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.hero__slider {
+  position: relative;
+  width: 100%;
+  height: 580px;
+}
+
+.hero__slide {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Фоновая картинка слайда */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Лёгкое затемнение слева для гарантированного контраста текста на любых фото */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  pointer-events: none;
+}
+
+/* Более деликатный оверлей для 1-го слайда (тёмный фон уже заложен в фото бойца) */
+.hero__slide--fighter .hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.18) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Контент внутри слайда */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+/* Верхняя текстовая группа (H1 + P1) */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+.hero__subtitle {
+  max-width: 730px;
+  color: var(--color-white);
+}
+
+/* Кнопка CTA («Кнопка 1») */
+.hero__actions {
+  margin-top: 64px;
+}
+
+/* --------------------------------------------------------------------------
+   Общая навигация слайдера (прикреплена к нижней части, не листается)
+   [Левый трек] — [<] — [01 /04] — [>] — [Правый трек]
+   -------------------------------------------------------------------------- */
+
+.hero-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hero-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+/* Прогрессбары (1px высота, трек rgba(255,255,255,0.2), заполнение #FFFFFF) */
+.hero-nav__track {
+  position: relative;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.hero-nav__track--left {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.hero-nav__track--right {
+  flex: 1 1 auto;
+  min-width: 24px;
+}
+
+.hero-nav__fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-white);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Стрелки навигации (16x16px, расширенная область клика через ::before) */
+.hero-nav__arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.hero-nav__arrow::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.hero-nav__arrow:hover,
+.hero-nav__arrow:focus-visible {
+  color: var(--color-red);
+}
+
+.hero-nav__arrow-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Счётчик слайдов (01 /04) */
+.hero-nav__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-shrink: 0;
+  font-family: var(--font-base);
+  font-weight: 400;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.hero-nav__current {
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--color-white);
+}
+
+.hero-nav__total {
+  font-size: 20px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): высота 330px, отступы 32px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .hero__slider,
+  .hero__slide {
+    height: 330px;
+  }
+
+  .hero__content {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .hero__text {
+    gap: 8px;
+  }
+
+  .hero__subtitle {
+    max-width: 420px;
+  }
+
+  .hero__actions {
+    margin-top: 24px;
+  }
+
+  .hero-nav {
+    bottom: 32px;
+  }
+
+  .hero-nav__inner {
+    gap: 12px;
+  }
+
+  .hero-nav__track--left {
+    width: 40px;
+  }
+
+  .hero-nav__current {
+    font-size: 24px;
+  }
+
+  .hero-nav__total {
+    font-size: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): высота 465px, отступы 24px, боец в правом нижнем углу
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .hero__slider,
+  .hero__slide {
+    height: 465px;
+  }
+
+  .hero__bg {
+    object-position: 80% bottom;
+  }
+
+  .hero__slide--fighter .hero__bg {
+    top: auto;
+    height: 76%;
+    object-position: 78% bottom;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.42) 52%,
+      rgba(0, 0, 0, 0.52) 100%
+    );
+  }
+
+  .hero__slide--fighter .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.92) 24%,
+      rgba(0, 0, 0, 0.45) 42%,
+      rgba(0, 0, 0, 0.08) 65%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+  }
+
+  .hero__content {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .hero__subtitle {
+    max-width: 265px;
+  }
+
+  .hero-nav {
+    bottom: 24px;
+  }
+}
+
+/* Узкие экраны (320px — 359px): предотвращаем переполнение заголовка FIGHT LIFE */
+@media (max-width: 359px) {
+  .hero__title {
+    font-size: 40px;
+  }
+}

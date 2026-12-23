@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Секция: Преимущества (UNSERE VORTEILE) + анимация SVG-иконок
+   Сетка: 3 колонки (ПК и Планшет) / 1 колонка (Мобильный), gap 24px
+   ========================================================================== */
+
+.advantages__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Карточка преимущества: непрерывная рамка 1px (#222221) со скосами 16x16 и скруглением 4px */
+.advantage-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 1px;
+  background-color: var(--color-dark);
+  transition: background-color var(--transition-base);
+}
+
+.advantage-card:hover {
+  background-color: rgba(255, 0, 0, 0.55);
+}
+
+.advantage-card__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 48px;
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+/* Контейнер анимируемой SVG-иконки (64x64 ПК / 40x40 планшет и мобильный) */
+.advantage-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 40px;
+  flex-shrink: 0;
+}
+
+.advantage-card__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Текстовый блок внутри карточки */
+.advantage-card__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.advantage-card__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.advantage-card__desc {
+  color: var(--color-gray);
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Анимация SVG-иконок преимуществ без добавления лишних контуров (stroke: none):
+   плавное раскрытие белых элементов (clip-path) + акцентное появление красных.
+   Запускается классом .is-animating через jQuery при появлении во viewport
+   и повторно при mouseenter на конкретную карточку.
+   -------------------------------------------------------------------------- */
+
+.advantage-svg__outline {
+  fill: var(--color-white);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.advantage-svg__accent {
+  fill: var(--color-red);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.advantage-card.is-animating .advantage-svg__outline {
+  animation: flSvgRevealOutline 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.advantage-card.is-animating .advantage-svg__accent {
+  animation: flSvgPopAccent 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes flSvgRevealOutline {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes flSvgPopAccent {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(-4px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Уважение системной настройки снижения анимаций */
+@media (prefers-reduced-motion: reduce) {
+  .advantage-card.is-animating .advantage-svg__outline,
+  .advantage-card.is-animating .advantage-svg__accent {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): 3 колонки, padding 32px, иконка 40x40, отступы 24px / 8px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .advantage-card__inner {
+    padding: 32px;
+  }
+
+  .advantage-card__icon-wrap {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 24px;
+  }
+
+  .advantage-card__text {
+    gap: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): 1 колонка, gap 24px, padding 32px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .advantages__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

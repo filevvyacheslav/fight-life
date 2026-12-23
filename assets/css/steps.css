@@ -1,0 +1,540 @@
+/* ==========================================================================
+   Секция: 5 шагов сотрудничества (5 SCHRITTE ZUR ZUSAMMENARBEIT MIT FIGHT LIFE)
+   Вертикальная линия 2px, шахматное расположение, асимметричные скосы 40px / 16px,
+   индивидуальные анимации 5 SVG-иконок (запуск через jQuery).
+   ========================================================================== */
+
+.steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Один шаг: padding-top 18px совмещает верхнюю грань карточки ровно с центром плашки (36px / 2) */
+.steps__item {
+  position: relative;
+  padding-top: 18px;
+}
+
+/* Красная вертикальная линия 2px: тянется от центра текущей плашки к центру следующей,
+   автоматически заканчивается в центре плашки 5-го (последнего) шага */
+.steps__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: -42px;
+  left: 50%;
+  z-index: 1;
+  width: 2px;
+  background-color: var(--color-red);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Красная плашка номера шага (100x36 ПК/планшет, 48x36 мобильный) */
+.steps__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 36px;
+  background-color: var(--color-red);
+  font-family: var(--font-base);
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-white);
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.steps__badge-text {
+  margin-right: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Карточка шага: фон rgba(34, 34, 34, 0.3), overflow: hidden (для выезда 5-й иконки)
+   -------------------------------------------------------------------------- */
+
+.step-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  width: 50%;
+  padding: 40px;
+  background-color: rgba(34, 34, 34, 0.3);
+  overflow: hidden;
+}
+
+/* Нечётные шаги (1, 3, 5): слева от линии, иконка слева, текст справа,
+   верхний левый скос 40x40, нижний правый 16x16 */
+.steps__item:nth-child(odd) .step-card {
+  margin-right: auto;
+  border-radius: 0 4px 0 4px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    37.66px 0,
+    0 37.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    41.66px 0,
+    0 41.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    37.66px 0,
+    0 37.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    41.66px 0,
+    0 41.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Чётные шаги (2, 4): справа от линии, текст слева, иконка справа,
+   верхний правый скос 40x40, нижний левый 16x16 */
+.steps__item:nth-child(even) .step-card {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  border-radius: 4px 0 4px 0;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    right 37.66px top 0,
+    right 0 top 37.66px,
+    right 1.17px top 1.17px,
+    13.66px bottom 0,
+    0 bottom 13.66px,
+    1.17px bottom 1.17px,
+    0 0,
+    17.66px 41.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    calc(100% - 41.66px) calc(100% - 17.66px),
+    100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-135deg, transparent 26.13px, #000 26.88px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    right 37.66px top 0,
+    right 0 top 37.66px,
+    right 1.17px top 1.17px,
+    13.66px bottom 0,
+    0 bottom 13.66px,
+    1.17px bottom 1.17px,
+    0 0,
+    17.66px 41.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    42px 42px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    calc(100% - 41.66px) calc(100% - 17.66px),
+    100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Контейнер иконки (64x64 ПК, 40x40 планшет и мобильный) */
+.step-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.step-card__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Текстовая часть карточки */
+.step-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.step-card__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.step-card__desc {
+  color: var(--color-gray);
+  overflow-wrap: break-word;
+}
+
+/* Кнопка CTA под 5-м шагом */
+.steps__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gap-block-content);
+}
+
+/* --------------------------------------------------------------------------
+   Индивидуальные анимации 5 SVG-иконок (управляются классом .is-animating)
+   -------------------------------------------------------------------------- */
+
+/* Шаг 1: трубка -> облачко -> строки печати по очереди */
+.step-svg-1__phone,
+.step-svg-1__bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.step-card.is-animating .step-svg-1__phone {
+  animation: flStepFadeScale 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-card.is-animating .step-svg-1__bubble {
+  animation: flStepPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.step-card.is-animating .step-svg-1__line--1 {
+  animation: flStepTypeLine 0.28s ease-out 0.54s both;
+}
+
+.step-card.is-animating .step-svg-1__line--2 {
+  animation: flStepTypeLine 0.28s ease-out 0.78s both;
+}
+
+/* Шаг 2: галочки и кружок слева -> строки справа по очереди */
+.step-svg-2__mark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.step-card.is-animating .step-svg-2__mark--1 {
+  animation: flStepPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+.step-card.is-animating .step-svg-2__mark--2 {
+  animation: flStepPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.step-card.is-animating .step-svg-2__mark--3 {
+  animation: flStepPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--1 {
+  animation: flStepTypeLine 0.24s ease-out 0.28s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--2 {
+  animation: flStepTypeLine 0.24s ease-out 0.36s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--3 {
+  animation: flStepTypeLine 0.24s ease-out 0.46s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--4 {
+  animation: flStepTypeLine 0.24s ease-out 0.54s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--5 {
+  animation: flStepTypeLine 0.24s ease-out 0.64s both;
+}
+
+.step-card.is-animating .step-svg-2__bar--6 {
+  animation: flStepTypeLine 0.24s ease-out 0.72s both;
+}
+
+/* Шаг 3: красная монетка выкатывается справа с вращением */
+.step-svg-3__coin {
+  transform-origin: 42.3px 42.3px;
+}
+
+.step-card.is-animating .step-svg-3__coin {
+  animation: flStepCoinRoll 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Шаг 4: грузовик статичен, 3 красные линии движения выезжают слева по очереди */
+.step-card.is-animating .step-svg-4__line--1 {
+  animation: flStepSlideLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.step-card.is-animating .step-svg-4__line--2 {
+  animation: flStepSlideLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.step-card.is-animating .step-svg-4__line--3 {
+  animation: flStepSlideLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+/* Шаг 5: вся иконка целиком плавно выезжает снизу от нижнего края карточки */
+.step-card.is-animating .step-svg-5 {
+  animation: flStepRiseFromCard 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flStepFadeScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes flStepPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flStepTypeLine {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes flStepCoinRoll {
+  0% {
+    opacity: 0;
+    transform: translateX(46px) rotate(360deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@keyframes flStepSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes flStepRiseFromCard {
+  0% {
+    opacity: 0;
+    transform: translateY(180px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-card.is-animating * {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): padding 30px, gap 16px, иконка 40x40, текст gap 8px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .step-card {
+    gap: 16px;
+    padding: 30px;
+  }
+
+  .step-card__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .step-card__content {
+    gap: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px):
+   Линия слева (24px от левого края контента), плашка 48x36 с цифрой 1-5,
+   все 5 карточек справа от линии с правым скосом 40x40 и левым 16x16,
+   текст слева / иконка справа, кнопка на 100% ширины.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .steps__item:not(:last-child)::before {
+    left: 24px;
+  }
+
+  .steps__badge {
+    left: 0;
+    width: 48px;
+    transform: none;
+  }
+
+  .steps__badge-text {
+    display: none;
+  }
+
+  .steps__item:nth-child(odd) .step-card,
+  .steps__item:nth-child(even) .step-card {
+    flex-direction: row-reverse;
+    width: calc(100% - 24px);
+    margin-left: 24px;
+    margin-right: 0;
+    gap: 8px;
+    padding: 30px 24px 24px 32px;
+    border-radius: 4px 0 4px 0;
+    -webkit-mask-image:
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      linear-gradient(-135deg, transparent 26.13px, #000 26.88px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      linear-gradient(45deg, transparent 9.16px, #000 9.91px),
+      linear-gradient(#000, #000),
+      linear-gradient(#000, #000);
+    -webkit-mask-position:
+      right 37.66px top 0,
+      right 0 top 37.66px,
+      right 1.17px top 1.17px,
+      13.66px bottom 0,
+      0 bottom 13.66px,
+      1.17px bottom 1.17px,
+      0 0,
+      17.66px 41.66px;
+    -webkit-mask-size:
+      8px 8px,
+      8px 8px,
+      42px 42px,
+      8px 8px,
+      8px 8px,
+      17px 17px,
+      calc(100% - 41.66px) calc(100% - 17.66px),
+      100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-image:
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      linear-gradient(-135deg, transparent 26.13px, #000 26.88px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      radial-gradient(circle, #000 3.5px, transparent 4px),
+      linear-gradient(45deg, transparent 9.16px, #000 9.91px),
+      linear-gradient(#000, #000),
+      linear-gradient(#000, #000);
+    mask-position:
+      right 37.66px top 0,
+      right 0 top 37.66px,
+      right 1.17px top 1.17px,
+      13.66px bottom 0,
+      0 bottom 13.66px,
+      1.17px bottom 1.17px,
+      0 0,
+      17.66px 41.66px;
+    mask-size:
+      8px 8px,
+      8px 8px,
+      42px 42px,
+      8px 8px,
+      8px 8px,
+      17px 17px,
+      calc(100% - 41.66px) calc(100% - 17.66px),
+      100% 100%;
+    mask-repeat: no-repeat;
+  }
+
+  .steps__btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Секция: Категории каталога (SPORTGERÄTEKATEGORIEN)
+   Сетка: 4 колонки (ПК) / 2 колонки (Планшет и Мобильный)
+   ========================================================================== */
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   Компонент: Карточка категории (.category-card)
+   Рамка 1px по скошенному периметру реализована чистым CSS через внешнюю
+   обёртку с padding: 1px и внутреннюю поверхность с фоном сайта (#000000).
+   -------------------------------------------------------------------------- */
+
+.category-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 1px;
+  background-color: var(--color-dark);
+  transition: background-color var(--transition-base);
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+  background-color: var(--color-red);
+}
+
+.category-card__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 24px;
+  gap: 24px;
+  background-color: var(--color-bg);
+}
+
+/* Контейнер изображения категории со скошенными углами */
+.category-card__media {
+  display: block;
+  width: 100%;
+  height: 220px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.category-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Название категории (H4, выровнено по центру по горизонтали и вертикали) */
+.category-card__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-white);
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  transition: color var(--transition-base);
+}
+
+.category-card:hover .category-card__title,
+.category-card:focus-visible .category-card__title {
+  color: var(--color-red);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): 2 колонки, gap 16px, padding 16px, фото 250px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .categories__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category-card__inner {
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .category-card__media {
+    height: 250px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): 2 колонки, gap 8px, padding 8px, фото 110px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .categories__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .category-card__inner {
+    padding: 8px;
+    gap: 16px;
+  }
+
+  .category-card__media {
+    height: 110px;
+  }
+}
