@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FL-Amateur-Hochkäfig — Martial Arts Equipment | FIGHT LIFE</title>
+  <meta name="description" content="FL-Amateur-Hochkäfig (SKU: A00001) von FIGHT LIFE — professioneller MMA-Podestkäfig mit individuellen Optionen, Polsterung und schlüsselfertiger Ausstattung.">
+  <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
+
+  <!-- Предзагрузка локальных шрифтов WOFF2 и главного LCP-фото товара -->
+  <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fight-life-product-cage-1.webp" as="image" fetchpriority="high">
+
+  <!-- Сторонние стили (только Swiper для галереи товара) -->
+  <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css">
+
+  <!-- Стили проекта (только модули, используемые на странице товара) -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/breadcrumbs.css">
+  <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/seo-block.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       БЛОК: Шапка сайта (Header)
+       Для WordPress: единый шаблон header.php.
+       На внутренних страницах логотип обёрнут в <a href="index.html">.
+       ====================================================================== -->
+  <header class="header js-header">
+
+    <!-- Верхняя строка (ПК) / Полноэкранное меню (Планшет и Мобильный) -->
+    <div id="site-mobile-menu" class="header__top js-menu-panel">
+      <div class="container header__top-inner">
+
+        <!-- Основная навигация (WP: wp_nav_menu) -->
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <ul class="header-nav__list">
+            <li class="header-nav__item">
+              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="portfolio.html" class="header-nav__link js-nav-link">Portfolio</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="service.html" class="header-nav__link js-nav-link">Schlüsselfertiger Service</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="faq.html" class="header-nav__link js-nav-link">FAQs</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#kontakte" class="header-nav__link js-nav-link">Kontakte</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты, соцсети и переключатель языка -->
+        <div class="header__meta">
+          <a href="tel:+4915256029821" class="header-phone">+49 1525 602 98 21</a>
+
+          <ul class="header-socials" aria-label="Soziale Netzwerke">
+            <li class="header-socials__item">
+              <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Переключатель языка (WP: интеграция с WPML / Polylang) -->
+          <div class="lang-switcher js-lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__btn chamfer-both js-lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Sprache auswählen"
+            >
+              <svg class="lang-switcher__flag js-lang-current-flag" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-flag-de"></use>
+              </svg>
+              <span class="lang-switcher__code js-lang-current-code">DE</span>
+              <svg class="lang-switcher__arrow" width="10" height="10" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <ul class="lang-switcher__dropdown" role="listbox" aria-label="Verfügbare Sprachen">
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="ES"
+                  data-flag="icon-flag-es"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-es"></use>
+                    </svg>
+                    <span>Español</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option is-active js-lang-option"
+                  role="option"
+                  aria-selected="true"
+                  data-lang="DE"
+                  data-flag="icon-flag-de"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-de"></use>
+                    </svg>
+                    <span>Deutsch</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="EN"
+                  data-flag="icon-flag-en"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-en"></use>
+                    </svg>
+                    <span>English</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="FR"
+                  data-flag="icon-flag-fr"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-fr"></use>
+                    </svg>
+                    <span>Français</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Нижняя строка (ПК) / Основная шапка (Планшет и Мобильный) -->
+    <div class="header__bottom js-header-bottom">
+      <div class="container header__main">
+
+        <!-- Логотип: на главной странице без ссылки (div).
+             Для WordPress: на внутренних страницах оборачивать в <a href="/"> -->
+        <a href="index.html" class="header-logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="header-logo__img"
+            width="140"
+            height="62"
+          >
+        </a>
+
+        <!-- Связка «KATALOG + Поиск» (вплотную, отступ 0px).
+             WP: на всех страницах кнопка KATALOG ведёт на страницу каталога / архив WooCommerce -->
+        <div class="header__search-group">
+          <a href="catalog.html" class="header-catalog chamfer-tl">
+            <svg class="header-catalog__icon" width="20" height="20" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-catalog"></use>
+            </svg>
+            <span>KATALOG</span>
+          </a>
+
+          <!-- Форма поиска (WP: action="/", поле name="s") -->
+          <form class="header-search chamfer-br js-search-form" role="search" action="/" method="get" aria-label="Produktsuche">
+            <label for="header-search-input" class="sr-only">Produkte suchen</label>
+            <input
+              id="header-search-input"
+              type="search"
+              name="s"
+              class="header-search__input js-search-input"
+              placeholder="Suchen..."
+              autocomplete="off"
+            >
+            <button type="submit" class="header-search__submit" aria-label="Suche starten">
+              <svg class="header-search__icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-search"></use>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
+        <div class="header__actions">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-cart"></use>
+            </svg>
+            <span class="header-action__label">Warenkorb</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">5</span>
+          </a>
+
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-heart"></use>
+            </svg>
+            <span class="header-action__label">Merkliste</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">72</span>
+          </a>
+
+          <a href="#login" class="header-action" aria-label="Login">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-user"></use>
+            </svg>
+            <span class="header-action__label">Login</span>
+          </a>
+        </div>
+
+        <!-- Кнопка открытия/закрытия полноэкранного меню (Планшет и Мобильный) -->
+        <button
+          type="button"
+          class="header-menu-btn chamfer-both js-menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="header-menu-btn__text">MENU</span>
+          <svg class="header-menu-btn__close" width="24" height="24" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+  <!-- /БЛОК: Шапка сайта -->
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ ТОВАРА (WP / WooCommerce: single-product.php)
+       ====================================================================== -->
+  <main id="main-content" class="site-main">
+
+    <!-- Хлебные крошки (WP: template-parts/breadcrumbs.php) -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a href="index.html" class="breadcrumbs__link text-p4">Startseite</a>
+            <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+          </li>
+          <li class="breadcrumbs__item">
+            <a href="catalog.html" class="breadcrumbs__link text-p4">Katalog</a>
+            <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+          </li>
+          <li class="breadcrumbs__item">
+            <a href="category-martial-arts.html" class="breadcrumbs__link text-p4">Martial arts equipment</a>
+            <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+          </li>
+          <li class="breadcrumbs__item">
+            <span class="breadcrumbs__current text-p4" aria-current="page">FL-Amateur-Hochkäfig</span>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         СЕКЦИЯ 1: Карточка товара (Галерея Swiper + Доп. опции + Описание)
+         Для WordPress / WooCommerce:
+         - базовая цена передаётся в data-base-price (без добавленных опций);
+         - каждая доп. опция .js-product-option хранит цену за единицу в data-option-price;
+         - итоговая сумма пересчитывается динамически в initProductPage() (assets/js/main.js).
+         ==================================================================== -->
+    <section class="section section--first product js-product-page" data-base-price="110815" aria-labelledby="product-title">
+      <div class="container">
+
+        <!-- Шапка товара: H1 (стиль H2, по центру) + артикул SKU (слева, отступ 8px) -->
+        <div class="product__head">
+          <h1 id="product-title" class="product__title title-h2">FL-AMATEUR-HOCHKÄFIG</h1>
+          <p class="product__sku text-p5">SKU: A00001</p>
+        </div>
+
+        <!-- Основной блок: слева галерея Swiper, справа блок опций, цены и кнопок -->
+        <div class="product__main">
+
+          <!-- 2.1. Галерея товара (зацикленный Swiper + Thumbs, 5 фото) -->
+          <div class="product-gallery js-product-gallery">
+            <div class="product-gallery__main-wrap">
+              <div class="swiper product-gallery__main chamfer-both js-product-main-swiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide product-gallery__slide">
+                    <img
+                      src="assets/img/fight-life-product-cage-1.webp"
+                      alt="FL-Amateur-Hochkäfig — Hauptansicht"
+                      class="product-gallery__img"
+                      width="984"
+                      height="651"
+                      fetchpriority="high"
+                      decoding="async"
+                    >
+                  </div>
+                  <div class="swiper-slide product-gallery__slide">
+                    <img
+                      src="assets/img/fight-life-product-cage-2.webp"
+                      alt="FL-Amateur-Hochkäfig — Perspektive im Studio"
+                      class="product-gallery__img"
+                      width="1280"
+                      height="775"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                  <div class="swiper-slide product-gallery__slide">
+                    <img
+                      src="assets/img/fight-life-product-cage-3.webp"
+                      alt="FL-Amateur-Hochkäfig — Arena und Konstruktion"
+                      class="product-gallery__img"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                  <div class="swiper-slide product-gallery__slide">
+                    <img
+                      src="assets/img/fight-life-product-cage-4.webp"
+                      alt="FL-Amateur-Hochkäfig — Technische Details"
+                      class="product-gallery__img"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                  <div class="swiper-slide product-gallery__slide">
+                    <img
+                      src="assets/img/fight-life-product-cage-5.webp"
+                      alt="FL-Amateur-Hochkäfig — Innenansicht und Polsterung"
+                      class="product-gallery__img"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Стрелки внутри большого фото: отступ 16px, белая заливка 50%, красная рамка 2px -->
+              <button
+                type="button"
+                class="product-gallery__btn product-gallery__btn--prev chamfer-tl js-product-prev"
+                aria-label="Vorheriges Foto"
+              >
+                <svg class="product-gallery__btn-icon" width="16" height="16" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="product-gallery__btn product-gallery__btn--next chamfer-br js-product-next"
+                aria-label="Nächstes Foto"
+              >
+                <svg class="product-gallery__btn-icon" width="16" height="16" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-arrow-right"></use>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Нижний ряд миниатюр (строго 4 видимые, gap 8px, активная с красной рамкой 2px) -->
+            <div class="swiper product-gallery__thumbs js-product-thumbs-swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide product-thumb chamfer-both">
+                  <span class="product-thumb__inner chamfer-both">
+                    <img src="assets/img/fight-life-product-cage-1.webp" alt="Vorschau 1" class="product-thumb__img" width="984" height="651" decoding="async">
+                  </span>
+                </div>
+                <div class="swiper-slide product-thumb chamfer-both">
+                  <span class="product-thumb__inner chamfer-both">
+                    <img src="assets/img/fight-life-product-cage-2.webp" alt="Vorschau 2" class="product-thumb__img" width="1280" height="775" decoding="async">
+                  </span>
+                </div>
+                <div class="swiper-slide product-thumb chamfer-both">
+                  <span class="product-thumb__inner chamfer-both">
+                    <img src="assets/img/fight-life-product-cage-3.webp" alt="Vorschau 3" class="product-thumb__img" width="1280" height="720" decoding="async">
+                  </span>
+                </div>
+                <div class="swiper-slide product-thumb chamfer-both">
+                  <span class="product-thumb__inner chamfer-both">
+                    <img src="assets/img/fight-life-product-cage-4.webp" alt="Vorschau 4" class="product-thumb__img" width="1280" height="720" decoding="async">
+                  </span>
+                </div>
+                <div class="swiper-slide product-thumb chamfer-both">
+                  <span class="product-thumb__inner chamfer-both">
+                    <img src="assets/img/fight-life-product-cage-5.webp" alt="Vorschau 5" class="product-thumb__img" width="1280" height="720" loading="lazy" decoding="async">
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.2. Правый блок: 4 доп. параметра, динамическая цена, Кнопка 1 и квадратное избранное -->
+          <div class="product-config chamfer-both">
+            <div class="product-config__inner chamfer-both">
+
+              <!-- Дополнительные опции (WP / WooCommerce: Product Add-Ons / ACF Repeater) -->
+              <div class="product-options">
+
+                <!-- Опция 1 (по умолчанию 0, не добавлена) -->
+                <div class="product-option js-product-option" data-option-price="698">
+                  <div class="product-option__info">
+                    <p class="product-option__name text-p4">Füge einen Käfigpfosten hinzu</p>
+                    <p class="product-option__meta text-p5">€698 / pc - (zum Verbinden von Segmenten)</p>
+                  </div>
+                  <div class="product-option__controls">
+                    <div class="qty-control chamfer-both">
+                      <button type="button" class="qty-control__btn js-qty-minus" aria-label="Menge verringern">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-minus"></use>
+                        </svg>
+                      </button>
+                      <span class="qty-control__value js-qty-value" aria-live="polite">0</span>
+                      <button type="button" class="qty-control__btn js-qty-plus" aria-label="Menge erhöhen">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-plus"></use>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Оба состояния в одной grid-ячейке -> всегда равная динамическая ширина -->
+                    <div class="product-option__action">
+                      <button type="button" class="product-option__add chamfer-both js-option-add">HINZUFÜGEN</button>
+                      <button type="button" class="product-option__added js-option-remove" aria-label="Option entfernen">
+                        <svg class="product-option__added-icon" width="12" height="9" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-check-thin"></use>
+                        </svg>
+                        <span>HINZUGEFÜGT</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Опция 2 (по умолчанию 0, не добавлена) -->
+                <div class="product-option js-product-option" data-option-price="112">
+                  <div class="product-option__info">
+                    <p class="product-option__name text-p4">Gegengewichtsbeine hinzufügen</p>
+                    <p class="product-option__meta text-p5">€112 / m - (erforderlich für die Stabilität bei der Bodenmontage)</p>
+                  </div>
+                  <div class="product-option__controls">
+                    <div class="qty-control chamfer-both">
+                      <button type="button" class="qty-control__btn js-qty-minus" aria-label="Menge verringern">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-minus"></use>
+                        </svg>
+                      </button>
+                      <span class="qty-control__value js-qty-value" aria-live="polite">0</span>
+                      <button type="button" class="qty-control__btn js-qty-plus" aria-label="Menge erhöhen">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-plus"></use>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="product-option__action">
+                      <button type="button" class="product-option__add chamfer-both js-option-add">HINZUFÜGEN</button>
+                      <button type="button" class="product-option__added js-option-remove" aria-label="Option entfernen">
+                        <svg class="product-option__added-icon" width="12" height="9" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-check-thin"></use>
+                        </svg>
+                        <span>HINZUGEFÜGT</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Опция 3 (по умолчанию 0, не добавлена) -->
+                <div class="product-option js-product-option" data-option-price="141">
+                  <div class="product-option__info">
+                    <p class="product-option__name text-p4">Innenpolster hinzufügen</p>
+                    <p class="product-option__meta text-p5">€141 / pc - (41,5 x 193 cm, 6 cm dick)</p>
+                  </div>
+                  <div class="product-option__controls">
+                    <div class="qty-control chamfer-both">
+                      <button type="button" class="qty-control__btn js-qty-minus" aria-label="Menge verringern">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-minus"></use>
+                        </svg>
+                      </button>
+                      <span class="qty-control__value js-qty-value" aria-live="polite">0</span>
+                      <button type="button" class="qty-control__btn js-qty-plus" aria-label="Menge erhöhen">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-plus"></use>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="product-option__action">
+                      <button type="button" class="product-option__add chamfer-both js-option-add">HINZUFÜGEN</button>
+                      <button type="button" class="product-option__added js-option-remove" aria-label="Option entfernen">
+                        <svg class="product-option__added-icon" width="12" height="9" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-check-thin"></use>
+                        </svg>
+                        <span>HINZUGEFÜGT</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Опция 4 (по умолчанию 0, не добавлена) -->
+                <div class="product-option js-product-option" data-option-price="171">
+                  <div class="product-option__info">
+                    <p class="product-option__name text-p4">Zusätzliche Polster</p>
+                    <p class="product-option__meta text-p5">€171 / pc - (54 x 195 cm, 1 cm dick)</p>
+                  </div>
+                  <div class="product-option__controls">
+                    <div class="qty-control chamfer-both">
+                      <button type="button" class="qty-control__btn js-qty-minus" aria-label="Menge verringern">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-minus"></use>
+                        </svg>
+                      </button>
+                      <span class="qty-control__value js-qty-value" aria-live="polite">0</span>
+                      <button type="button" class="qty-control__btn js-qty-plus" aria-label="Menge erhöhen">
+                        <svg class="qty-control__icon" width="10" height="10" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-plus"></use>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="product-option__action">
+                      <button type="button" class="product-option__add chamfer-both js-option-add">HINZUFÜGEN</button>
+                      <button type="button" class="product-option__added js-option-remove" aria-label="Option entfernen">
+                        <svg class="product-option__added-icon" width="12" height="9" aria-hidden="true">
+                          <use href="assets/img/sprite.svg#icon-check-thin"></use>
+                        </svg>
+                        <span>HINZUGEFÜGT</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Нижний блок: Итоговая цена + Главная кнопка + Квадратное избранное -->
+              <div class="product-purchase">
+                <div class="product-purchase__price">
+                  <span class="product-purchase__label text-p4">Preis:</span>
+                  <span class="product-purchase__amount title-h3 js-product-total" aria-live="polite">110 815,00 €</span>
+                </div>
+
+                <div class="product-purchase__actions">
+                  <!-- WP / WooCommerce: AJAX add_to_cart (базовый товар + массив выбранных доп. услуг и их количество) -->
+                  <button
+                    type="button"
+                    class="product-purchase__cart chamfer-both js-product-add-cart"
+                    data-label-default="IN DEN WARENKORB LEGEN"
+                    data-label-added="IN DEN WARENKORB GELEGT"
+                    aria-pressed="false"
+                  >
+                    <span class="product-purchase__cart-inner chamfer-both">
+                      <svg class="product-purchase__cart-check" width="14" height="11" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-check-thin"></use>
+                      </svg>
+                      <span class="js-product-cart-text">IN DEN WARENKORB LEGEN</span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="product-purchase__wishlist chamfer-both js-product-wishlist"
+                    aria-pressed="false"
+                    aria-label="Auf die Merkliste"
+                  >
+                    <svg class="product-purchase__heart product-purchase__heart--outline" width="24" height="24" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-heart"></use>
+                    </svg>
+                    <svg class="product-purchase__heart product-purchase__heart--filled" width="24" height="24" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-heart-filled"></use>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Описание товара и комплектация (WP / WooCommerce: the_content() / ACF) -->
+        <div class="product-description">
+          <div class="product-description__intro">
+            <p class="text-p3">Der Käfig für MMA &bdquo;FL-Amateur-Hochkäfig&ldquo; Hergestellt von Fitness Life unter Verwendung hochwertiger Materialien und modernster Produktionstechnologie. Der Aufbau dieses Käfigs geht dank der neuesten Konstruktionsprinzipien und der mitgelieferten einfachen Schritt-für-Schritt-Anleitung sehr schnell vonstatten – selbst jemand, der das noch nie gemacht hat, schafft es im Handumdrehen.</p>
+            <p class="text-p3">Die Polymerbeschichtung des Netzes gewährleistet einen sicheren Kontakt der Kämpfer mit dem Drahtgeflecht. Die Dicke des Gitternetzes: schweres Drahtgeflecht: Metalldraht 3,8 mm, nach PVC-Beschichtung 5,8-6,2 mm.</p>
+            <p class="text-p3">Auf Wunsch können Logos auf dem Boden (Unterseite) des Achtecks sowie auf den seitlichen und oberen Schutzpolstern des Käfigs angebracht werden. Kissen und Bezüge bestehen aus hochwertigem Polyethylenschaum, der mit teurem, robustem und schönem mattem PU-Leder bezogen ist.</p>
+          </div>
+
+          <div class="product-description__specs">
+            <h2 class="product-description__subtitle title-h4">KOMPLETTES ACHTECK-SET:</h2>
+            <ul class="product-description__list text-p3">
+              <li>Weicher Terrassenbelag: EVA-Matten, Härte 35–40 Shore A</li>
+              <li>PVC-Zeltplane 650 g/m²</li>
+              <li>Der Spalt zwischen Fußboden und Bodenbelag wird durch PVC-Sockelleisten verschlossen</li>
+              <li>Material für Gerüst-/Fuß-/Segmentrahmen – schwarzes Stahlprofil/Rundrohr</li>
+              <li>Pulverbeschichtung, Schraubverbindungen und originelles Design – kein Spiel, kein Knarren und andere unangenehme Dinge</li>
+              <li>Terrassendielen - 21 mm Sperrholz</li>
+              <li>1 Abschnitt mit Schlupftür als Standard</li>
+              <li>Weiche Polsterung der einzelnen Abschnitte – 20 mm Polyethylenschaum + 650 g/m² PVC</li>
+              <li>Klappkissen PE 40 mm + PVC 650 g/m²</li>
+              <li>Die Schutzvorrichtung wird mit Klettband befestigt.</li>
+              <li>Die Konstruktion des Gerüsts sieht Ausgleichselemente für Unebenheiten des Bodens mit Schutzpolstern zum Erhalt der Bodenoberfläche vor.</li>
+              <li>Die Basiskonfiguration umfasst 1 Leiter.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 1: Карточка товара -->
+
+    <!-- ====================================================================
+         СЕКЦИЯ 2: SEO-блок (сворачиваемый / разворачиваемый текст)
+         Для WordPress: переиспользуемый шаблон template-parts/seo-block.php.
+         ==================================================================== -->
+    <section class="section seo-block js-seo-block" aria-labelledby="seo-block-title">
+      <div class="container">
+        <h2 id="seo-block-title" class="seo-block__title title-h2">PROFESSIONELLE FITNESSGERÄTE UND SPORTAUSRÜSTUNG FÜR IHR STUDIO</h2>
+
+        <div id="seo-block-text" class="seo-block__text text-p4 js-seo-text">
+          <p>Fight Life ist Ihr zuverlässiger Partner für professionelle Fitnessgeräte, hochwertige Sportausrüstung und die ganzheitliche Ausstattung moderner Trainingsflächen. Unser Sortiment umfasst langlebige Kraft- und Cardiogeräte, Freihanteln, funktionale Rigs sowie professionelle Kampfsportausrüstung für Fitnessstudios, CrossFit-Boxen und Kampfsportschulen.</p>
+          <p>Bei jedem Projekt legen wir höchsten Wert auf Ergonomie, Sicherheit und erstklassige Verarbeitungsqualität. Dank unserer direkten Zusammenarbeit mit geprüften Herstellern realisieren wir individuelle Raumkonzepte – von der ersten 3D-Planung über maßgeschneiderte Ring- und Käfigsysteme bis hin zu Outdoor-Trainingsanlagen.</p>
+          <p>Unser erfahrenes Team begleitet Sie persönlich in jeder Phase: von der bedarfsgerechten Beratung und transparenten Angebotserstellung bis hin zur termingerechten Lieferung und fachgerechten Montage vor Ort. So schaffen Sie eine Trainingsumgebung, die Ihre Mitglieder nachhaltig begeistert.</p>
+        </div>
+
+        <button
+          type="button"
+          class="seo-block__toggle text-p4 js-seo-toggle"
+          aria-expanded="false"
+          aria-controls="seo-block-text"
+          data-label-more="Lesen Sie mehr..."
+          data-label-less="Weniger anzeigen"
+        >Lesen Sie mehr...</button>
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 2: SEO-блок -->
+
+  </main>
+
+  <!-- ======================================================================
+       БЛОК: Подвал сайта (Footer)
+       Для WordPress: единый шаблон footer.php.
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Колонка бренда (на ПК слева, на планшете и мобильном переносится вниз через CSS order) -->
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="footer__logo-img"
+            width="220"
+            height="90"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <p class="footer__copyright text-p5">&copy; 2015, Fitness Life LLC</p>
+      </div>
+
+      <!-- Колонка меню 1 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-1">
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <ul class="footer__list">
+          <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
+          <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>
+          <li><a href="index.html#unsere-kunden" class="footer__link text-p4">Kunden / Partner</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 2 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-2">
+        <h3 id="footer-nav-2" class="footer__heading title-h4">ÜBER DAS PRODUKT</h3>
+        <ul class="footer__list">
+          <!-- WP: на всех страницах пункт Katalog ведёт на страницу каталога / архив WooCommerce -->
+          <li><a href="catalog.html" class="footer__link text-p4">Katalog</a></li>
+          <li><a href="service.html" class="footer__link text-p4">FL-schlüsselfertiger Service</a></li>
+          <li><a href="portfolio.html" class="footer__link text-p4">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 3 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-3">
+        <h3 id="footer-nav-3" class="footer__heading title-h4">HELFEN</h3>
+        <ul class="footer__list">
+          <li><a href="faq.html" class="footer__link text-p4">FAQs</a></li>
+          <li><a href="index.html#schluesselfertiger-service" class="footer__link text-p4">Wie es funktioniert</a></li>
+          <li><a href="index.html#kontakte" class="footer__link text-p4">Kontakte</a></li>
+          <li><a href="#impressum" class="footer__link text-p4">Impressum</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+  <!-- /БЛОК: Подвал сайта -->
+
+  <!-- ======================================================================
+       МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ (YOUR ORDER)
+       Для WordPress: единый шаблон template-parts/modal-order.php.
+       ====================================================================== -->
+  <div
+    id="modal-order"
+    class="modal js-modal"
+    data-modal="order"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-order-title"
+    aria-hidden="true"
+  >
+    <div class="modal__backdrop">
+      <div class="modal__wrap">
+
+        <!-- Кнопка закрытия (крестик снаружи окна с отступом 8px) -->
+        <button
+          type="button"
+          class="modal__close js-modal-close"
+          aria-label="Fenster schließen"
+        >
+          <svg class="modal__close-icon" width="32" height="32" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <div class="modal__dialog">
+          <form class="modal-form js-modal-form" action="#" method="post" novalidate>
+
+            <!-- Шапка окна (WP: тексты настраиваются в ACF / настройках формы) -->
+            <div class="modal-form__head">
+              <h2 id="modal-order-title" class="modal-form__title title-h2">YOUR ORDER</h2>
+              <p class="modal-form__subtitle text-p3">Füllen Sie die Felder aus und nach der Bestätigung wird sich der Manager mit Ihnen in Verbindung setzen, um die Bestellung weiter zu bearbeiten</p>
+            </div>
+
+            <!-- Поле 1: Имя -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-name" class="modal-field__label">Ihr Name</label>
+              <input
+                id="order-name"
+                type="text"
+                name="name"
+                class="modal-field__input js-modal-input js-order-name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <!-- Поле 2: Телефон с маской (плагин jquery.inputmask) -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-phone" class="modal-field__label">Ihre Telefonnummer (bevorzugt bei WhatsApp)</label>
+              <input
+                id="order-phone"
+                type="tel"
+                name="phone"
+                inputmode="tel"
+                class="modal-field__input js-modal-input js-order-phone js-phone-mask"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <!-- Поле 3: E-Mail -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-email" class="modal-field__label">E-Mail</label>
+              <input
+                id="order-email"
+                type="email"
+                name="email"
+                class="modal-field__input js-modal-input js-order-email"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <!-- Чекбокс согласия с политикой конфиденциальности (по умолчанию выключен) -->
+            <label class="modal-checkbox">
+              <input type="checkbox" name="privacy" class="modal-checkbox__input sr-only js-order-agree">
+              <span class="modal-checkbox__box" aria-hidden="true">
+                <svg class="modal-checkbox__icon" width="12" height="12" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-check"></use>
+                </svg>
+              </span>
+              <span class="modal-checkbox__text text-p5">Ich stimme der Verarbeitung personenbezogener Daten in Übereinstimmung mit der <a href="#einwilligung" class="modal-checkbox__link">Einwilligung zur Verarbeitung personenbezogener Daten zu</a> und bestätige, dass ich die <a href="#datenschutz" class="modal-checkbox__link">Datenschutzrichtlinie gelesen habe</a>.</span>
+            </label>
+
+            <!-- Сообщение об ошибке валидации (по умолчанию скрыто) -->
+            <p class="modal-form__error text-p3 js-modal-error" role="alert" aria-live="polite"></p>
+
+            <!-- Сообщение об успешной отправке (заглушка до интеграции AJAX / CF7) -->
+            <p class="modal-form__success text-p3 js-modal-success" role="status" aria-live="polite"></p>
+
+            <!-- Кнопка отправки (WP: текст кнопки можно менять через настройки формы) -->
+            <button type="submit" class="btn-primary chamfer-both modal-form__submit">URLAUBSANTRAG</button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- /МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ -->
+
+  <!-- Сторонние плагины (только необходимые для страницы товара) -->
+  <script src="assets/plugins/jquery/jquery.min.js" defer></script>
+  <script src="assets/plugins/jquery-inputmask/jquery.inputmask.min.js" defer></script>
+  <script src="assets/plugins/swiper/swiper-bundle.min.js" defer></script>
+
+  <!-- Скрипты проекта -->
+  <script src="assets/js/sprite-fallback.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

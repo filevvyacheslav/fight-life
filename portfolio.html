@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — FIGHT LIFE | Realisierte Kampfsport- &amp; Fitnessprojekte</title>
+  <meta name="description" content="Portfolioseite FIGHT LIFE: realisierte Kampfsport-Dojos, MMA-Arenen, funktionale Trainingsstudios und Fitnessstudios in ganz Europa.">
+  <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
+
+  <!-- Предзагрузка локальных шрифтов WOFF2 -->
+  <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Стили сторонних библиотек (Swiper для лайтбокса, Leaflet + MarkerCluster для карты) -->
+  <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/plugins/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/plugins/leaflet-markercluster/MarkerCluster.css">
+
+  <!-- Стили проекта (только модули, используемые на странице «Портфолио») -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/breadcrumbs.css">
+  <link rel="stylesheet" href="assets/css/service.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       БЛОК: Шапка сайта (Header)
+       Для WordPress: единый шаблон header.php.
+       На внутренних страницах логотип ведёт на index.html, пункт Portfolio активен.
+       ====================================================================== -->
+  <header class="header js-header">
+
+    <!-- Верхняя строка (ПК) / Полноэкранное меню (Планшет и Мобильный) -->
+    <div id="site-mobile-menu" class="header__top js-menu-panel">
+      <div class="container header__top-inner">
+
+        <!-- Основная навигация (WP: wp_nav_menu) -->
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <ul class="header-nav__list">
+            <li class="header-nav__item">
+              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="portfolio.html" class="header-nav__link is-active js-nav-link" aria-current="page">Portfolio</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="service.html" class="header-nav__link js-nav-link">Schlüsselfertiger Service</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="faq.html" class="header-nav__link js-nav-link">FAQs</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#kontakte" class="header-nav__link js-nav-link">Kontakte</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты, соцсети и переключатель языка -->
+        <div class="header__meta">
+          <a href="tel:+4915256029821" class="header-phone">+49 1525 602 98 21</a>
+
+          <ul class="header-socials" aria-label="Soziale Netzwerke">
+            <li class="header-socials__item">
+              <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Переключатель языка (WP: интеграция с WPML / Polylang) -->
+          <div class="lang-switcher js-lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__btn chamfer-both js-lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Sprache auswählen"
+            >
+              <svg class="lang-switcher__flag js-lang-current-flag" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-flag-de"></use>
+              </svg>
+              <span class="lang-switcher__code js-lang-current-code">DE</span>
+              <svg class="lang-switcher__arrow" width="10" height="10" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <ul class="lang-switcher__dropdown" role="listbox" aria-label="Verfügbare Sprachen">
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="ES"
+                  data-flag="icon-flag-es"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-es"></use>
+                    </svg>
+                    <span>Español</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option is-active js-lang-option"
+                  role="option"
+                  aria-selected="true"
+                  data-lang="DE"
+                  data-flag="icon-flag-de"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-de"></use>
+                    </svg>
+                    <span>Deutsch</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="EN"
+                  data-flag="icon-flag-en"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-en"></use>
+                    </svg>
+                    <span>English</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="FR"
+                  data-flag="icon-flag-fr"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-fr"></use>
+                    </svg>
+                    <span>Français</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Нижняя строка (ПК) / Основная шапка (Планшет и Мобильный) -->
+    <div class="header__bottom js-header-bottom">
+      <div class="container header__main">
+
+        <!-- Логотип: на главной странице без ссылки (div).
+             Для WordPress: на внутренних страницах оборачивать в <a href="/"> -->
+        <a href="index.html" class="header-logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="header-logo__img"
+            width="140"
+            height="62"
+          >
+        </a>
+
+        <!-- Связка «KATALOG + Поиск» (вплотную, отступ 0px).
+             WP: на всех страницах кнопка KATALOG ведёт на страницу каталога / архив WooCommerce -->
+        <div class="header__search-group">
+          <a href="catalog.html" class="header-catalog chamfer-tl">
+            <svg class="header-catalog__icon" width="20" height="20" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-catalog"></use>
+            </svg>
+            <span>KATALOG</span>
+          </a>
+
+          <!-- Форма поиска (WP: action="/", поле name="s") -->
+          <form class="header-search chamfer-br js-search-form" role="search" action="/" method="get" aria-label="Produktsuche">
+            <label for="header-search-input" class="sr-only">Produkte suchen</label>
+            <input
+              id="header-search-input"
+              type="search"
+              name="s"
+              class="header-search__input js-search-input"
+              placeholder="Suchen..."
+              autocomplete="off"
+            >
+            <button type="submit" class="header-search__submit" aria-label="Suche starten">
+              <svg class="header-search__icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-search"></use>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
+        <div class="header__actions">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-cart"></use>
+            </svg>
+            <span class="header-action__label">Warenkorb</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">5</span>
+          </a>
+
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-heart"></use>
+            </svg>
+            <span class="header-action__label">Merkliste</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">72</span>
+          </a>
+
+          <a href="#login" class="header-action" aria-label="Login">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-user"></use>
+            </svg>
+            <span class="header-action__label">Login</span>
+          </a>
+        </div>
+
+        <!-- Кнопка открытия/закрытия полноэкранного меню (Планшет и Мобильный) -->
+        <button
+          type="button"
+          class="header-menu-btn chamfer-both js-menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="header-menu-btn__text">MENU</span>
+          <svg class="header-menu-btn__close" width="24" height="24" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+  <!-- /БЛОК: Шапка сайта -->
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ «ПОРТФОЛИО» (WP: archive-portfolio.php)
+       ====================================================================== -->
+  <main id="main-content" class="site-main">
+
+    <!-- Хлебные крошки (WP: template-parts/breadcrumbs.php) -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a href="index.html" class="breadcrumbs__link text-p4">Startseite</a>
+            <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+          </li>
+          <li class="breadcrumbs__item">
+            <span class="breadcrumbs__current text-p4" aria-current="page">Portfolio</span>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         СЕКЦИЯ: Интерактивная карта + Сетка объектов портфолио
+         Для WordPress (CPT «Портфолио» / archive-portfolio.php):
+         - Координаты маркеров карты выводятся из ACF-полей в .js-portfolio-map-data.
+         - Карточки объектов выводятся циклом WP_Query; массив фото для лайтбокса
+           из ACF Gallery передаётся в data-images (через wp_json_encode).
+         ==================================================================== -->
+    <section class="section section--first portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+
+        <div class="portfolio__head">
+          <h1 id="portfolio-title" class="portfolio__title title-h2">PORTFOLIOSEITE „FIGHT LIFE“</h1>
+          <p class="portfolio__subtitle text-p2">Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios</p>
+        </div>
+
+        <!-- Интерактивная карта Leaflet (идентична блоку на главной странице) -->
+        <div class="portfolio__map-wrap">
+          <div class="portfolio__map js-portfolio-map" role="region" aria-label="Interaktive Projektkarte FIGHT LIFE"></div>
+
+          <!-- WP: массив объектов портфолио (выводить через wp_json_encode) -->
+          <script type="application/json" class="js-portfolio-map-data">
+            [
+              {
+                "address": "Hamburg, Deutschland",
+                "lat": 53.5511,
+                "lng": 9.9937,
+                "title": "PORTFOLIOSEITE „FIGHT LIFE“",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Hamburg-Altona, Deutschland",
+                "lat": 53.5620,
+                "lng": 9.9350,
+                "title": "MMA ARENA HAMBURG",
+                "description": "Schlüsselfertiger Turnierkäfig und Boxring für professionelles Kampfsporttraining sowie individuelle Mattenausstattung nach europäischen Sicherheitsstandards.",
+                "image": "assets/img/fight-life-about-2.webp"
+              },
+              {
+                "address": "Hamburg-Wandsbek, Deutschland",
+                "lat": 53.5755,
+                "lng": 10.0840,
+                "title": "BOXCLUB NORD",
+                "description": "Komplette Ausstattung mit schweren Boxsäcken, Aufhängesystemen, Kraftgeräten und stoßdämpfendem Sportboden.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Hamburg-Harburg, Deutschland",
+                "lat": 53.4606,
+                "lng": 9.9839,
+                "title": "FUNCTIONAL DOJO ELBE",
+                "description": "Funktionales Trainingsstudio mit maßgefertigten Rigs, freien Gewichten und professionellem Kampfsportbereich.",
+                "image": "assets/img/fight-life-about-1.webp"
+              },
+              {
+                "address": "Norderstedt, Deutschland",
+                "lat": 53.6960,
+                "lng": 9.9920,
+                "title": "KAMPFSPORTZENTRUM NORD",
+                "description": "Modernes Kampfsport-Dojo mit professionellem Oktagon, Wandpolsterung und Trainingsgeräten für MMA und Kickboxen.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Berlin-Mitte, Deutschland",
+                "lat": 52.5200,
+                "lng": 13.4050,
+                "title": "PORTFOLIOSEITE „FIGHT LIFE“",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Berlin-Charlottenburg, Deutschland",
+                "lat": 52.5065,
+                "lng": 13.3041,
+                "title": "CAPITAL FIGHT ACADEMY",
+                "description": "Vollständig ausgestattete MMA- und Grappling-Akademie mit Turnierkäfig, Ring und Kraftzone.",
+                "image": "assets/img/fight-life-about-3.webp"
+              },
+              {
+                "address": "Berlin-Kreuzberg, Deutschland",
+                "lat": 52.4991,
+                "lng": 13.4033,
+                "title": "URBAN BOXING GYM",
+                "description": "Individuell geplanter Boxclub mit professionellem Wettkampfring und kompletter Trainingsausrüstung.",
+                "image": "assets/img/fight-life-about-4.webp"
+              },
+              {
+                "address": "Köln, Deutschland",
+                "lat": 50.9375,
+                "lng": 6.9603,
+                "title": "RHEIN FIGHT CLUB",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Maßgeschneiderte Komplettlösung aus einer Hand.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Frankfurt am Main, Deutschland",
+                "lat": 50.1109,
+                "lng": 8.6821,
+                "title": "MAIN PERFORMANCE STUDIO",
+                "description": "Schlüsselfertiges Fitness- und Kampfsportstudio mit hochwertigem Oktagon, Cardiobereich und Freihantelzone.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              },
+              {
+                "address": "Stuttgart, Deutschland",
+                "lat": 48.7758,
+                "lng": 9.1829,
+                "title": "SÜD MARTIAL ARTS",
+                "description": "Professionelle Ausstattung für Kampfsportakademien: Käfige, Ringe, Mattenflächen und individuelle Farbgestaltung.",
+                "image": "assets/img/fight-life-about-2.webp"
+              },
+              {
+                "address": "München, Deutschland",
+                "lat": 48.1351,
+                "lng": 11.5820,
+                "title": "BAVARIA COMBAT ARENA",
+                "description": "Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios. Komplettausstattung für Wettkampf und Training.",
+                "image": "assets/img/fight-life-portfolio-1.webp"
+              }
+            ]
+          </script>
+        </div>
+
+        <!-- Сетка объектов портфолио (8 карточек; WP: цикл записей CPT portfolio) -->
+        <ul class="portfolio-grid" aria-label="Projektgalerie FIGHT LIFE">
+
+          <!-- Объект 1 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-1.webp","assets/img/fight-life-portfolio-item-2.webp","assets/img/fight-life-portfolio-item-3.webp","assets/img/fight-life-portfolio-item-4.webp","assets/img/fight-life-portfolio-item-6.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-1.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Turnierkäfig in Sporthalle"
+                    class="portfolio-card__img"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 2 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-2.webp","assets/img/fight-life-portfolio-item-3.webp","assets/img/fight-life-portfolio-item-7.webp","assets/img/fight-life-portfolio-item-8.webp","assets/img/fight-life-portfolio-item-1.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-2.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Wettkampf-Oktagon"
+                    class="portfolio-card__img"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 3 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-3.webp","assets/img/fight-life-portfolio-item-6.webp","assets/img/fight-life-portfolio-item-7.webp","assets/img/fight-life-portfolio-item-2.webp","assets/img/fight-life-portfolio-item-8.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-3.webp"
+                    alt="FL-Amateur-Hochkäfig Box — MMA Turnier-Oktagon"
+                    class="portfolio-card__img"
+                    width="1024"
+                    height="683"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 4 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-4.webp","assets/img/fight-life-portfolio-item-5.webp","assets/img/fight-life-portfolio-item-1.webp","assets/img/fight-life-portfolio-item-6.webp","assets/img/fight-life-portfolio-item-7.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-4.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Bodenkäfig aus eigener Fertigung"
+                    class="portfolio-card__img"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 5 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-5.webp","assets/img/fight-life-portfolio-item-4.webp","assets/img/fight-life-portfolio-item-1.webp","assets/img/fight-life-portfolio-item-2.webp","assets/img/fight-life-portfolio-item-3.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-5.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Trainingskäfig im Studio"
+                    class="portfolio-card__img"
+                    width="766"
+                    height="766"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 6 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-6.webp","assets/img/fight-life-portfolio-item-7.webp","assets/img/fight-life-portfolio-item-8.webp","assets/img/fight-life-portfolio-item-1.webp","assets/img/fight-life-portfolio-item-3.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-6.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Event-Arena mit Beleuchtung"
+                    class="portfolio-card__img"
+                    width="1280"
+                    height="854"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 7 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-7.webp","assets/img/fight-life-portfolio-item-8.webp","assets/img/fight-life-portfolio-item-6.webp","assets/img/fight-life-portfolio-item-2.webp","assets/img/fight-life-portfolio-item-1.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-7.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Profi-Turnierarena"
+                    class="portfolio-card__img"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+          <!-- Объект 8 -->
+          <li class="portfolio-grid__item">
+            <article class="portfolio-card chamfer-both">
+              <button
+                type="button"
+                class="portfolio-card__inner chamfer-both js-portfolio-card"
+                data-title="&quot;FL-AMATEUR-HOCHKÄFIG BOX&quot;"
+                data-images='["assets/img/fight-life-portfolio-item-8.webp","assets/img/fight-life-portfolio-item-6.webp","assets/img/fight-life-portfolio-item-7.webp","assets/img/fight-life-portfolio-item-3.webp","assets/img/fight-life-portfolio-item-2.webp"]'
+                aria-label="Projektgalerie öffnen: FL-Amateur-Hochkäfig Box"
+              >
+                <span class="portfolio-card__media chamfer-both">
+                  <img
+                    src="assets/img/fight-life-portfolio-item-8.webp"
+                    alt="FL-Amateur-Hochkäfig Box — Oktagon aus der Vogelperspektive"
+                    class="portfolio-card__img"
+                    width="1280"
+                    height="851"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="portfolio-card__overlay" aria-hidden="true">
+                    <span class="portfolio-card__zoom chamfer-both">
+                      <svg class="portfolio-card__zoom-icon" width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-search"></use>
+                      </svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="portfolio-card__title title-h4">"FL-AMATEUR-HOCHKÄFIG BOX"</span>
+              </button>
+            </article>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ: Интерактивная карта + Сетка объектов портфолио -->
+
+  </main>
+
+  <!-- ======================================================================
+       БЛОК: Подвал сайта (Footer)
+       Для WordPress: единый шаблон footer.php.
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Колонка бренда (на ПК слева, на планшете и мобильном переносится вниз через CSS order) -->
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="footer__logo-img"
+            width="220"
+            height="90"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <p class="footer__copyright text-p5">&copy; 2015, Fitness Life LLC</p>
+      </div>
+
+      <!-- Колонка меню 1 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-1">
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <ul class="footer__list">
+          <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
+          <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>
+          <li><a href="index.html#unsere-kunden" class="footer__link text-p4">Kunden / Partner</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 2 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-2">
+        <h3 id="footer-nav-2" class="footer__heading title-h4">ÜBER DAS PRODUKT</h3>
+        <ul class="footer__list">
+          <!-- WP: на всех страницах пункт Katalog ведёт на страницу каталога / архив WooCommerce -->
+          <li><a href="catalog.html" class="footer__link text-p4">Katalog</a></li>
+          <li><a href="service.html" class="footer__link text-p4">FL-schlüsselfertiger Service</a></li>
+          <li><a href="portfolio.html" class="footer__link text-p4">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 3 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-3">
+        <h3 id="footer-nav-3" class="footer__heading title-h4">HELFEN</h3>
+        <ul class="footer__list">
+          <li><a href="faq.html" class="footer__link text-p4">FAQs</a></li>
+          <li><a href="index.html#schluesselfertiger-service" class="footer__link text-p4">Wie es funktioniert</a></li>
+          <li><a href="index.html#kontakte" class="footer__link text-p4">Kontakte</a></li>
+          <li><a href="#impressum" class="footer__link text-p4">Impressum</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+  <!-- /БЛОК: Подвал сайта -->
+
+  <!-- ======================================================================
+       МОДАЛЬНОЕ ОКНО: Галерея объекта портфолио (Лайтбокс)
+       Для WordPress: заполняется динамически из data-title и data-images
+       кликнутой карточки (.js-portfolio-card). Оформление слайдера идентично
+       странице карточки товара (product.html).
+       ====================================================================== -->
+  <div
+    id="modal-portfolio"
+    class="modal portfolio-lightbox js-portfolio-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="portfolio-lightbox-title"
+    aria-hidden="true"
+  >
+    <div class="modal__backdrop">
+      <div class="portfolio-lightbox__wrap">
+
+        <!-- Кнопка закрытия (×) — стиль и позиционирование как в модальном окне YOUR ORDER -->
+        <button
+          type="button"
+          class="modal__close js-portfolio-lightbox-close"
+          aria-label="Galerie schließen"
+        >
+          <svg class="modal__close-icon" width="32" height="32" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <div class="portfolio-lightbox__dialog">
+          <h2 id="portfolio-lightbox-title" class="portfolio-lightbox__title title-h3 js-portfolio-lightbox-title"></h2>
+
+          <!-- Слайдер Swiper + Thumbs (стили переиспользуются из assets/css/service.css и base.css) -->
+          <div class="service-models__gallery">
+            <div class="swiper service-models__main chamfer-both js-portfolio-main-swiper">
+              <div class="swiper-wrapper js-portfolio-main-wrapper"></div>
+            </div>
+
+            <div class="service-models__nav">
+              <button
+                type="button"
+                class="slider-btn slider-btn--prev chamfer-tl js-portfolio-prev"
+                aria-label="Vorheriges Foto"
+              >
+                <svg class="slider-btn__icon" width="16" height="16" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                </svg>
+              </button>
+
+              <div class="swiper service-models__thumbs js-portfolio-thumbs-swiper">
+                <div class="swiper-wrapper js-portfolio-thumbs-wrapper"></div>
+              </div>
+
+              <button
+                type="button"
+                class="slider-btn slider-btn--next chamfer-br js-portfolio-next"
+                aria-label="Nächstes Foto"
+              >
+                <svg class="slider-btn__icon" width="16" height="16" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-arrow-right"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- /МОДАЛЬНОЕ ОКНО: Галерея объекта портфолио -->
+
+  <!-- Сторонние плагины (локально) -->
+  <script src="assets/plugins/jquery/jquery.min.js" defer></script>
+  <script src="assets/plugins/swiper/swiper-bundle.min.js" defer></script>
+  <script src="assets/plugins/leaflet/leaflet.js" defer></script>
+  <script src="assets/plugins/leaflet-markercluster/leaflet.markercluster.js" defer></script>
+
+  <!-- Скрипты проекта -->
+  <script src="assets/js/sprite-fallback.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

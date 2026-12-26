@@ -167,6 +167,11 @@ p {
   margin-top: var(--section-gap);
 }
 
+/* Первая секция на внутренних страницах сразу после хлебных крошек (без дублирования отступа) */
+.section--first {
+  margin-top: 0;
+}
+
 .section__title {
   margin-bottom: var(--gap-block-content);
   color: var(--color-white);

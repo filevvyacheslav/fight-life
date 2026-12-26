@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Переиспользуемый компонент: Хлебные крошки (Breadcrumbs)
+   Подключается на всех внутренних страницах сразу после <header> (на главной не выводится).
+
+   Для WordPress (интеграция с WooCommerce / Yoast SEO / Rank Math):
+   - выносится в отдельный шаблон template-parts/breadcrumbs.php;
+   - при использовании woocommerce_breadcrumb() или yoast_breadcrumb() достаточно
+     сохранить классы .breadcrumbs, .breadcrumbs__list, .breadcrumbs__item,
+     .breadcrumbs__link, .breadcrumbs__sep, .breadcrumbs__current;
+   - у текущего (последнего) пункта обязательно выводится aria-current="page",
+     у разделителей «/» — aria-hidden="true".
+
+   Эталонная HTML-разметка:
+   <nav class="breadcrumbs" aria-label="Breadcrumb">
+     <div class="container">
+       <ol class="breadcrumbs__list">
+         <li class="breadcrumbs__item">
+           <a href="index.html" class="breadcrumbs__link text-p4">Startseite</a>
+           <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+         </li>
+         <li class="breadcrumbs__item">
+           <span class="breadcrumbs__current text-p4" aria-current="page">Katalog</span>
+         </li>
+       </ol>
+     </div>
+   </nav>
+   ========================================================================== */
+
+.breadcrumbs {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 8px;
+}
+
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Неактивный пункт: прозрачная рамка 1px и внутренние отступы заданы сразу,
+   чтобы при наведении элемент не менял ширину и высоту */
+.breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--color-gray);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* Компенсация левого padding (8px) + border (1px), чтобы текст первого пункта
+   визуально начинался строго по левой границе контейнера */
+.breadcrumbs__item:first-child .breadcrumbs__link {
+  margin-left: -9px;
+}
+
+.breadcrumbs__link:hover,
+.breadcrumbs__link:focus-visible {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+/* Разделитель «/» */
+.breadcrumbs__sep {
+  color: var(--color-gray);
+  opacity: 0.3;
+  user-select: none;
+}
+
+/* Активный пункт (текущая страница, aria-current="page") */
+.breadcrumbs__current {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--color-white);
+  border-radius: 4px;
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   Планшет и мобильный (до 1199px):
+   вертикальные отступы 24px, зазор между элементами 8px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .breadcrumbs {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .breadcrumbs__list {
+    column-gap: 8px;
+    row-gap: 6px;
+  }
+
+  .breadcrumbs__item {
+    gap: 8px;
+  }
+}

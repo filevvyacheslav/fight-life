@@ -1,0 +1,688 @@
+/* ==========================================================================
+   Внутренняя страница: Категория товаров (taxonomy-product_cat.php)
+   - ПК: 2 колонки — сайдбар фильтров (310px) + сетка товаров (3 колонки, gap 24px).
+   - Планшет (до 1199px): мобильная панель фильтра + сетка товаров (2 колонки, gap 16px).
+   - Мобильный (до 639px): мобильная панель фильтра + сетка товаров (1 колонка, gap 16px).
+   - Все скосы (16x16px и 24x24px) и непрерывные рамки 1px выполнены чистым CSS.
+   ========================================================================== */
+
+.category__layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Мобильная/планшетная панель фильтра (скрыта на ПК)
+   -------------------------------------------------------------------------- */
+
+.category-toolbar {
+  display: none;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.category-toolbar__trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1px;
+  background-color: var(--color-dark);
+  transition: background-color var(--transition-base);
+}
+
+.category-toolbar__trigger:hover,
+.category-toolbar__trigger:focus-visible {
+  background-color: var(--color-white);
+}
+
+.category-toolbar__trigger-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 20px;
+  background-color: var(--color-bg);
+  text-align: left;
+}
+
+.category-toolbar__label {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.category-toolbar__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-white);
+  transform: rotate(-90deg);
+}
+
+/* Кнопка сброса фильтра (корзина): заливка фона как у кнопки избранного (#222222) */
+.category-toolbar__clear {
+  flex: 0 0 46px;
+  width: 46px;
+  min-height: 46px;
+  padding: 0;
+  background-color: var(--color-gray-dark);
+  transition: background-color var(--transition-fast);
+}
+
+.category-toolbar__clear:hover,
+.category-toolbar__clear:focus-visible {
+  background-color: #353535;
+}
+
+.category-toolbar__clear-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+.category-toolbar__clear-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Левый сайдбар: аккордеон категорий и подкатегорий (ПК)
+   -------------------------------------------------------------------------- */
+
+.category-sidebar {
+  flex: 0 0 310px;
+  width: 310px;
+}
+
+.filter-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-group {
+  width: 100%;
+  padding: 1px;
+  background-color: var(--color-dark);
+  transition: background-color var(--transition-base);
+}
+
+.filter-group:hover {
+  background-color: #3a3a39;
+}
+
+.filter-group__inner {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
+}
+
+.filter-group__toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-group__title {
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  transition: color var(--transition-fast);
+}
+
+.filter-group__toggle:hover .filter-group__title,
+.filter-group__toggle:focus-visible .filter-group__title {
+  color: var(--color-red);
+}
+
+/* Стрелка 16px с отступом сверху 2px для визуального выравнивания по первой строке текста */
+.filter-group__arrow {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--color-white);
+  transform: rotate(-90deg);
+  transition: transform var(--transition-base), color var(--transition-fast);
+}
+
+.filter-group.is-open .filter-group__arrow {
+  transform: rotate(90deg);
+}
+
+.filter-group__body {
+  display: none;
+}
+
+.filter-group.is-open .filter-group__body {
+  display: block;
+}
+
+.filter-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.filter-group__link {
+  display: block;
+  color: var(--color-gray);
+  overflow-wrap: break-word;
+  transition: color var(--transition-fast);
+}
+
+.filter-group__link:hover,
+.filter-group__link:focus-visible,
+.filter-group__link.is-active {
+  color: var(--color-red);
+}
+
+/* --------------------------------------------------------------------------
+   Правая колонка: сетка карточек товаров (3 колонки ПК / 2 планшет / 1 мобильный)
+   -------------------------------------------------------------------------- */
+
+.category__products {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.category__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.category__empty {
+  display: none;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--color-gray);
+}
+
+.category__empty.is-visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Карточка товара (.product-card)
+   Скосы 16x16px, рамка 1px #222221 (hover #FFFFFF), padding 20px по кругу
+   -------------------------------------------------------------------------- */
+
+.product-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 1px;
+  background-color: var(--color-dark);
+  transition: background-color var(--transition-base);
+}
+
+.product-card:hover {
+  background-color: var(--color-white);
+}
+
+.product-card.is-hidden {
+  display: none;
+}
+
+.product-card__inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 20px;
+  background-color: var(--color-bg);
+}
+
+/* Изображение товара со скосами 16x16px */
+.product-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.product-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-card__img {
+  transform: scale(1.03);
+}
+
+/* Текстовый блок: 3 части (заголовок+описание, цена+подпись, кнопки), отступ 24px */
+.product-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 24px;
+  gap: 24px;
+}
+
+/* Часть 1: заголовок (строго 1 строка + ...) и описание (макс. 2 строки + ...) */
+.product-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.product-card__title {
+  margin: 0;
+  color: var(--color-white);
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card__title-link {
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.product-card__title-link:hover,
+.product-card__title-link:focus-visible {
+  color: var(--color-red);
+}
+
+.product-card__desc {
+  margin: 0;
+  color: var(--color-gray);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Часть 2: цена (H4) + подпись (Overpass Medium 12px 140%) */
+.product-card__price-box {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-card__price {
+  color: var(--color-white);
+  overflow-wrap: break-word;
+}
+
+.product-card__price-note {
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-gray);
+}
+
+/* Часть 3: кнопки действий (высота 36px, gap 4px) */
+.product-card__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+/* Кнопка «В корзину»: стиль Кнопка 3 (Overpass Black 12px), скос только сверху слева */
+.product-card__cart {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 0 4px 4px 4px;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-family: var(--font-base);
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color var(--transition-base);
+}
+
+.product-card__cart:hover,
+.product-card__cart:focus-visible {
+  background-color: var(--color-red-hover);
+}
+
+/* Кнопка «Избранное»: 40x36px, скос только снизу справа, сердце 18x18px */
+.product-card__wishlist {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 4px 0 4px;
+  background-color: var(--color-gray-dark);
+  color: var(--color-white);
+  transition: background-color var(--transition-fast);
+}
+
+.product-card__wishlist:hover,
+.product-card__wishlist:focus-visible {
+  background-color: #353535;
+}
+
+.product-card__heart {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.product-card__heart--filled {
+  display: none;
+}
+
+.product-card__wishlist.is-active .product-card__heart--outline {
+  display: none;
+}
+
+.product-card__wishlist.is-active .product-card__heart--filled {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Всплывающее окно фильтров (Планшет и Мобильный)
+   Белый фон #FFFFFF, скосы 24x24px (TL) и 16x16px (BR), padding 24px
+   -------------------------------------------------------------------------- */
+
+.filter-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  display: none;
+  overflow-y: auto;
+  padding: 40px 16px 24px;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.filter-modal__backdrop {
+  min-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.filter-modal__wrap {
+  position: relative;
+  width: 480px;
+  max-width: calc(100% - 72px);
+  margin: auto;
+}
+
+.filter-modal__close {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.filter-modal__close:hover,
+.filter-modal__close:focus-visible {
+  color: var(--color-red);
+}
+
+.filter-modal__close-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Белый контейнер со скосами 24x24px (верхний левый) и 16x16px (нижний правый), r=4px */
+.filter-modal__dialog {
+  width: 100%;
+  padding: 24px;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  border-radius: 0 4px 0 4px;
+  -webkit-mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.82px, #000 15.57px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  -webkit-mask-size:
+    8px 8px,
+    8px 8px,
+    26px 26px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(135deg, transparent 14.82px, #000 15.57px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    radial-gradient(circle, #000 3.5px, transparent 4px),
+    linear-gradient(-45deg, transparent 9.16px, #000 9.91px),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-position:
+    21.66px 0,
+    0 21.66px,
+    1.17px 1.17px,
+    right 13.66px bottom 0,
+    right 0 bottom 13.66px,
+    right 1.17px bottom 1.17px,
+    25.66px 0,
+    0 25.66px;
+  mask-size:
+    8px 8px,
+    8px 8px,
+    26px 26px,
+    8px 8px,
+    8px 8px,
+    17px 17px,
+    100% calc(100% - 17.66px),
+    calc(100% - 17.66px) 100%;
+  mask-repeat: no-repeat;
+}
+
+/* Светлая тема аккордеона внутри мобильного окна фильтров */
+.filter-modal .filter-accordion {
+  gap: 12px;
+}
+
+.filter-modal .filter-group {
+  background-color: #DFDFDF;
+}
+
+.filter-modal .filter-group:hover {
+  background-color: #C8C8C8;
+}
+
+.filter-modal .filter-group__inner {
+  padding: 16px;
+  background-color: #F7F7F7;
+}
+
+.filter-modal .filter-group__title {
+  color: var(--color-dark);
+}
+
+.filter-modal .filter-group__arrow {
+  color: var(--color-dark);
+}
+
+.filter-modal .filter-group__list {
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.filter-modal .filter-group__link {
+  color: var(--color-dark);
+}
+
+.filter-modal .filter-group__link:hover,
+.filter-modal .filter-group__link:focus-visible,
+.filter-modal .filter-group__link.is-active {
+  color: var(--color-red);
+}
+
+/* --------------------------------------------------------------------------
+   Промежуточный десктоп (1200px — 1399px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1399px) {
+  .category-sidebar {
+    flex-basis: 270px;
+    width: 270px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px): скрываем сайдбар, показываем панель фильтра, 2 колонки
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .category-toolbar {
+    display: flex;
+  }
+
+  .category-sidebar {
+    display: none;
+  }
+
+  .category__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): 1 колонка, отступ внутри карточки 20px, крестик сверху
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .category-toolbar {
+    margin-bottom: 16px;
+  }
+
+  .category__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-card__content {
+    gap: 20px;
+  }
+
+  .filter-modal {
+    padding: 40px 4px 24px;
+  }
+
+  .filter-modal__wrap {
+    width: calc(100% - 16px);
+    max-width: 312px;
+  }
+
+  .filter-modal__close {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Состояние пустого избранного (wishlist.html — скрыто по умолчанию)
+   -------------------------------------------------------------------------- */
+
+.wishlist-empty {
+  display: none;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1px;
+  background-color: var(--color-dark);
+}
+
+.wishlist-empty.is-visible {
+  display: block;
+}
+
+.wishlist-empty__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 32px;
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+.wishlist-empty__title {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.wishlist-empty__desc {
+  margin: 0;
+  color: var(--color-gray);
+}
+
+@media (max-width: 639px) {
+  .wishlist-empty__inner {
+    padding: 32px 20px;
+  }
+}

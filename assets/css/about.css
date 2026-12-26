@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Внутренняя страница: О нас (page-about.php)
+   - Секция 1: 2 ряда (Заголовок+Описание, Контакты+Фото), gap --gap-block-content.
+   - Секция 2: Статичный видео-блок (.video-section--static, без скролл-анимации).
+   - Секция 3: Полностью раскрытый SEO-блок (.seo-block--expanded, без кнопки скрытия).
+   ========================================================================== */
+
+.about-page__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block-content);
+}
+
+/* --------------------------------------------------------------------------
+   Верхний ряд: Заголовок (530px ПК / 280px планшет) + Описание (flex: 1)
+   -------------------------------------------------------------------------- */
+
+.about-page__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.about-page__title {
+  flex: 0 0 530px;
+  max-width: 530px;
+  width: 100%;
+  margin: 0;
+  color: var(--color-white);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.about-page__desc {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   Нижний ряд: Контакты и соцсети (530px ПК / 280px планшет) + Фото (flex: 1)
+   Вертикальное центрирование колонок относительно друг друга
+   -------------------------------------------------------------------------- */
+
+.about-page__body {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.about-page__contacts-col {
+  flex: 0 0 530px;
+  max-width: 530px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.about-page__group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-page__group-title {
+  margin: 0;
+  color: var(--color-white);
+}
+
+/* Список контактов */
+.about-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-contacts__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-white);
+}
+
+.about-contacts__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--color-white);
+  transition: color var(--transition-fast);
+}
+
+.about-contacts__link:hover,
+.about-contacts__link:focus-visible {
+  color: var(--color-red);
+}
+
+.about-contacts__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-red);
+}
+
+.about-contacts__text {
+  overflow-wrap: break-word;
+}
+
+/* Соцсети (Facebook, WhatsApp, Instagram): 60x60px ПК / 40x40px планшет и мобильный, gap 8px */
+.about-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-socials__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  transition: opacity var(--transition-fast);
+}
+
+.about-socials__link:hover,
+.about-socials__link:focus-visible {
+  opacity: 0.8;
+}
+
+.about-socials__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Правая колонка: Фото зала (border-radius: 4px, без скосов) */
+.about-page__media {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.about-page__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 600;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* --------------------------------------------------------------------------
+   Секция 2: Статичный видео-блок (без скролл-анимации появления с главной)
+   -------------------------------------------------------------------------- */
+
+.video-section--static .video-card__frame {
+  aspect-ratio: 1312 / 734;
+}
+
+/* --------------------------------------------------------------------------
+   Секция 3: Полностью раскрытый SEO-блок (без обрезки и без кнопки скрытия)
+   Отступ после H2 наследуется из seo-block.css (16px ПК / 8px планшет и моб.),
+   после H3 — такой же (16px ПК / 8px планшет и моб.).
+   -------------------------------------------------------------------------- */
+
+.seo-block--expanded .seo-block__content {
+  color: var(--color-gray);
+}
+
+.seo-block--expanded .seo-block__content p {
+  margin: 0;
+}
+
+.seo-block--expanded .seo-block__content p + p {
+  margin-top: 14px;
+}
+
+.seo-block--expanded .seo-block__subheading {
+  margin-top: var(--gap-block-content);
+  margin-bottom: 16px;
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   Промежуточный десктоп (1200px — 1399px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1399px) {
+  .about-page__head,
+  .about-page__body {
+    gap: 56px;
+  }
+
+  .about-page__title,
+  .about-page__contacts-col {
+    flex-basis: 460px;
+    max-width: 460px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Планшет (до 1199px):
+   левая колонка 280px, gap 64px, контакты/соцсети gap 40px, иконки 20px и 40px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .about-page__head,
+  .about-page__body {
+    gap: 64px;
+  }
+
+  .about-page__title,
+  .about-page__contacts-col {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+
+  .about-page__contacts-col {
+    gap: 40px;
+  }
+
+  .about-page__group {
+    gap: 16px;
+  }
+
+  .about-contacts {
+    gap: 16px;
+  }
+
+  .about-contacts__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .about-socials__link {
+    width: 40px;
+    height: 40px;
+  }
+
+  .seo-block--expanded .seo-block__subheading {
+    margin-bottom: 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px):
+   вертикальная раскладка, gap заголовка и описания 8px, контакты/соцсети gap 24px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .about-page__head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-page__body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .about-page__title,
+  .about-page__contacts-col {
+    flex: 0 0 auto;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .about-page__contacts-col {
+    gap: 24px;
+  }
+}

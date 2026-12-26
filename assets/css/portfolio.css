@@ -24,9 +24,12 @@
   color: var(--color-white);
 }
 
-/* Контейнер карты: 100% рабочей области контейнера, скругление 4px */
+/* Контейнер карты: 100% рабочей области контейнера, скругление 4px,
+   изолированный контекст наложения, чтобы слои Leaflet (z-index 400-1000) не перекрывали модалки и шапку */
 .portfolio__map-wrap {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
   border-radius: 4px;
   overflow: hidden;
@@ -34,6 +37,9 @@
 }
 
 .portfolio__map {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
   height: 600px;
   background-color: #343332;
@@ -354,5 +360,212 @@
 @media (max-width: 359px) {
   .portfolio-popup__close {
     left: calc(100% + 4px);
+  }
+}
+
+/* ==========================================================================
+   Внутренняя страница «Портфолио» (archive-portfolio.php):
+   Сетка объектов портфолио (4 ПК / 3 планшет с центрированием последнего ряда / 1 мобильный)
+   и модальное окно лайтбокса со слайдером Swiper + Thumbs в стиле product.html
+   ========================================================================== */
+
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: var(--gap-block-content);
+}
+
+.portfolio-grid__item {
+  display: flex;
+  flex: 0 0 calc((100% - 72px) / 4);
+  width: calc((100% - 72px) / 4);
+  min-width: 0;
+}
+
+/* Карточка объекта: рамка 1px #222221 + скосы 16x16px (чистый CSS), padding 20px */
+.portfolio-card {
+  display: flex;
+  width: 100%;
+  padding: 1px;
+  background-color: var(--color-dark);
+}
+
+.portfolio-card__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  background-color: var(--color-bg);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Изображение объекта со скосами 16x16px и hover-оверлеем */
+.portfolio-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.portfolio-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition-base);
+}
+
+.portfolio-card__overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.portfolio-card__inner:hover .portfolio-card__overlay,
+.portfolio-card__inner:focus-visible .portfolio-card__overlay {
+  opacity: 1;
+}
+
+.portfolio-card__inner:hover .portfolio-card__img,
+.portfolio-card__inner:focus-visible .portfolio-card__img {
+  transform: scale(1.03);
+}
+
+/* Красная скошенная кнопка с лупой: 60x50px на всех устройствах, иконка 20x20px */
+.portfolio-card__zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 50px;
+  background-color: var(--color-red);
+  color: var(--color-white);
+  transition: background-color var(--transition-fast);
+}
+
+.portfolio-card__zoom:hover {
+  background-color: var(--color-red-hover);
+}
+
+.portfolio-card__zoom-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Название объекта: H4, белый, по центру, максимум 2 строки с троеточием */
+.portfolio-card__title {
+  margin-top: 24px;
+  width: 100%;
+  color: var(--color-white);
+  text-align: center;
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Модальное окно портфолио (лайтбокс со слайдером Swiper + Thumbs)
+   Переиспользует .modal, .modal__backdrop, .modal__close из modal.css
+   и стиль слайдера .service-models из service.css (+ .slider-btn из base.css)
+   -------------------------------------------------------------------------- */
+
+.portfolio-lightbox {
+  z-index: 9999;
+}
+
+.portfolio-lightbox__wrap {
+  position: relative;
+  width: min(1312px, calc(100% - 88px));
+  max-width: 1312px;
+  margin: auto;
+}
+
+.portfolio-lightbox__dialog {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.portfolio-lightbox__title {
+  margin: 0;
+  color: var(--color-white);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.portfolio-lightbox .service-models__slide {
+  aspect-ratio: 16 / 9;
+  max-height: 66vh;
+}
+
+.portfolio-lightbox .service-models__thumb-inner {
+  aspect-ratio: 16 / 10;
+}
+
+/* Планшет (до 1199px): 3 колонки, gap 16px, последний ряд отцентрирован */
+@media (max-width: 1199px) {
+  .portfolio-grid {
+    gap: 16px;
+  }
+
+  .portfolio-grid__item {
+    flex: 0 0 calc((100% - 32px) / 3);
+    width: calc((100% - 32px) / 3);
+  }
+
+  .portfolio-lightbox__wrap {
+    width: calc(100% - 80px);
+    max-width: 100%;
+  }
+
+  .portfolio-lightbox__dialog {
+    gap: 16px;
+  }
+
+  .portfolio-lightbox .service-models__slide {
+    aspect-ratio: 16 / 10;
+    max-height: 60vh;
+  }
+}
+
+/* Мобильный (до 639px): 1 колонка, gap 16px; лайтбокс на всю ширину контента */
+@media (max-width: 639px) {
+  .portfolio-grid__item {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .portfolio-lightbox {
+    padding: 48px 16px 24px;
+  }
+
+  .portfolio-lightbox__wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .portfolio-lightbox .service-models__slide {
+    aspect-ratio: 4 / 3;
+    max-height: 52vh;
   }
 }

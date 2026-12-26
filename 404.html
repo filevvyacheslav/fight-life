@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fehler 404 — FIGHT LIFE | Seite nicht gefunden</title>
+  <meta name="description" content="Die gesuchte Seite wurde entfernt oder verschoben. Kehren Sie zur Startseite oder zum FIGHT LIFE Katalog zurück.">
+  <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
+
+  <!-- Предзагрузка локальных шрифтов WOFF2 и графики 404 -->
+  <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fight-life-404-bag.webp" as="image" fetchpriority="high">
+
+  <!-- Стили проекта (только модули, используемые на странице 404) -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/404.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+</head>
+<body>
+
+  <header class="header js-header">
+
+    <!-- Верхняя строка (ПК) / Полноэкранное меню (Планшет и Мобильный) -->
+    <div id="site-mobile-menu" class="header__top js-menu-panel">
+      <div class="container header__top-inner">
+
+        <!-- Основная навигация (WP: wp_nav_menu) -->
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <ul class="header-nav__list">
+            <li class="header-nav__item">
+              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="portfolio.html" class="header-nav__link js-nav-link">Portfolio</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="service.html" class="header-nav__link js-nav-link">Schlüsselfertiger Service</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="faq.html" class="header-nav__link js-nav-link">FAQs</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#kontakte" class="header-nav__link js-nav-link">Kontakte</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты, соцсети и переключатель языка -->
+        <div class="header__meta">
+          <a href="tel:+4915256029821" class="header-phone">+49 1525 602 98 21</a>
+
+          <ul class="header-socials" aria-label="Soziale Netzwerke">
+            <li class="header-socials__item">
+              <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Переключатель языка (WP: интеграция с WPML / Polylang) -->
+          <div class="lang-switcher js-lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__btn chamfer-both js-lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Sprache auswählen"
+            >
+              <svg class="lang-switcher__flag js-lang-current-flag" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-flag-de"></use>
+              </svg>
+              <span class="lang-switcher__code js-lang-current-code">DE</span>
+              <svg class="lang-switcher__arrow" width="10" height="10" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <ul class="lang-switcher__dropdown" role="listbox" aria-label="Verfügbare Sprachen">
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="ES"
+                  data-flag="icon-flag-es"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-es"></use>
+                    </svg>
+                    <span>Español</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option is-active js-lang-option"
+                  role="option"
+                  aria-selected="true"
+                  data-lang="DE"
+                  data-flag="icon-flag-de"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-de"></use>
+                    </svg>
+                    <span>Deutsch</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="EN"
+                  data-flag="icon-flag-en"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-en"></use>
+                    </svg>
+                    <span>English</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="FR"
+                  data-flag="icon-flag-fr"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-fr"></use>
+                    </svg>
+                    <span>Français</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Нижняя строка (ПК) / Основная шапка (Планшет и Мобильный) -->
+    <div class="header__bottom js-header-bottom">
+      <div class="container header__main">
+
+        <!-- Логотип: на главной странице без ссылки (div).
+             Для WordPress: на внутренних страницах оборачивать в <a href="/"> -->
+        <a href="index.html" class="header-logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="header-logo__img"
+            width="140"
+            height="62"
+          >
+        </a>
+
+        <!-- Связка «KATALOG + Поиск» (вплотную, отступ 0px).
+             WP: на всех страницах кнопка KATALOG ведёт на страницу каталога / архив WooCommerce -->
+        <div class="header__search-group">
+          <a href="catalog.html" class="header-catalog chamfer-tl">
+            <svg class="header-catalog__icon" width="20" height="20" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-catalog"></use>
+            </svg>
+            <span>KATALOG</span>
+          </a>
+
+          <!-- Форма поиска (WP: action="/", поле name="s") -->
+          <form class="header-search chamfer-br js-search-form" role="search" action="/" method="get" aria-label="Produktsuche">
+            <label for="header-search-input" class="sr-only">Produkte suchen</label>
+            <input
+              id="header-search-input"
+              type="search"
+              name="s"
+              class="header-search__input js-search-input"
+              placeholder="Suchen..."
+              autocomplete="off"
+            >
+            <button type="submit" class="header-search__submit" aria-label="Suche starten">
+              <svg class="header-search__icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-search"></use>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
+        <div class="header__actions">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-cart"></use>
+            </svg>
+            <span class="header-action__label">Warenkorb</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">5</span>
+          </a>
+
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-heart"></use>
+            </svg>
+            <span class="header-action__label">Merkliste</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">72</span>
+          </a>
+
+          <a href="#login" class="header-action" aria-label="Login">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-user"></use>
+            </svg>
+            <span class="header-action__label">Login</span>
+          </a>
+        </div>
+
+        <!-- Кнопка открытия/закрытия полноэкранного меню (Планшет и Мобильный) -->
+        <button
+          type="button"
+          class="header-menu-btn chamfer-both js-menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="header-menu-btn__text">MENU</span>
+          <svg class="header-menu-btn__close" width="24" height="24" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Скрытый SVG-фильтр для реалистичной кожи и мягких теней боксёрской груши -->
+  <svg class="hero-404__svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="bag-figma-fx" x="-25%" y="-10%" width="150%" height="125%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceGraphic" result="adjusted">
+          <feFuncR type="table" tableValues="0 0.085 0.22 0.35 0.48 0.60 0.71 0.81 0.89 0.96 1"/>
+          <feFuncG type="table" tableValues="0 0.082 0.21 0.34 0.46 0.58 0.70 0.80 0.89 0.96 1"/>
+          <feFuncB type="table" tableValues="0 0.082 0.21 0.34 0.46 0.58 0.70 0.80 0.89 0.96 1"/>
+        </feComponentTransfer>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="innerBlur"/>
+        <feOffset in="innerBlur" dx="0" dy="4" result="innerOffset"/>
+        <feComposite in="SourceAlpha" in2="innerOffset" operator="out" result="innerMask"/>
+        <feFlood flood-color="#000000" flood-opacity="0.48" result="innerColor"/>
+        <feComposite in="innerColor" in2="innerMask" operator="in" result="innerShadow"/>
+        <feComposite in="innerShadow" in2="adjusted" operator="over" result="withInnerShadow"/>
+        <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.62"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ 404 (WP: шаблон 404.php, get_header / get_footer)
+       Для WordPress: ссылка кнопки каталога — wc_get_page_permalink('shop') / home_url('/catalog/')
+       ====================================================================== -->
+  <main id="main-content" class="site-main">
+    <section class="hero-404 js-hero-404" aria-labelledby="error-404-title">
+      <div class="container hero-404__inner">
+        <div class="hero-404__content">
+          <h1 id="error-404-title" class="hero-404__title">ОШИБКА 404</h1>
+          <p class="hero-404__subtitle">Страница была удалена<br>или перемещена</p>
+          <div class="hero-404__cta-wrap">
+            <!-- WP: ссылка на страницу каталога / архив WooCommerce -->
+            <a href="catalog.html" class="btn-primary chamfer-both hero-404__cta">ПЕРЕЙТИ В КАТАЛОГ</a>
+          </div>
+        </div>
+
+        <!-- Композиция 404 + интерактивная боксёрская груша (строго поверх «0») -->
+        <div class="hero-404__composition" aria-label="404">
+          <img
+            src="assets/img/fight-life-404-watermark.svg"
+            alt=""
+            class="hero-404__watermark"
+            aria-hidden="true"
+            decoding="async"
+          >
+
+          <svg class="hero-404__digits" viewBox="0 0 995 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M864.34 512V419.84H665V346.697L864.898 0H949.772V312.32H995V419.84H949.772V512H864.34ZM778.909 312.32H864.34V158.72L778.909 312.32Z" fill="#FF0000"/>
+            <path d="M500 512C467.708 512 440.833 504.457 419.375 489.37C398.125 474.284 381.354 454.247 369.063 429.26C356.771 404.273 348.021 376.692 342.812 346.519C337.604 316.346 335 286.173 335 256C335 230.306 336.667 205.083 340 180.331C343.333 155.344 348.75 132.007 356.25 110.32C363.958 88.6335 374.167 69.5396 386.875 53.0387C399.583 36.5377 415.208 23.5727 433.75 14.1436C452.5 4.71454 474.583 0 500 0C532.292 0 559.062 7.42541 580.312 22.2762C601.771 36.8913 618.646 56.5746 630.937 81.326C643.229 105.842 651.979 133.304 657.187 163.713C662.396 193.886 665 224.648 665 256C665 281.459 663.333 306.564 660 331.315C656.667 356.066 651.146 379.285 643.437 400.972C635.729 422.659 625.521 441.871 612.812 458.608C600.104 475.344 584.479 488.427 565.937 497.856C547.396 507.285 525.417 512 500 512ZM500 406.63C512.5 406.63 523.021 402.622 531.562 394.608C540.312 386.357 547.292 375.278 552.5 361.37C557.708 347.227 561.458 331.197 563.75 313.282C566.25 295.131 567.5 276.037 567.5 256C567.5 237.142 566.354 218.755 564.062 200.84C561.771 182.924 558.021 166.777 552.812 152.398C547.812 138.018 540.937 126.586 532.187 118.099C523.646 109.613 512.917 105.37 500 105.37C487.5 105.37 476.875 109.495 468.125 117.746C459.583 125.761 452.604 136.84 447.188 150.983C441.771 164.891 437.812 180.921 435.312 199.072C433.021 216.987 431.875 235.963 431.875 256C431.875 274.858 433.021 293.245 435.312 311.16C437.604 329.076 441.354 345.223 446.562 359.602C451.771 373.982 458.75 385.414 467.5 393.901C476.25 402.387 487.083 406.63 500 406.63Z" fill="#FF0000"/>
+            <path d="M199.34 512V419.84H0V346.697L199.898 0H284.772V312.32H330V419.84H284.772V512H199.34ZM113.909 312.32H199.34V158.72L113.909 312.32Z" fill="#FF0000"/>
+          </svg>
+
+          <div class="hero-404__bag-shadow js-bag-shadow" aria-hidden="true"></div>
+
+          <div class="hero-404__bag-stage js-bag-stage">
+            <div class="hero-404__bag-pivot js-bag-pivot">
+              <div class="hero-404__bag-deform js-bag-deform">
+                <img
+                  src="assets/img/fight-life-404-bag.webp"
+                  alt=""
+                  class="hero-404__bag-img hero-404__bag-img--depth"
+                  width="420"
+                  height="1186"
+                  aria-hidden="true"
+                  draggable="false"
+                  decoding="async"
+                >
+                <img
+                  src="assets/img/fight-life-404-bag.webp"
+                  alt="Боксёрская груша FIGHT LIFE"
+                  class="hero-404__bag-img hero-404__bag-img--main"
+                  width="420"
+                  height="1186"
+                  draggable="false"
+                  decoding="async"
+                >
+                <div class="hero-404__bag-lighting" aria-hidden="true">
+                  <div class="hero-404__bag-sheen js-bag-sheen"></div>
+                  <div class="hero-404__bag-rim js-bag-rim"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <canvas class="hero-404__impact-canvas js-impact-canvas" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Колонка бренда (на ПК слева, на планшете и мобильном переносится вниз через CSS order) -->
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="footer__logo-img"
+            width="220"
+            height="90"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <p class="footer__copyright text-p5">&copy; 2015, Fitness Life LLC</p>
+      </div>
+
+      <!-- Колонка меню 1 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-1">
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <ul class="footer__list">
+          <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
+          <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>
+          <li><a href="index.html#unsere-kunden" class="footer__link text-p4">Kunden / Partner</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 2 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-2">
+        <h3 id="footer-nav-2" class="footer__heading title-h4">ÜBER DAS PRODUKT</h3>
+        <ul class="footer__list">
+          <!-- WP: на всех страницах пункт Katalog ведёт на страницу каталога / архив WooCommerce -->
+          <li><a href="catalog.html" class="footer__link text-p4">Katalog</a></li>
+          <li><a href="service.html" class="footer__link text-p4">FL-schlüsselfertiger Service</a></li>
+          <li><a href="portfolio.html" class="footer__link text-p4">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 3 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-3">
+        <h3 id="footer-nav-3" class="footer__heading title-h4">HELFEN</h3>
+        <ul class="footer__list">
+          <li><a href="faq.html" class="footer__link text-p4">FAQs</a></li>
+          <li><a href="index.html#schluesselfertiger-service" class="footer__link text-p4">Wie es funktioniert</a></li>
+          <li><a href="index.html#kontakte" class="footer__link text-p4">Kontakte</a></li>
+          <li><a href="#impressum" class="footer__link text-p4">Impressum</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+
+  <!-- Сторонние плагины (локально) -->
+  <script src="assets/plugins/jquery/jquery.min.js" defer></script>
+
+  <!-- Скрипты проекта -->
+  <script src="assets/js/sprite-fallback.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/404.js" defer></script>
+</body>
+</html>

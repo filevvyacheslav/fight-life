@@ -1,7 +1,10 @@
 Файлы для сайта/
 backups/
+backup-*.zip
+_tmp*
 node_modules/
 .github-upload.mjs
 *.log
+*.tmp
 .DS_Store
 Thumbs.db

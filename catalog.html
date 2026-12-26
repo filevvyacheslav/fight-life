@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog — Sportgerätekategorien | FIGHT LIFE</title>
+  <meta name="description" content="Sportgerätekategorien von FIGHT LIFE: Kampfsportausrüstung, funktionelle Trainingsgeräte, freie Gewichte, Street-Workout, Kraft- und Cardiogeräte.">
+  <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
+
+  <!-- Предзагрузка локальных шрифтов WOFF2 -->
+  <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Стили проекта (подключены только модули, используемые на странице каталога) -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/breadcrumbs.css">
+  <link rel="stylesheet" href="assets/css/categories.css">
+  <link rel="stylesheet" href="assets/css/about-video.css">
+  <link rel="stylesheet" href="assets/css/faq.css">
+  <link rel="stylesheet" href="assets/css/seo-block.css">
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       БЛОК: Шапка сайта (Header)
+       Для WordPress: единый шаблон header.php.
+       На внутренних страницах логотип обёрнут в <a href="index.html">.
+       ====================================================================== -->
+  <header class="header js-header">
+
+    <!-- Верхняя строка (ПК) / Полноэкранное меню (Планшет и Мобильный) -->
+    <div id="site-mobile-menu" class="header__top js-menu-panel">
+      <div class="container header__top-inner">
+
+        <!-- Основная навигация (WP: wp_nav_menu) -->
+        <nav class="header-nav" aria-label="Hauptnavigation">
+          <ul class="header-nav__list">
+            <li class="header-nav__item">
+              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="portfolio.html" class="header-nav__link js-nav-link">Portfolio</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="service.html" class="header-nav__link js-nav-link">Schlüsselfertiger Service</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="faq.html" class="header-nav__link js-nav-link">FAQs</a>
+            </li>
+            <li class="header-nav__item">
+              <a href="#kontakte" class="header-nav__link js-nav-link">Kontakte</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Контакты, соцсети и переключатель языка -->
+        <div class="header__meta">
+          <a href="tel:+4915256029821" class="header-phone">+49 1525 602 98 21</a>
+
+          <ul class="header-socials" aria-label="Soziale Netzwerke">
+            <li class="header-socials__item">
+              <a href="https://www.facebook.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://wa.me/4915256029821" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                </svg>
+              </a>
+            </li>
+            <li class="header-socials__item">
+              <a href="https://www.instagram.com/" class="header-socials__link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg class="header-socials__icon" width="30" height="30" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Переключатель языка (WP: интеграция с WPML / Polylang) -->
+          <div class="lang-switcher js-lang-switcher">
+            <button
+              type="button"
+              class="lang-switcher__btn chamfer-both js-lang-toggle"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-label="Sprache auswählen"
+            >
+              <svg class="lang-switcher__flag js-lang-current-flag" width="16" height="16" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-flag-de"></use>
+              </svg>
+              <span class="lang-switcher__code js-lang-current-code">DE</span>
+              <svg class="lang-switcher__arrow" width="10" height="10" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+              </svg>
+            </button>
+
+            <ul class="lang-switcher__dropdown" role="listbox" aria-label="Verfügbare Sprachen">
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="ES"
+                  data-flag="icon-flag-es"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-es"></use>
+                    </svg>
+                    <span>Español</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option is-active js-lang-option"
+                  role="option"
+                  aria-selected="true"
+                  data-lang="DE"
+                  data-flag="icon-flag-de"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-de"></use>
+                    </svg>
+                    <span>Deutsch</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="EN"
+                  data-flag="icon-flag-en"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-en"></use>
+                    </svg>
+                    <span>English</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="lang-switcher__option js-lang-option"
+                  role="option"
+                  aria-selected="false"
+                  data-lang="FR"
+                  data-flag="icon-flag-fr"
+                >
+                  <span class="lang-switcher__option-main">
+                    <svg class="lang-switcher__flag" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-flag-fr"></use>
+                    </svg>
+                    <span>Français</span>
+                  </span>
+                  <svg class="lang-switcher__check" width="10" height="10" aria-hidden="true">
+                    <use href="assets/img/sprite.svg#icon-chevron-down"></use>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Нижняя строка (ПК) / Основная шапка (Планшет и Мобильный) -->
+    <div class="header__bottom js-header-bottom">
+      <div class="container header__main">
+
+        <!-- Логотип: на главной странице без ссылки (div).
+             Для WordPress: на внутренних страницах оборачивать в <a href="/"> -->
+        <a href="index.html" class="header-logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="header-logo__img"
+            width="140"
+            height="62"
+          >
+        </a>
+
+        <!-- Связка «KATALOG + Поиск» (вплотную, отступ 0px).
+             WP: на всех страницах кнопка KATALOG ведёт на страницу каталога / архив WooCommerce -->
+        <div class="header__search-group">
+          <a href="catalog.html" class="header-catalog chamfer-tl">
+            <svg class="header-catalog__icon" width="20" height="20" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-catalog"></use>
+            </svg>
+            <span>KATALOG</span>
+          </a>
+
+          <!-- Форма поиска (WP: action="/", поле name="s") -->
+          <form class="header-search chamfer-br js-search-form" role="search" action="/" method="get" aria-label="Produktsuche">
+            <label for="header-search-input" class="sr-only">Produkte suchen</label>
+            <input
+              id="header-search-input"
+              type="search"
+              name="s"
+              class="header-search__input js-search-input"
+              placeholder="Suchen..."
+              autocomplete="off"
+            >
+            <button type="submit" class="header-search__submit" aria-label="Suche starten">
+              <svg class="header-search__icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-search"></use>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
+        <div class="header__actions">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-cart"></use>
+            </svg>
+            <span class="header-action__label">Warenkorb</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">5</span>
+          </a>
+
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-heart"></use>
+            </svg>
+            <span class="header-action__label">Merkliste</span>
+            <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
+            <span class="header-action__badge js-header-badge">72</span>
+          </a>
+
+          <a href="#login" class="header-action" aria-label="Login">
+            <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
+              <use href="assets/img/sprite.svg#icon-user"></use>
+            </svg>
+            <span class="header-action__label">Login</span>
+          </a>
+        </div>
+
+        <!-- Кнопка открытия/закрытия полноэкранного меню (Планшет и Мобильный) -->
+        <button
+          type="button"
+          class="header-menu-btn chamfer-both js-menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="header-menu-btn__text">MENU</span>
+          <svg class="header-menu-btn__close" width="24" height="24" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+  <!-- /БЛОК: Шапка сайта -->
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ СТРАНИЦЫ КАТАЛОГА (WP: archive-product.php / страница категорий)
+       ====================================================================== -->
+  <main id="main-content" class="site-main">
+
+    <!-- Хлебные крошки (WP: template-parts/breadcrumbs.php — WooCommerce / Yoast SEO / Rank Math) -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item">
+            <a href="index.html" class="breadcrumbs__link text-p4">Startseite</a>
+            <span class="breadcrumbs__sep text-p4" aria-hidden="true">/</span>
+          </li>
+          <li class="breadcrumbs__item">
+            <span class="breadcrumbs__current text-p4" aria-current="page">Katalog</span>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         СЕКЦИЯ 1: Категории каталога (SPORTGERÄTEKATEGORIEN)
+         Для WordPress / WooCommerce:
+         - вывод категорий product_cat в цикле (get_terms / WP_Term_Query);
+         - ссылка карточки ведёт на get_term_link($term) (пока заглушка href="#");
+         - заголовок выведен тегом <h1> со стилем .title-h2 (единственный H1 на странице);
+         - класс .section--first убирает верхний отступ сразу после хлебных крошек.
+         ==================================================================== -->
+    <section id="katalog" class="section section--first categories" aria-labelledby="categories-title">
+      <div class="container">
+        <h1 id="categories-title" class="section__title title-h2">SPORTGERÄTEKATEGORIEN</h1>
+
+        <div class="categories__grid">
+
+          <!-- Категория 1 (WP: get_term_link($term)) -->
+          <a href="category-martial-arts.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-kampfsport.webp"
+                  alt="Kampfsportausrüstung — Boxsack und Ringausstattung"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">KAMPFSPORTAUSRÜSTUNG</span>
+            </span>
+          </a>
+
+          <!-- Категория 2 -->
+          <a href="category-functional-training.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-functional.webp"
+                  alt="Funktionelle Trainingsgeräte — Medizinball und Battle Ropes"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FUNKTIONELLE TRAININGSGERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 3 -->
+          <a href="category-free-weights.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-freie-gewichte.webp"
+                  alt="Freie Gewichte — Kurzhantel-Set im Ständer"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FREIE GEWICHTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 4 -->
+          <a href="category-street-workout.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-street-workout.webp"
+                  alt="Street-Workout-Geräte — Klimmzugstange und Trainingsgerüst"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">STREET-WORKOUT-GERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 5 -->
+          <a href="category-fitness-accessories.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-fitnesszubehoer.webp"
+                  alt="Fitnesszubehör — Trainingsmatte, Kurzhanteln und Handtuch"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">FITNESSZUBEHÖR</span>
+            </span>
+          </a>
+
+          <!-- Категория 6 -->
+          <a href="category-racks-storages.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-regale-lager.webp"
+                  alt="Regale und Lager — Aufbewahrungssystem für Hanteln und Gewichtsscheiben"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">REGALE UND LAGER</span>
+            </span>
+          </a>
+
+          <!-- Категория 7 -->
+          <a href="category-strength-cardio.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-kraft-cardio.webp"
+                  alt="Kraft- und Cardio-Trainingsgeräte — Laufbänder im Studio"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">KRAFT-/CARDIO-TRAININGSGERÄTE</span>
+            </span>
+          </a>
+
+          <!-- Категория 8 -->
+          <a href="category-other.html" class="category-card chamfer-both">
+            <span class="category-card__inner chamfer-both">
+              <span class="category-card__media chamfer-both">
+                <img
+                  src="assets/img/fight-life-category-andere.webp"
+                  alt="Andere Ausstattung — Trainingsraum mit Gummibodenbelag"
+                  class="category-card__img"
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+              <span class="category-card__title title-h4">ANDERE</span>
+            </span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 1: Категории каталога -->
+
+    <!-- ====================================================================
+         СЕКЦИЯ 2 + СЕКЦИЯ 3: Единая скролл-сцена «О компании» -> «Видеоблок»
+         Для WordPress: переиспользуемый шаблон template-parts/about-video.php.
+         ==================================================================== -->
+    <section id="um" class="section about-scene js-about-scene" aria-labelledby="about-title">
+      <div class="about-scene__sticky js-about-sticky">
+        <div class="about-scene__stage">
+
+          <!-- Слой 1: О компании -->
+          <div class="about-scene__layer about-block js-about-layer">
+            <div class="container">
+              <div class="about-block__head">
+                <h2 id="about-title" class="about-block__title title-h2">EIN PAAR WORTE ZU FIGHT LIFE!</h2>
+
+                <!-- Для WordPress: окно высотой 3 строки, скрипт динамически прокручивает весь текст -->
+                <div class="about-block__desc-wrap js-about-text-wrap">
+                  <div class="about-block__desc-inner js-about-text-inner">
+                    <p class="about-block__desc text-p2">Wir sind professionelle Hersteller und Lieferanten von Sportgeräten für Fitnessstudios, Kampfsportschulen und Functional-Training-Hallen sowie Outdoor-Trainingsflächen mit über 10 Jahren Erfahrung in der Sportbranche.</p>
+                    <p class="about-block__desc text-p2">Unsere Spezialisierung liegt in der schlüsselfertigen Realisierung kompletter Fitnessstudios inklusive umfassender technischer Beratung und Planung.</p>
+                    <p class="about-block__desc text-p2">Wir sind überzeugt, dass eine Sporthalle nicht nur mit professionellen Geräten ausgestattet sein, sondern auch ästhetisch ansprechend wirken sollte.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Горизонтальная фотогалерея (WP: цикл ACF Gallery, любое количество фото) -->
+            <div class="about-gallery js-about-gallery">
+              <div class="about-gallery__track js-about-gallery-track">
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-1.webp"
+                    alt="FIGHT LIFE — Modernes Fitnessstudio mit Kraftgeräten"
+                    class="about-gallery__img"
+                    width="1005"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-2.webp"
+                    alt="FIGHT LIFE — Professioneller MMA-Oktagon im UFC Gym"
+                    class="about-gallery__img"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-3.webp"
+                    alt="FIGHT LIFE — Turnierkäfig für MMA-Meisterschaften"
+                    class="about-gallery__img"
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="about-gallery__item">
+                  <img
+                    src="assets/img/fight-life-about-4.webp"
+                    alt="FIGHT LIFE — Functional-Training-Halle mit Kunstrasen und Battle Ropes"
+                    class="about-gallery__img"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Слой 2: Видеоблок (TOP TEAM SIBERIA) -->
+          <div class="about-scene__layer video-block js-video-layer">
+            <div class="container">
+              <!-- Для WordPress: укажите ссылку на YouTube embed или MP4 в атрибуте data-video-src -->
+              <div class="video-card js-video-card" data-video-src="">
+                <div class="video-card__frame">
+                  <img
+                    src="assets/img/fight-life-video-poster.webp"
+                    alt="TOP TEAM SIBERIA — Schlüsselfertige Kampfsportakademie von FIGHT LIFE"
+                    class="video-card__poster"
+                    width="1312"
+                    height="734"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <div class="video-card__shade" aria-hidden="true"></div>
+
+                  <button
+                    type="button"
+                    class="video-card__play btn-primary chamfer-both js-video-play"
+                    aria-label="Video abspielen"
+                  >
+                    <svg class="video-card__play-icon" width="32" height="32" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-play"></use>
+                    </svg>
+                  </button>
+
+                  <!-- Контейнер активного видеоплеера -->
+                  <div class="video-card__player js-video-player" aria-hidden="true">
+                    <button
+                      type="button"
+                      class="video-card__close js-video-close"
+                      aria-label="Video schließen"
+                    >
+                      <svg width="20" height="20" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-close"></use>
+                      </svg>
+                    </button>
+                    <div class="video-card__embed js-video-mount"></div>
+                  </div>
+                </div>
+
+                <h2 class="video-card__title title-h2">OUR "TURNKEY" MADE PROJECT, THE GREATEST MARTIAL ARTS ACADEMY, "TOP TEAM". MARTIAL ARTS.</h2>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 2 + СЕКЦИЯ 3 -->
+
+    <!-- ====================================================================
+         СЕКЦИЯ 4: Вопросы и ответы (FAQS) + Карточка обратной связи / контактов
+         Для WordPress: переиспользуемый шаблон template-parts/faq.php.
+         ==================================================================== -->
+    <section id="faqs" class="section faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title" class="section__title title-h2">FAQS</h2>
+
+        <div class="faq__layout">
+
+          <!-- Левая колонка: Аккордеон (кликабельна вся плашка целиком, 1-й вопрос открыт по умолчанию) -->
+          <div class="faq__list">
+
+            <!-- Вопрос 1 (открыт по умолчанию) -->
+            <article class="faq-item chamfer-both is-open js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WIE STELLEN SIE DIE LANGLEBIGKEIT IHRER TRAININGSGERÄTE SICHER?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="true"
+                    aria-controls="faq-answer-1"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-1" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Unsere Ausrüstung wird speziell für den intensiven Dauereinsatz in modernen Studios entwickelt und gefertigt. Jeder einzelne Produktionsschritt unterliegt klaren technischen Vorgaben und sorgfältigen Materialprüfungen.</p>
+                    <p>Bevor ein Gerät unser Werk verlässt, durchläuft es mehrere Belastungs- und Sicherheitskontrollen. Wir setzen auf verstärkte Stahlkonstruktionen, abriebfeste Polsterungen und präzise verarbeitete Schweißnähte. Durch diese konsequente Qualitätskontrolle erhalten unsere Kunden langlebige Lösungen, die im täglichen Trainingsbetrieb zuverlässig funktionieren und über viele Jahre hinweg einen hohen Standard halten.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 2 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WO WERDEN DIE GERÄTE HERGESTELLT UND WIE LÄUFT DER VERSAND AB?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-2"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-2" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Die Fertigung erfolgt in spezialisierten Partnerwerken nach europäischen Industriestandards. Nach Abschluss der Produktion übernehmen wir die komplette Transportplanung und liefern direkt bis an Ihren Standort.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 3 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">KÖNNEN FARBEN UND LOGOS INDIVIDUELL AN UNSER STUDIO ANGEPASST WERDEN?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-3"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-3" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Ja, nahezu alle Rahmenfarben, Polsterbezüge und Schutzflächen lassen sich an Ihr eigenes Studiokonzept anpassen. Auf Wunsch integrieren wir zudem Ihr Logo direkt in die Polsterung oder auf den Rahmenelementen.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Вопрос 4 -->
+            <article class="faq-item chamfer-both js-faq-item">
+              <div class="faq-item__inner chamfer-both">
+                <div class="faq-item__head">
+                  <h3 class="faq-item__question title-h4">WELCHE GARANTIEN UND SERVICELEISTUNGEN ERHALTE ICH NACH DEM KAUF?</h3>
+                  <button
+                    type="button"
+                    class="faq-item__toggle slider-btn--next chamfer-br js-faq-toggle"
+                    aria-expanded="false"
+                    aria-controls="faq-answer-4"
+                    aria-label="Antwort ein- oder ausblenden"
+                  >
+                    <svg class="faq-item__toggle-icon" width="16" height="16" aria-hidden="true">
+                      <use href="assets/img/sprite.svg#icon-arrow-left"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div id="faq-answer-4" class="faq-item__body js-faq-body">
+                  <div class="faq-item__answer text-p4">
+                    <p>Auf alle Konstruktionen und Verschleißteile gelten transparente Garantiebedingungen. Darüber hinaus stehen wir Ihnen bei Wartungsfragen, Ersatzteilbestellungen sowie bei späteren Erweiterungen Ihrer Trainingsfläche jederzeit zur Verfügung.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Правая колонка: Карточка обратной связи и контактов (якорь #kontakte из шапки и подвала) -->
+          <aside id="kontakte" class="faq-contact" aria-label="Kontakt und Rückruf">
+            <div class="faq-contact__inner">
+              <h3 class="faq-contact__title title-h3">Wenn Sie noch Fragen haben oder Sie benötigen die beste Sportausrüstung, Nehmen Sie gerne Kontakt mit uns auf!</h3>
+
+              <div class="faq-contact__info">
+                <a href="tel:+4915256029821" class="faq-contact__phone">+49 1525 602 98 21</a>
+                <div class="faq-contact__meta">
+                  <!-- WP: сверить домен fitlife-sport.com -->
+                  <a href="mailto:info@fitlife-sport.com" class="faq-contact__email text-p2">info@fitlife-sport.com</a>
+                  <p class="faq-contact__address text-p2">Deutschland, Frankfurt am Main</p>
+                </div>
+              </div>
+
+              <a href="#rueckruf" class="btn-primary chamfer-both faq-contact__btn js-open-modal" data-modal="order">RÜCKRUF ANFORDERN</a>
+
+              <div class="faq-contact__socials">
+                <h3 class="faq-contact__socials-title title-h3">Wir sind in den sozialen Medien unterwegs</h3>
+                <ul class="faq-contact__socials-list" aria-label="Soziale Netzwerke FIGHT LIFE">
+                  <li>
+                    <a href="https://www.facebook.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://wa.me/4915256029821" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-whatsapp"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.youtube.com/" class="faq-contact__social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                      <svg class="faq-contact__social-icon" width="48" height="48" aria-hidden="true">
+                        <use href="assets/img/sprite.svg#icon-social-youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 4: Вопросы и ответы (FAQS) -->
+
+    <!-- ====================================================================
+         СЕКЦИЯ 5: SEO-блок (сворачиваемый / разворачиваемый текст)
+         Для WordPress: переиспользуемый шаблон template-parts/seo-block.php.
+         ==================================================================== -->
+    <section class="section seo-block js-seo-block" aria-labelledby="seo-block-title">
+      <div class="container">
+        <h2 id="seo-block-title" class="seo-block__title title-h2">PROFESSIONELLE FITNESSGERÄTE UND SPORTAUSRÜSTUNG FÜR IHR STUDIO</h2>
+
+        <div id="seo-block-text" class="seo-block__text text-p4 js-seo-text">
+          <p>Fight Life ist Ihr zuverlässiger Partner für professionelle Fitnessgeräte, hochwertige Sportausrüstung und die ganzheitliche Ausstattung moderner Trainingsflächen. Unser Sortiment umfasst langlebige Kraft- und Cardiogeräte, Freihanteln, funktionale Rigs sowie professionelle Kampfsportausrüstung für Fitnessstudios, CrossFit-Boxen und Kampfsportschulen.</p>
+          <p>Bei jedem Projekt legen wir höchsten Wert auf Ergonomie, Sicherheit und erstklassige Verarbeitungsqualität. Dank unserer direkten Zusammenarbeit mit geprüften Herstellern realisieren wir individuelle Raumkonzepte – von der ersten 3D-Planung über maßgeschneiderte Ring- und Käfigsysteme bis hin zu Outdoor-Trainingsanlagen.</p>
+          <p>Unser erfahrenes Team begleitet Sie persönlich in jeder Phase: von der bedarfsgerechten Beratung und transparenten Angebotserstellung bis hin zur termingerechten Lieferung und fachgerechten Montage vor Ort. So schaffen Sie eine Trainingsumgebung, die Ihre Mitglieder nachhaltig begeistert.</p>
+        </div>
+
+        <button
+          type="button"
+          class="seo-block__toggle text-p4 js-seo-toggle"
+          aria-expanded="false"
+          aria-controls="seo-block-text"
+          data-label-more="Lesen Sie mehr..."
+          data-label-less="Weniger anzeigen"
+        >Lesen Sie mehr...</button>
+      </div>
+    </section>
+    <!-- /СЕКЦИЯ 5: SEO-блок -->
+
+  </main>
+
+  <!-- ======================================================================
+       БЛОК: Подвал сайта (Footer)
+       Для WordPress: единый шаблон footer.php; 3 колонки меню через wp_nav_menu.
+       На внутренних страницах логотип обёрнут в <a href="index.html">.
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Колонка бренда (на ПК слева, на планшете и мобильном переносится вниз через CSS order) -->
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo" aria-label="FIGHT LIFE — Startseite">
+          <img
+            src="assets/img/fight-life-logo.svg"
+            alt="FIGHT LIFE"
+            class="footer__logo-img"
+            width="220"
+            height="90"
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+        <p class="footer__copyright text-p5">&copy; 2015, Fitness Life LLC</p>
+      </div>
+
+      <!-- Колонка меню 1 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-1">
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <ul class="footer__list">
+          <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
+          <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>
+          <li><a href="index.html#unsere-kunden" class="footer__link text-p4">Kunden / Partner</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 2 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-2">
+        <h3 id="footer-nav-2" class="footer__heading title-h4">ÜBER DAS PRODUKT</h3>
+        <ul class="footer__list">
+          <!-- WP: на всех страницах пункт Katalog ведёт на страницу каталога / архив WooCommerce -->
+          <li><a href="catalog.html" class="footer__link text-p4">Katalog</a></li>
+          <li><a href="service.html" class="footer__link text-p4">FL-schlüsselfertiger Service</a></li>
+          <li><a href="portfolio.html" class="footer__link text-p4">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <!-- Колонка меню 3 -->
+      <nav class="footer__col" aria-labelledby="footer-nav-3">
+        <h3 id="footer-nav-3" class="footer__heading title-h4">HELFEN</h3>
+        <ul class="footer__list">
+          <li><a href="faq.html" class="footer__link text-p4">FAQs</a></li>
+          <li><a href="index.html#schluesselfertiger-service" class="footer__link text-p4">Wie es funktioniert</a></li>
+          <li><a href="#kontakte" class="footer__link text-p4">Kontakte</a></li>
+          <li><a href="#impressum" class="footer__link text-p4">Impressum</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+  <!-- /БЛОК: Подвал сайта -->
+
+  <!-- ======================================================================
+       МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ (YOUR ORDER)
+       Для WordPress: единый шаблон template-parts/modal-order.php.
+       ====================================================================== -->
+  <div
+    id="modal-order"
+    class="modal js-modal"
+    data-modal="order"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-order-title"
+    aria-hidden="true"
+  >
+    <div class="modal__backdrop">
+      <div class="modal__wrap">
+
+        <!-- Кнопка закрытия (крестик снаружи окна с отступом 8px) -->
+        <button
+          type="button"
+          class="modal__close js-modal-close"
+          aria-label="Fenster schließen"
+        >
+          <svg class="modal__close-icon" width="32" height="32" aria-hidden="true">
+            <use href="assets/img/sprite.svg#icon-close"></use>
+          </svg>
+        </button>
+
+        <div class="modal__dialog">
+          <form class="modal-form js-modal-form" action="#" method="post" novalidate>
+
+            <!-- Шапка окна (WP: тексты настраиваются в ACF / настройках формы) -->
+            <div class="modal-form__head">
+              <h2 id="modal-order-title" class="modal-form__title title-h2">YOUR ORDER</h2>
+              <p class="modal-form__subtitle text-p3">Füllen Sie die Felder aus und nach der Bestätigung wird sich der Manager mit Ihnen in Verbindung setzen, um die Bestellung weiter zu bearbeiten</p>
+            </div>
+
+            <!-- Поле 1: Имя -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-name" class="modal-field__label">Ihr Name</label>
+              <input
+                id="order-name"
+                type="text"
+                name="name"
+                class="modal-field__input js-modal-input js-order-name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <!-- Поле 2: Телефон с маской (ленивая инициализация jquery.inputmask) -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-phone" class="modal-field__label">Ihre Telefonnummer (bevorzugt bei WhatsApp)</label>
+              <input
+                id="order-phone"
+                type="tel"
+                name="phone"
+                inputmode="tel"
+                class="modal-field__input js-modal-input js-order-phone js-phone-mask"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <!-- Поле 3: E-Mail -->
+            <div class="modal-field chamfer-both js-modal-field">
+              <label for="order-email" class="modal-field__label">E-Mail</label>
+              <input
+                id="order-email"
+                type="email"
+                name="email"
+                class="modal-field__input js-modal-input js-order-email"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <!-- Чекбокс согласия с политикой конфиденциальности (по умолчанию выключен) -->
+            <label class="modal-checkbox">
+              <input type="checkbox" name="privacy" class="modal-checkbox__input sr-only js-order-agree">
+              <span class="modal-checkbox__box" aria-hidden="true">
+                <svg class="modal-checkbox__icon" width="12" height="12" aria-hidden="true">
+                  <use href="assets/img/sprite.svg#icon-check"></use>
+                </svg>
+              </span>
+              <span class="modal-checkbox__text text-p5">Ich stimme der Verarbeitung personenbezogener Daten in Übereinstimmung mit der <a href="#einwilligung" class="modal-checkbox__link">Einwilligung zur Verarbeitung personenbezogener Daten zu</a> und bestätige, dass ich die <a href="#datenschutz" class="modal-checkbox__link">Datenschutzrichtlinie gelesen habe</a>.</span>
+            </label>
+
+            <!-- Сообщение об ошибке валидации (по умолчанию скрыто) -->
+            <p class="modal-form__error text-p3 js-modal-error" role="alert" aria-live="polite"></p>
+
+            <!-- Сообщение об успешной отправке (заглушка до интеграции AJAX / CF7) -->
+            <p class="modal-form__success text-p3 js-modal-success" role="status" aria-live="polite"></p>
+
+            <!-- Кнопка отправки (WP: текст кнопки можно менять через настройки формы) -->
+            <button type="submit" class="btn-primary chamfer-both modal-form__submit">URLAUBSANTRAG</button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- /МОДАЛЬНОЕ ОКНО: Обратная связь / Заказ -->
+
+  <!-- Сторонние плагины (только необходимые для страницы каталога) -->
+  <script src="assets/plugins/jquery/jquery.min.js" defer></script>
+  <script src="assets/plugins/jquery-inputmask/jquery.inputmask.min.js" defer></script>
+
+  <!-- Скрипты проекта -->
+  <script src="assets/js/sprite-fallback.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

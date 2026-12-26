@@ -372,3 +372,83 @@
     padding-right: 20px;
   }
 }
+
+/* ==========================================================================
+   Внутренняя страница «Вопросы и ответы» (page-faq.php) — модификатор .faq--page
+   - Аккордеон и блок контактов занимают 100% ширины контентного контейнера.
+   - На ПК блок контактов выстроен в 2 колонки: слева H2 + кнопка (gap 32px),
+     справа по центру телефон, почта, адрес и соцсети (вертикальное центрирование).
+   - На планшете и мобильном блок контактов перестраивается в 1 колонку по центру,
+     отступ от заголовка H2 до кнопки RÜCKRUF ANFORDERN равен 24px.
+   ========================================================================== */
+
+.faq--page .faq__layout {
+  flex-direction: column;
+  gap: var(--gap-block-content);
+}
+
+.faq--page .faq__list {
+  width: 100%;
+}
+
+.faq--page .faq-contact {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.faq--page .faq-contact__inner {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  text-align: left;
+}
+
+.faq--page .faq-contact__lead {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.faq--page .faq-contact__title {
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.faq--page .faq-contact__details {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.faq--page .faq-contact__socials {
+  margin-top: 0;
+}
+
+@media (max-width: 1199px) {
+  .faq--page .faq-contact__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .faq--page .faq-contact__lead {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .faq--page .faq-contact__details {
+    width: 100%;
+    gap: 24px;
+  }
+}

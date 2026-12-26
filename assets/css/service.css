@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Внутренняя страница: Услуги под ключ (page-service.php)
+   - Секция 1 переиспользует about-video.css целиком (скролл текста и галереи).
+   - Секция 3: Галерея «Примеры 3D-моделей» (BEISPIELE UNSERER 3D-MODELLE) на Swiper:
+     большое фото 100% со скосами 16x16px, нижний ряд [Prev] + [Thumbs 6/4/2] + [Next],
+     отступ от стрелок до миниатюр 16px (ПК/планшет) / 8px (мобильный),
+     активная миниатюра с красной рамкой 2px по скошенному контуру (без красной заливки).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Секция 3: Галерея «Примеры 3D-моделей» (BEISPIELE UNSERER 3D-MODELLE)
+   -------------------------------------------------------------------------- */
+
+.service-models__title {
+  margin-bottom: var(--gap-block-content);
+  color: var(--color-white);
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.service-models__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Основное большое фото на всю ширину контента */
+.service-models__main {
+  width: 100%;
+  overflow: hidden;
+}
+
+.service-models__slide {
+  width: 100%;
+  aspect-ratio: 1312 / 738;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.service-models__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Нижний ряд: красная стрелка влево + миниатюры (6 / 4 / 2) + красная стрелка вправо */
+.service-models__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.service-models__thumbs {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Миниатюра со скосами 16x16px и красной рамкой 2px в активном состоянии (как на product.html) */
+.service-models__thumb {
+  height: auto;
+  padding: 2px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.service-models__thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.service-models__thumb.swiper-slide-thumb-active {
+  background-color: var(--color-red);
+}
+
+.service-models__thumb-inner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-gray-dark);
+}
+
+.service-models__thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* --------------------------------------------------------------------------
+   Мобильный (до 639px): отступ между стрелками и миниатюрами 8px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .service-models__nav {
+    gap: 8px;
+  }
+
+  .service-models__slide {
+    aspect-ratio: 16 / 10;
+  }
+}

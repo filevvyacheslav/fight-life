@@ -409,7 +409,9 @@
     var $gallery = $scene.find('.js-about-gallery');
     var $galleryTrack = $scene.find('.js-about-gallery-track');
 
-    if (!$stage.length || !$aboutLayer.length || !$videoLayer.length) {
+    var hasVideo = $videoLayer.length > 0;
+
+    if (!$stage.length || !$aboutLayer.length) {
       return;
     }
 
@@ -439,7 +441,17 @@
 
     function getTargetTop(rectHeight) {
       var winH = $(window).height();
-      return Math.max(24, Math.round((winH - rectHeight) / 2));
+      var centered = Math.max(24, Math.round((winH - rectHeight) / 2));
+      var rect = getSceneRect();
+      if (rect) {
+        // Если секция стоит в самом верху страницы (как на service.html),
+        // точка фиксации не должна быть ниже её естественного положения при scrollY = 0
+        var naturalTop = Math.round($(window).scrollTop() + rect.top);
+        if (naturalTop < centered) {
+          return Math.max(24, naturalTop);
+        }
+      }
+      return centered;
     }
 
     // Фиксация страницы ровно в текущей точке без прыжка и без сдвига ширины от скроллбара
@@ -489,32 +501,34 @@
         $galleryTrack.css('transform', 'translate3d(' + (-metrics.galleryMaxScroll * p2).toFixed(2) + 'px, 0, 0)');
       }
 
-      // Фаза 3 (после галереи + микро-паузы): плавная смена на Видеоблок
-      var startP3 = startP2 + metrics.phase2Dist + metrics.pause2Dist;
-      var p3 = metrics.phase3Dist > 0 ? clamp((currentDist - startP3) / metrics.phase3Dist, 0, 1) : 1;
+      // Фаза 3 (только если есть Видеоблок): плавная смена на Видеоблок
+      if (hasVideo) {
+        var startP3 = startP2 + metrics.phase2Dist + metrics.pause2Dist;
+        var p3 = metrics.phase3Dist > 0 ? clamp((currentDist - startP3) / metrics.phase3Dist, 0, 1) : 1;
 
-      var aboutOpacity = 1 - smoothstep(0.08, 0.94, p3);
-      var videoOpacity = smoothstep(0.06, 0.92, p3);
+        var aboutOpacity = 1 - smoothstep(0.08, 0.94, p3);
+        var videoOpacity = smoothstep(0.06, 0.92, p3);
 
-      $aboutLayer.css({
-        opacity: aboutOpacity.toFixed(3),
-        visibility: aboutOpacity <= 0.001 ? 'hidden' : 'visible',
-        transform: 'translate3d(0, ' + (-18 * p3).toFixed(2) + 'px, 0)',
-        pointerEvents: p3 > 0.5 ? 'none' : 'auto'
-      });
+        $aboutLayer.css({
+          opacity: aboutOpacity.toFixed(3),
+          visibility: aboutOpacity <= 0.001 ? 'hidden' : 'visible',
+          transform: 'translate3d(0, ' + (-18 * p3).toFixed(2) + 'px, 0)',
+          pointerEvents: p3 > 0.5 ? 'none' : 'auto'
+        });
 
-      $videoLayer.css({
-        opacity: videoOpacity.toFixed(3),
-        visibility: videoOpacity <= 0.001 ? 'hidden' : 'visible',
-        transform: 'translate3d(0, ' + (20 * (1 - p3)).toFixed(2) + 'px, 0) scale(' + (0.98 + 0.02 * p3).toFixed(4) + ')',
-        pointerEvents: p3 > 0.5 ? 'auto' : 'none'
-      });
+        $videoLayer.css({
+          opacity: videoOpacity.toFixed(3),
+          visibility: videoOpacity <= 0.001 ? 'hidden' : 'visible',
+          transform: 'translate3d(0, ' + (20 * (1 - p3)).toFixed(2) + 'px, 0) scale(' + (0.98 + 0.02 * p3).toFixed(4) + ')',
+          pointerEvents: p3 > 0.5 ? 'auto' : 'none'
+        });
+      }
     }
 
     function recalcMetrics() {
       $stage.css('min-height', '');
       var aboutH = Math.ceil($aboutLayer.outerHeight() || 0);
-      var videoCardH = Math.ceil($videoLayer.find('.video-card').outerHeight() || 0);
+      var videoCardH = hasVideo ? Math.ceil($videoLayer.find('.video-card').outerHeight() || 0) : 0;
       $stage.css('min-height', Math.max(aboutH, videoCardH) + 'px');
 
       var wrapH = $textWrap.length ? $textWrap.innerHeight() : 0;
@@ -533,9 +547,9 @@
       metrics.phase1Dist = metrics.textMaxScroll > 0 ? Math.max(380, Math.round(metrics.textMaxScroll * 2.6)) : 0;
       metrics.pause1Dist = metrics.phase1Dist > 0 ? 70 : 0;
       metrics.phase2Dist = metrics.galleryMaxScroll > 0 ? Math.max(520, Math.round(metrics.galleryMaxScroll * 0.85)) : 0;
-      metrics.pause2Dist = metrics.phase2Dist > 0 ? 70 : 0;
-      metrics.phase3Dist = 320;
-      metrics.holdDist = 220;
+      metrics.pause2Dist = (hasVideo && metrics.phase2Dist > 0) ? 70 : 0;
+      metrics.phase3Dist = hasVideo ? 320 : 0;
+      metrics.holdDist = hasVideo ? 220 : 0;
       metrics.totalDist = Math.max(
         1,
         metrics.phase1Dist +
@@ -778,7 +792,8 @@
     var initRect = getSceneRect();
     if (initRect) {
       var initTargetTop = getTargetTop(initRect.height);
-      renderProgress(initRect.top < initTargetTop - 40 ? metrics.totalDist : 0);
+      var isPastSceneOnLoad = $(window).scrollTop() > 10 && initRect.top < initTargetTop - 40;
+      renderProgress(isPastSceneOnLoad ? metrics.totalDist : 0);
       lastRectTop = initRect.top;
     }
   }
@@ -1526,6 +1541,831 @@
     });
   }
 
+  /**
+   * Внутренняя страница категории товаров (строго на jQuery)
+   * - Аккордеон категорий (в сайдбаре ПК и в мобильном всплывающем окне, без дублирования HTML).
+   * - Фильтрация карточек товаров по data-subcategory + поддержка параметра ?sub=... в URL.
+   * - Сброс фильтра по клику на кнопку-корзину (.js-filter-clear) с показом всех товаров.
+   * - Переключение избранного (.js-wishlist-toggle) и счётчиков Merkliste / Warenkorb в шапке.
+   */
+  function initCategoryPage() {
+    var $page = $('.js-category-page');
+    if (!$page.length) {
+      return;
+    }
+
+    var $body = $('body');
+    var $sidebarAccordion = $page.find('.js-filter-accordion').first();
+    var $filterModal = $('.js-filter-modal');
+    var $modalBody = $filterModal.find('.js-filter-modal-body');
+    var $toolbarLabel = $page.find('.js-filter-current-label');
+    var $cards = $page.find('.js-product-card');
+    var $emptyMsg = $page.find('.js-category-empty');
+    var defaultLabel = $.trim($toolbarLabel.data('default-label') || $toolbarLabel.text());
+
+    // Зеркалируем разметку аккордеона в мобильное окно фильтров без дублирования HTML в шаблоне
+    if ($sidebarAccordion.length && $modalBody.length && !$modalBody.children().length) {
+      $modalBody.append($sidebarAccordion.clone(false));
+    }
+
+    var $filterScopes = $page.add($filterModal);
+
+    function lockFilterScroll() {
+      var scrollbarW = window.innerWidth - $(document.documentElement).prop('clientWidth');
+      if (scrollbarW > 0) {
+        $body.css('padding-right', scrollbarW + 'px');
+      }
+      $body.addClass('is-scroll-locked');
+    }
+
+    function unlockFilterScroll() {
+      if (!$('.js-header').hasClass('is-menu-open') && !$body.hasClass('is-scene-locked') && !$('.js-modal.is-open').length) {
+        $body.removeClass('is-scroll-locked').css('padding-right', '');
+      } else {
+        $body.removeClass('is-scroll-locked');
+      }
+    }
+
+    function openFilterModal() {
+      if (!$filterModal.length) {
+        return;
+      }
+      lockFilterScroll();
+      $filterModal.addClass('is-open').attr('aria-hidden', 'false').stop(true, true).fadeIn(200);
+    }
+
+    function closeFilterModal() {
+      if (!$filterModal.length || !$filterModal.hasClass('is-open')) {
+        return;
+      }
+      $filterModal.removeClass('is-open').attr('aria-hidden', 'true').stop(true, true).fadeOut(180, function () {
+        unlockFilterScroll();
+      });
+    }
+
+    // Применение выбранной подкатегории (sub === 'all' показывает все товары категории)
+    function applySubcategoryFilter(sub, labelText) {
+      var targetSub = sub || 'all';
+      var visibleCount = 0;
+
+      $filterScopes.find('.js-filter-link[data-filter-sub]').each(function () {
+        var $link = $(this);
+        var isActive = String($link.data('filter-sub')) === targetSub;
+        $link.toggleClass('is-active', isActive);
+      });
+
+      $cards.each(function () {
+        var $card = $(this);
+        var cardSub = String($card.data('subcategory') || '');
+        var isMatch = targetSub === 'all' || cardSub === targetSub;
+        $card.toggleClass('is-hidden', !isMatch);
+        if (isMatch) {
+          visibleCount += 1;
+        }
+      });
+
+      if ($emptyMsg.length) {
+        $emptyMsg.toggleClass('is-visible', visibleCount === 0);
+      }
+
+      if ($toolbarLabel.length) {
+        $toolbarLabel.text(targetSub === 'all' ? defaultLabel : (labelText || defaultLabel));
+      }
+    }
+
+    // Аккордеон категорий в сайдбаре и в мобильном окне фильтров
+    $filterScopes.on('click', '.js-filter-toggle', function () {
+      var $btn = $(this);
+      var $group = $btn.closest('.js-filter-group');
+      var $bodyEl = $group.find('.js-filter-body');
+      var isOpen = $group.hasClass('is-open');
+
+      if (isOpen) {
+        $bodyEl.stop(true, true).css('display', 'block').slideUp(240);
+        $group.removeClass('is-open');
+        $btn.attr('aria-expanded', 'false');
+      } else {
+        $bodyEl.stop(true, true).css('display', 'none').slideDown(240);
+        $group.addClass('is-open');
+        $btn.attr('aria-expanded', 'true');
+      }
+    });
+
+    // Клик по подкатегории текущей категории (AJAX-точка для WooCommerce)
+    $filterScopes.on('click', '.js-filter-link[data-filter-sub]', function (event) {
+      event.preventDefault();
+      var $link = $(this);
+      var sub = String($link.data('filter-sub') || 'all');
+      var label = $.trim($link.text());
+
+      activeSub = sub;
+      applySubcategoryFilter(sub, label);
+      closeFilterModal();
+    });
+
+    // Открытие и закрытие мобильного окна фильтров
+    $page.on('click', '.js-filter-open', function () {
+      openFilterModal();
+    });
+
+    $page.on('click', '.js-filter-clear', function () {
+      activeSub = 'all';
+      applySubcategoryFilter('all', defaultLabel);
+    });
+
+    $filterModal.on('click', '.js-filter-close', function () {
+      closeFilterModal();
+    });
+
+    $filterModal.on('click', function (event) {
+      if (!$(event.target).closest('.filter-modal__wrap').length) {
+        closeFilterModal();
+      }
+    });
+
+    $(document).on('keydown.flFilterModal', function (event) {
+      if (event.key === 'Escape' && $filterModal.hasClass('is-open')) {
+        closeFilterModal();
+      }
+    });
+
+    // Обновление бейджа в шапке (Merkliste / Warenkorb)
+    function adjustHeaderCounter(hrefSelector, delta) {
+      var $badge = $('.header-action[href="' + hrefSelector + '"] .js-header-badge');
+      if (!$badge.length) {
+        return;
+      }
+      var current = parseInt($.trim($badge.text()), 10);
+      if (isNaN(current)) {
+        current = 0;
+      }
+      var next = Math.max(0, current + delta);
+      $badge.text(next).toggleClass('is-empty', next <= 0);
+    }
+
+    function setHeaderCounter(hrefSelector, value) {
+      var $badge = $('.header-action[href="' + hrefSelector + '"] .js-header-badge');
+      if (!$badge.length) {
+        return;
+      }
+      var safeVal = Math.max(0, value);
+      $badge.text(safeVal).toggleClass('is-empty', safeVal <= 0);
+    }
+
+    var isWishlistPage = $page.hasClass('js-wishlist-page');
+    var activeSub = 'all';
+
+    // Синхронизация фильтра на странице «Избранное»: скрывает пустые подкатегории/категории
+    function syncWishlistState() {
+      if (!isWishlistPage) {
+        return;
+      }
+
+      var $remaining = $page.find('.js-product-card');
+      setHeaderCounter('wishlist.html', $remaining.length);
+
+      if (!$remaining.length) {
+        $page.find('.category-toolbar, .category__layout').hide();
+        $page.find('.js-wishlist-empty').addClass('is-visible');
+        return;
+      }
+
+      var activeSubs = {};
+      $remaining.each(function () {
+        var sub = String($(this).data('subcategory') || '');
+        if (sub) {
+          activeSubs[sub] = true;
+        }
+      });
+
+      $filterScopes.find('.js-filter-group').each(function () {
+        var $group = $(this);
+        var visibleCount = 0;
+
+        $group.find('.js-filter-link[data-filter-sub]').each(function () {
+          var $link = $(this);
+          var sub = String($link.data('filter-sub') || '');
+          if (sub === 'all') {
+            return;
+          }
+          var hasItems = !!activeSubs[sub];
+          $link.closest('li').toggle(hasItems);
+          if (hasItems) {
+            visibleCount += 1;
+          }
+        });
+
+        $group.toggle(visibleCount > 0);
+      });
+
+      if (activeSub !== 'all' && !activeSubs[activeSub]) {
+        activeSub = 'all';
+        applySubcategoryFilter('all', defaultLabel);
+      }
+    }
+
+    if (isWishlistPage) {
+      syncWishlistState();
+    }
+
+    // Избранное (сердечко):
+    // - на странице категории: переключение контурного/залитого сердца + счётчик Merkliste;
+    // - на странице wishlist.html: плавное удаление товара из избранного + синхронизация фильтра.
+    $page.on('click', '.js-wishlist-toggle', function () {
+      var $btn = $(this);
+
+      if (isWishlistPage) {
+        var $card = $btn.closest('.js-product-card');
+        $card.stop(true, true).fadeOut(220, function () {
+          $card.remove();
+          syncWishlistState();
+        });
+        return;
+      }
+
+      var isNowActive = !$btn.hasClass('is-active');
+
+      $btn
+        .toggleClass('is-active', isNowActive)
+        .attr('aria-pressed', isNowActive ? 'true' : 'false')
+        .attr('aria-label', isNowActive ? 'Aus der Merkliste entfernen' : 'Auf die Merkliste');
+
+      adjustHeaderCounter('wishlist.html', isNowActive ? 1 : -1);
+    });
+
+    // Кнопка «В корзину» (WP / WooCommerce: точка подключения AJAX add_to_cart)
+    $page.on('click', '.js-add-to-cart', function () {
+      var $btn = $(this);
+      adjustHeaderCounter('cart.html', 1);
+
+      var originalText = $btn.data('original-text') || $.trim($btn.text());
+      $btn.data('original-text', originalText);
+      $btn.text('IM WARENKORB');
+      window.clearTimeout($btn.data('cartTimer'));
+      $btn.data('cartTimer', window.setTimeout(function () {
+        $btn.text(originalText);
+      }, 1200));
+    });
+
+    // Поддержка начального фильтра через ?sub=... при переходе из другой категории
+    var queryMatch = window.location.search.match(/[?&]sub=([^&]+)/);
+    if (queryMatch && queryMatch[1]) {
+      var initialSub = decodeURIComponent(queryMatch[1]);
+      var $initialLink = $sidebarAccordion.find('.js-filter-link[data-filter-sub="' + initialSub + '"]').first();
+      if ($initialLink.length) {
+        applySubcategoryFilter(initialSub, $.trim($initialLink.text()));
+      }
+    }
+  }
+
+  /**
+   * Внутренняя страница карточки товара (строго на jQuery + Swiper)
+   * - Связанная галерея Swiper: основной слайдер + нижний ряд миниатюр (4 видимых).
+   * - Выбор количества дополнительных опций (- / +), кнопки HINZUFÜGEN / ✓ HINZUGEFÜGT
+   *   и динамический пересчёт итоговой цены (data-base-price + выбранные опции).
+   * - Добавление в корзину (счётчик Warenkorb) и переключение избранного (счётчик Merkliste).
+   */
+  function initProductPage() {
+    var $page = $('.js-product-page');
+    if (!$page.length) {
+      return;
+    }
+
+    // 1. Галерея товара на Swiper (thumbs + основной слайдер)
+    var $gallery = $page.find('.js-product-gallery');
+    if ($gallery.length && typeof window.Swiper !== 'undefined') {
+      var $mainEl = $gallery.find('.js-product-main-swiper');
+      var $thumbsEl = $gallery.find('.js-product-thumbs-swiper');
+      var $prevBtn = $gallery.find('.js-product-prev');
+      var $nextBtn = $gallery.find('.js-product-next');
+
+      var thumbsSwiper = null;
+      if ($thumbsEl.length) {
+        thumbsSwiper = new window.Swiper($thumbsEl[0], {
+          spaceBetween: 8,
+          slidesPerView: 4,
+          freeMode: true,
+          watchSlidesProgress: true
+        });
+      }
+
+      if ($mainEl.length) {
+        // eslint-disable-next-line no-new
+        new window.Swiper($mainEl[0], {
+          loop: true,
+          spaceBetween: 16,
+          speed: 400,
+          grabCursor: true,
+          navigation: {
+            prevEl: $prevBtn.length ? $prevBtn[0] : null,
+            nextEl: $nextBtn.length ? $nextBtn[0] : null
+          },
+          thumbs: thumbsSwiper ? { swiper: thumbsSwiper } : undefined,
+          on: {
+            slideChange: function (swiper) {
+              if (thumbsSwiper) {
+                thumbsSwiper.slideTo(swiper.realIndex);
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // 2. Форматирование цены в стиле «110 815,00 €» и динамический пересчёт
+    var basePrice = parseFloat($page.data('base-price')) || 0;
+    var $totalEl = $page.find('.js-product-total');
+
+    function formatEuroPrice(value) {
+      var fixed = Number(value || 0).toFixed(2);
+      var parts = fixed.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return intPart + ',' + parts[1] + ' €';
+    }
+
+    function recalcProductTotal() {
+      var total = basePrice;
+      $page.find('.js-product-option.is-added').each(function () {
+        var $opt = $(this);
+        var unitPrice = parseFloat($opt.data('option-price')) || 0;
+        var qty = parseInt($.trim($opt.find('.js-qty-value').text()), 10) || 0;
+        total += unitPrice * qty;
+      });
+
+      if ($totalEl.length) {
+        $totalEl.text(formatEuroPrice(total));
+      }
+    }
+
+    function getOptionQty($opt) {
+      var val = parseInt($.trim($opt.find('.js-qty-value').text()), 10);
+      return isNaN(val) || val < 0 ? 0 : val;
+    }
+
+    function setOptionQty($opt, qty) {
+      var safeQty = Math.max(0, qty);
+      $opt.find('.js-qty-value').text(safeQty);
+      return safeQty;
+    }
+
+    // Кнопка «+»: при 0 автоматически ставит 1 и включает статус ✓ HINZUGEFÜGT
+    $page.on('click', '.js-qty-plus', function () {
+      var $opt = $(this).closest('.js-product-option');
+      var nextQty = setOptionQty($opt, getOptionQty($opt) + 1);
+      if (nextQty > 0 && !$opt.hasClass('is-added')) {
+        $opt.addClass('is-added');
+      }
+      recalcProductTotal();
+    });
+
+    // Кнопка «-»: при снижении до 0 опция автоматически снимается и возвращается HINZUFÜGEN
+    $page.on('click', '.js-qty-minus', function () {
+      var $opt = $(this).closest('.js-product-option');
+      var nextQty = setOptionQty($opt, getOptionQty($opt) - 1);
+      if (nextQty === 0 && $opt.hasClass('is-added')) {
+        $opt.removeClass('is-added');
+      }
+      recalcProductTotal();
+    });
+
+    // Кнопка HINZUFÜGEN: ставит 1 (если было 0), включает статус ✓ HINZUGEFÜGT и пересчитывает цену
+    $page.on('click', '.js-option-add', function () {
+      var $opt = $(this).closest('.js-product-option');
+      if (getOptionQty($opt) === 0) {
+        setOptionQty($opt, 1);
+      }
+      $opt.addClass('is-added');
+      recalcProductTotal();
+    });
+
+    // Клик по статусу ✓ HINZUGEFÜGT отменяет выбор опции, сбрасывает счётчик в 0 и пересчитывает цену
+    $page.on('click', '.js-option-remove', function () {
+      var $opt = $(this).closest('.js-product-option');
+      setOptionQty($opt, 0);
+      $opt.removeClass('is-added');
+      recalcProductTotal();
+    });
+
+    // Вспомогательное обновление бейджей шапки (Warenkorb / Merkliste)
+    function updateHeaderBadge(hrefSelector, delta) {
+      var $badge = $('.header-action[href="' + hrefSelector + '"] .js-header-badge');
+      if (!$badge.length) {
+        return;
+      }
+      var current = parseInt($.trim($badge.text()), 10);
+      if (isNaN(current)) {
+        current = 0;
+      }
+      var next = Math.max(0, current + delta);
+      $badge.text(next).toggleClass('is-empty', next <= 0);
+    }
+
+    // Главная кнопка «IN DEN WARENKORB LEGEN» -> активное состояние «✓ IN DEN WARENKORB GELEGT»
+    $page.on('click', '.js-product-add-cart', function () {
+      var $btn = $(this);
+      var $textEl = $btn.find('.js-product-cart-text');
+      var labelAdded = $btn.data('label-added') || 'IN DEN WARENKORB GELEGT';
+
+      // Для WordPress / WooCommerce:
+      // Здесь формируется payload (базовый товар + массив выбранных доп. услуг и их количество)
+      // и отправляется через $.ajax() на wc-ajax=add_to_cart / admin-ajax.php:
+      // var selectedOptions = [];
+      // $page.find('.js-product-option.is-added').each(function () { ... });
+      if (!$btn.hasClass('is-added')) {
+        $btn.addClass('is-added').attr('aria-pressed', 'true');
+        if ($textEl.length) {
+          $textEl.text(labelAdded);
+        }
+        updateHeaderBadge('cart.html', 1);
+      }
+    });
+
+    // Квадратная кнопка избранного (переключение контурного сердца на залитое белое)
+    $page.on('click', '.js-product-wishlist', function () {
+      var $btn = $(this);
+      var isNowActive = !$btn.hasClass('is-active');
+
+      $btn
+        .toggleClass('is-active', isNowActive)
+        .attr('aria-pressed', isNowActive ? 'true' : 'false')
+        .attr('aria-label', isNowActive ? 'Aus der Merkliste entfernen' : 'Auf die Merkliste');
+
+      updateHeaderBadge('wishlist.html', isNowActive ? 1 : -1);
+    });
+
+    recalcProductTotal();
+  }
+
+  /**
+   * Внутренняя страница «Портфолио»: модальное окно со слайдером (строго jQuery + Swiper)
+   * - При клике на любую карточку .js-portfolio-card берёт заголовок (data-title)
+   *   и массив фото (data-images, в WordPress — ACF Gallery через wp_json_encode).
+   * - Инициализирует зацикленный Swiper + Thumbs в стиле product.html.
+   * - Блокирует скролл body и закрывается по крестику, фону и Esc.
+   */
+  function initPortfolioLightbox() {
+    var $modal = $('.js-portfolio-lightbox');
+    var $cards = $('.js-portfolio-card');
+    if (!$modal.length || !$cards.length) {
+      return;
+    }
+
+    var $body = $('body');
+    var $titleEl = $modal.find('.js-portfolio-lightbox-title');
+    var $mainEl = $modal.find('.js-portfolio-main-swiper');
+    var $mainWrapper = $modal.find('.js-portfolio-main-wrapper');
+    var $thumbsEl = $modal.find('.js-portfolio-thumbs-swiper');
+    var $thumbsWrapper = $modal.find('.js-portfolio-thumbs-wrapper');
+    var $prevBtn = $modal.find('.js-portfolio-prev');
+    var $nextBtn = $modal.find('.js-portfolio-next');
+
+    var mainSwiper = null;
+    var thumbsSwiper = null;
+    var $lastTrigger = null;
+
+    function lockScroll() {
+      var scrollbarW = window.innerWidth - $(document.documentElement).prop('clientWidth');
+      if (scrollbarW > 0) {
+        $body.css('padding-right', scrollbarW + 'px');
+      }
+      $body.addClass('is-scroll-locked');
+    }
+
+    function unlockScroll() {
+      if (!$('.js-header').hasClass('is-menu-open') && !$body.hasClass('is-scene-locked') && !$('.js-modal.is-open').length) {
+        $body.removeClass('is-scroll-locked').css('padding-right', '');
+      } else {
+        $body.removeClass('is-scroll-locked');
+      }
+    }
+
+    function destroySwipers() {
+      if (mainSwiper) {
+        mainSwiper.destroy(true, true);
+        mainSwiper = null;
+      }
+      if (thumbsSwiper) {
+        thumbsSwiper.destroy(true, true);
+        thumbsSwiper = null;
+      }
+    }
+
+    function buildSlides(images, titleText) {
+      $mainWrapper.empty();
+      $thumbsWrapper.empty();
+
+      $.each(images, function (idx, item) {
+        var src = typeof item === 'string' ? item : (item && item.src ? item.src : '');
+        var alt = (typeof item === 'object' && item && item.alt)
+          ? item.alt
+          : (titleText + ' — Foto ' + (idx + 1));
+        if (!src) {
+          return;
+        }
+
+        var $mainSlide = $('<div class="swiper-slide service-models__slide chamfer-both"></div>');
+        $('<img>', {
+          src: src,
+          alt: alt,
+          'class': 'service-models__img',
+          decoding: 'async'
+        }).appendTo($mainSlide);
+        $mainWrapper.append($mainSlide);
+
+        var $thumbSlide = $('<div class="swiper-slide service-models__thumb chamfer-both"></div>');
+        var $thumbInner = $('<span class="service-models__thumb-inner chamfer-both"></span>');
+        $('<img>', {
+          src: src,
+          alt: alt,
+          'class': 'service-models__thumb-img',
+          decoding: 'async'
+        }).appendTo($thumbInner);
+        $thumbSlide.append($thumbInner);
+        $thumbsWrapper.append($thumbSlide);
+      });
+    }
+
+    function initSwipers(slideCount) {
+      if (typeof window.Swiper === 'undefined' || !$mainEl.length) {
+        return;
+      }
+
+      var desktopThumbs = Math.min(6, Math.max(2, slideCount || 5));
+
+      if ($thumbsEl.length) {
+        thumbsSwiper = new window.Swiper($thumbsEl[0], {
+          spaceBetween: 8,
+          slidesPerView: 2,
+          freeMode: true,
+          watchSlidesProgress: true,
+          breakpoints: {
+            640: {
+              slidesPerView: Math.min(4, Math.max(2, slideCount || 4))
+            },
+            1200: {
+              slidesPerView: desktopThumbs
+            }
+          }
+        });
+      }
+
+      mainSwiper = new window.Swiper($mainEl[0], {
+        loop: true,
+        spaceBetween: 12,
+        speed: 400,
+        keyboard: {
+          enabled: true
+        },
+        navigation: {
+          prevEl: $prevBtn.length ? $prevBtn[0] : null,
+          nextEl: $nextBtn.length ? $nextBtn[0] : null
+        },
+        thumbs: thumbsSwiper ? { swiper: thumbsSwiper } : undefined
+      });
+
+      if (thumbsSwiper) {
+        mainSwiper.on('slideChange', function () {
+          thumbsSwiper.slideTo(mainSwiper.realIndex);
+        });
+      }
+    }
+
+    function openLightbox($card) {
+      var titleText = $.trim(String($card.attr('data-title') || $card.find('.portfolio-card__title').text() || ''));
+      var rawImages = $card.attr('data-images');
+      var images = [];
+
+      if (rawImages) {
+        try {
+          images = $.parseJSON(rawImages) || [];
+        } catch (err) {
+          images = [];
+        }
+      }
+
+      if (!images.length) {
+        var fallbackSrc = $card.find('img').attr('src');
+        if (fallbackSrc) {
+          images = [fallbackSrc];
+        }
+      }
+
+      $lastTrigger = $card;
+      destroySwipers();
+      $titleEl.text(titleText);
+      buildSlides(images, titleText);
+
+      lockScroll();
+      $modal.addClass('is-open').attr('aria-hidden', 'false').stop(true, true).fadeIn(200, function () {
+        initSwipers(images.length);
+        $modal.find('.js-portfolio-lightbox-close').trigger('focus');
+      });
+    }
+
+    function closeLightbox() {
+      if (!$modal.hasClass('is-open')) {
+        return;
+      }
+
+      $modal.removeClass('is-open').attr('aria-hidden', 'true').stop(true, true).fadeOut(200, function () {
+        destroySwipers();
+        $mainWrapper.empty();
+        $thumbsWrapper.empty();
+        unlockScroll();
+        if ($lastTrigger && $lastTrigger.length) {
+          $lastTrigger.trigger('focus');
+          $lastTrigger = null;
+        }
+      });
+    }
+
+    $(document).on('click', '.js-portfolio-card', function () {
+      openLightbox($(this));
+    });
+
+    $modal.on('click', '.js-portfolio-lightbox-close', function () {
+      closeLightbox();
+    });
+
+    $modal.on('click', function (event) {
+      if (!$(event.target).closest('.portfolio-lightbox__wrap').length) {
+        closeLightbox();
+      }
+    });
+
+    $(document).on('keydown.flPortfolioLightbox', function (event) {
+      if (event.key === 'Escape' && $modal.hasClass('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  /**
+   * Внутренняя страница «Услуги под ключ»: галерея 3D-моделей (строго jQuery + Swiper)
+   * - Основной зацикленный слайдер + нижний ряд миниатюр (6 ПК / 4 планшет / 2 мобильный).
+   * - Красные кнопки-стрелки по бокам от миниатюр, красная рамка 2px у активной миниатюры.
+   */
+  function initServiceModelsGallery() {
+    var $gallery = $('.js-service-models');
+    if (!$gallery.length || typeof window.Swiper === 'undefined') {
+      return;
+    }
+
+    var $mainEl = $gallery.find('.js-service-models-main');
+    var $thumbsEl = $gallery.find('.js-service-models-thumbs');
+    var $prevBtn = $gallery.find('.js-service-models-prev');
+    var $nextBtn = $gallery.find('.js-service-models-next');
+
+    var thumbsSwiper = null;
+    if ($thumbsEl.length) {
+      thumbsSwiper = new window.Swiper($thumbsEl[0], {
+        spaceBetween: 8,
+        slidesPerView: 2,
+        freeMode: true,
+        watchSlidesProgress: true,
+        breakpoints: {
+          640: {
+            slidesPerView: 4
+          },
+          1200: {
+            slidesPerView: 6
+          }
+        }
+      });
+    }
+
+    if ($mainEl.length) {
+      var mainSwiper = new window.Swiper($mainEl[0], {
+        loop: true,
+        spaceBetween: 12,
+        speed: 450,
+        navigation: {
+          prevEl: $prevBtn.length ? $prevBtn[0] : null,
+          nextEl: $nextBtn.length ? $nextBtn[0] : null
+        },
+        thumbs: thumbsSwiper ? { swiper: thumbsSwiper } : undefined
+      });
+
+      if (thumbsSwiper) {
+        mainSwiper.on('slideChange', function () {
+          thumbsSwiper.slideTo(mainSwiper.realIndex);
+        });
+      }
+    }
+  }
+
+  /**
+   * Внутренняя страница «Корзина» (строго на jQuery)
+   * - Пересчёт стоимости каждого товара при +/- с учётом доп. услуг.
+   * - Синхронное обновление списка в правом блоке Ihre Bestellung, итоговой суммы
+   *   Insgesamt и счётчика корзины (Warenkorb) в шапке.
+   * - Плавное удаление позиции и переключение на состояние пустой корзины.
+   * - Для WooCommerce: точки подключения AJAX wc_cart_update / remove_cart_item.
+   */
+  function initCartPage() {
+    var $page = $('.js-cart-page');
+    if (!$page.length) {
+      return;
+    }
+
+    var $layout = $page.find('.js-cart-layout');
+    var $empty = $page.find('.js-cart-empty');
+    var $summaryList = $page.find('.js-cart-summary-list');
+    var $grandTotalEl = $page.find('.js-cart-total');
+
+    function formatEuro(amount) {
+      var fixed = Number(amount || 0).toFixed(2);
+      var parts = fixed.split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return intPart + ',' + parts[1] + ' €';
+    }
+
+    function updateHeaderCartBadge(totalCount) {
+      var $badge = $('.header-action[href="cart.html"] .js-header-badge, .header-action[href="#warenkorb"] .js-header-badge').first();
+      if (!$badge.length) {
+        return;
+      }
+      $badge.text(totalCount).toggleClass('is-empty', totalCount <= 0);
+    }
+
+    function recalcCart() {
+      var $items = $page.find('.js-cart-item');
+      var grandTotal = 0;
+      var totalCount = 0;
+
+      if (!$items.length) {
+        $layout.hide();
+        $empty.addClass('is-visible');
+        $grandTotalEl.text(formatEuro(0));
+        updateHeaderCartBadge(0);
+        return;
+      }
+
+      $items.each(function () {
+        var $item = $(this);
+        var id = String($item.attr('data-item-id') || '');
+        var unitPrice = parseFloat($item.attr('data-unit-price')) || 0;
+        var extrasTotal = parseFloat($item.attr('data-extras-total')) || 0;
+        var qty = parseInt($.trim($item.find('.js-cart-qty').text()), 10);
+        if (isNaN(qty) || qty < 1) {
+          qty = 1;
+          $item.find('.js-cart-qty').text(qty);
+        }
+
+        var lineTotal = unitPrice * qty + extrasTotal;
+        $item.find('.js-cart-item-price').text(formatEuro(lineTotal));
+
+        if (id) {
+          $summaryList
+            .find('.js-cart-summary-row[data-item-id="' + id + '"] .js-cart-summary-qty')
+            .text(qty + ' Stück');
+        }
+
+        grandTotal += lineTotal;
+        totalCount += qty;
+      });
+
+      $grandTotalEl.text(formatEuro(grandTotal));
+      updateHeaderCartBadge(totalCount);
+    }
+
+    // Увеличение количества товара (+)
+    $page.on('click', '.js-cart-plus', function () {
+      var $item = $(this).closest('.js-cart-item');
+      var $qtyEl = $item.find('.js-cart-qty');
+      var qty = parseInt($.trim($qtyEl.text()), 10) || 1;
+      $qtyEl.text(qty + 1);
+      recalcCart();
+    });
+
+    // Уменьшение количества товара (-), минимум 1 шт.
+    $page.on('click', '.js-cart-minus', function () {
+      var $item = $(this).closest('.js-cart-item');
+      var $qtyEl = $item.find('.js-cart-qty');
+      var qty = parseInt($.trim($qtyEl.text()), 10) || 1;
+      if (qty > 1) {
+        $qtyEl.text(qty - 1);
+        recalcCart();
+      }
+    });
+
+    // Удаление товара из корзины (вместе с его строкой и доп. услугами в Ihre Bestellung)
+    $page.on('click', '.js-cart-remove', function () {
+      var $item = $(this).closest('.js-cart-item');
+      var id = String($item.attr('data-item-id') || '');
+
+      $item.stop(true, true).slideUp(220, function () {
+        $item.remove();
+        if (id) {
+          $summaryList.find('.js-cart-summary-row[data-item-id="' + id + '"]').remove();
+        }
+        recalcCart();
+      });
+    });
+
+    recalcCart();
+  }
+
   // Запуск независимых модулей после готовности DOM
   $(function () {
     syncHeaderHeight();
@@ -1539,9 +2379,14 @@
     initAdvantagesAnimation();
     initStepsAnimation();
     initPortfolioMap();
+    initPortfolioLightbox();
+    initServiceModelsGallery();
     initFaqAccordion();
     initSeoToggle();
     initOrderModal();
+    initCategoryPage();
+    initProductPage();
+    initCartPage();
   });
 
   // Повторный пересчёт высоты шапки после загрузки шрифтов
