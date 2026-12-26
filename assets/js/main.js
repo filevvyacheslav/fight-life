@@ -1009,6 +1009,11 @@
       scrollWheelZoom: false
     });
 
+    // Убираем иконку флага у префикса Leaflet, оставляя текстовую ссылку и копирайт OpenStreetMap
+    if (map.attributionControl) {
+      map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>');
+    }
+
     // Кнопки масштабирования в правом нижнем углу, чтобы не перекрывать открытый попап
     window.L.control.zoom({ position: 'bottomright' }).addTo(map);
 
