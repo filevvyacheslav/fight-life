@@ -313,32 +313,35 @@
     <section class="section section--first category js-category-page js-wishlist-page" aria-labelledby="wishlist-title">
       <div class="container">
 
-        <h1 id="wishlist-title" class="category__title title-h2">MERKLISTE</h1>
+        <h1 id="wishlist-title" class="section__title title-h2">MERKLISTE</h1>
 
-        <!-- Панель фильтра (Планшет и Мобильный): выбор подкатегории + сброс -->
+        <!-- Панель фильтра (Планшет и Мобильный): выбор подкатегории + сброс (корзина) -->
         <div class="category-toolbar">
-          <div class="category-toolbar__select chamfer-both">
-            <button
-              type="button"
-              class="category-toolbar__trigger chamfer-both js-filter-open"
-              aria-haspopup="dialog"
-              aria-controls="modal-filter"
-            >
-              <span class="category-toolbar__label text-p4 js-filter-current-label" data-default-label="Alle gespeicherten Artikel">Alle gespeicherten Artikel</span>
+          <button
+            type="button"
+            class="category-toolbar__trigger chamfer-both js-filter-open"
+            aria-haspopup="dialog"
+            aria-controls="modal-filter"
+          >
+            <span class="category-toolbar__trigger-inner chamfer-both">
+              <span class="category-toolbar__label title-h4 js-filter-current-label" data-default-label="Alle gespeicherten Artikel">Alle gespeicherten Artikel</span>
               <svg class="category-toolbar__arrow" width="16" height="16" aria-hidden="true">
                 <use href="assets/img/sprite.svg#icon-arrow-left"></use>
               </svg>
-            </button>
-          </div>
+            </span>
+          </button>
 
           <button
             type="button"
             class="category-toolbar__clear chamfer-both js-filter-clear"
             aria-label="Filter zurücksetzen"
+            title="Filter zurücksetzen"
           >
-            <svg class="category-toolbar__clear-icon" width="20" height="20" aria-hidden="true">
-              <use href="assets/img/sprite.svg#icon-trash"></use>
-            </svg>
+            <span class="category-toolbar__clear-inner chamfer-both">
+              <svg class="category-toolbar__clear-icon" width="20" height="20" aria-hidden="true">
+                <use href="assets/img/sprite.svg#icon-trash"></use>
+              </svg>
+            </span>
           </button>
         </div>
 
@@ -404,7 +407,7 @@
           </aside>
 
           <!-- Правая колонка: сетка избранных товаров (3 ПК / 2 планшет / 1 мобильный) -->
-          <div class="category__content">
+          <div class="category__products">
             <div class="category__grid js-category-grid">
               <article class="product-card chamfer-both js-product-card" data-subcategory="cages">
                 <div class="product-card__inner chamfer-both">
