@@ -994,49 +994,80 @@
    */
   function initPortfolioMap() {
     var $mapEl = $('.js-portfolio-map');
-    if (!$mapEl.length || typeof window.L === 'undefined') {
+    if (!$mapEl.length) {
       return;
     }
 
-    var $dataScript = $mapEl.closest('.portfolio__map-wrap').find('.js-portfolio-map-data');
-    if (!$dataScript.length) {
-      return;
+    var $mapWrap = $mapEl.closest('.portfolio__map-wrap');
+    var $preview = $mapWrap.find('.js-portfolio-map-preview');
+    var isLazyLoadStarted = false;
+
+    function injectStylesheetOnce(href) {
+      if (!$('head link[href="' + href + '"]').length) {
+        $('<link>', { rel: 'stylesheet', href: href }).appendTo('head');
+      }
     }
 
-    var locations = [];
-    try {
-      locations = $.parseJSON($.trim($dataScript.text())) || [];
-    } catch (err) {
-      return;
+    function hideMapPreview() {
+      if ($preview.length) {
+        $preview.stop(true, true).fadeOut(300, function () {
+          $preview.remove();
+        });
+      }
     }
 
-    if (!$.isArray(locations) || !locations.length) {
-      return;
-    }
+    function mountPortfolioMap() {
+      if ($mapEl.data('mapInitialized') || typeof window.L === 'undefined') {
+        return;
+      }
 
-    var spritePath = window.location.protocol === 'file:' ? '' : 'assets/img/sprite.svg';
-    var map = window.L.map($mapEl[0], {
-      center: [51.35, 10.45],
-      zoom: 6,
-      minZoom: 3,
-      maxZoom: 18,
-      zoomControl: false,
-      scrollWheelZoom: false
-    });
+      var $dataScript = $mapWrap.find('.js-portfolio-map-data');
+      if (!$dataScript.length) {
+        return;
+      }
 
-    // Убираем иконку флага у префикса Leaflet, оставляя текстовую ссылку и копирайт OpenStreetMap
-    if (map.attributionControl) {
-      map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>');
-    }
+      var locations = [];
+      try {
+        locations = $.parseJSON($.trim($dataScript.text())) || [];
+      } catch (err) {
+        return;
+      }
 
-    // Кнопки масштабирования в правом нижнем углу, чтобы не перекрывать открытый попап
-    window.L.control.zoom({ position: 'bottomright' }).addTo(map);
+      if (!$.isArray(locations) || !locations.length) {
+        return;
+      }
 
-    // Открытые тайлы OpenStreetMap без API-ключа (тёмная цветокоррекция задана в portfolio.css)
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+      $mapEl.data('mapInitialized', true);
+
+      var spritePath = window.location.protocol === 'file:' ? '' : 'assets/img/sprite.svg';
+      var map = window.L.map($mapEl[0], {
+        center: [51.35, 10.45],
+        zoom: 6,
+        minZoom: 3,
+        maxZoom: 18,
+        zoomControl: false,
+        scrollWheelZoom: false
+      });
+
+      // Убираем иконку флага у префикса Leaflet, оставляя текстовую ссылку и копирайт OpenStreetMap
+      if (map.attributionControl) {
+        map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>');
+      }
+
+      // Кнопки масштабирования в правом нижнем углу, чтобы не перекрывать открытый попап
+      window.L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+      // Открытые тайлы OpenStreetMap без API-ключа (тёмная цветокоррекция задана в portfolio.css)
+      var tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      if ($preview.length) {
+        tileLayer.once('load', hideMapPreview);
+        // Подстраховка после инициализации живой карты на случай задержки тайлов
+        window.setTimeout(hideMapPreview, 1500);
+      }
 
     function escapeHtml(str) {
       return $('<div/>').text(str || '').html();
@@ -1191,6 +1222,40 @@
       }
       map.invalidateSize();
     });
+    }
+
+    // Если Leaflet уже подключён (например, на index.html) — инициализируем сразу
+    if (typeof window.L !== 'undefined') {
+      mountPortfolioMap();
+      return;
+    }
+
+    // Паттерн «фасад» (portfolio.html): ленивая подгрузка Leaflet CSS + JS строго по первому
+    // действию пользователя (без setTimeout при загрузке, чтобы не тормозить LCP в PageSpeed).
+    // Для WordPress: эту же схему фасада можно оставить при замене Leaflet на Google Карты.
+    function initPortfolioMapLazy() {
+      if (isLazyLoadStarted) {
+        return;
+      }
+      isLazyLoadStarted = true;
+      $(window).off('.flPortfolioMapLazy');
+      $mapWrap.off('.flPortfolioMapLazy');
+
+      injectStylesheetOnce('assets/plugins/leaflet/leaflet.css');
+      injectStylesheetOnce('assets/plugins/leaflet-markercluster/MarkerCluster.css');
+
+      $.getScript('assets/plugins/leaflet/leaflet.js').done(function () {
+        $.getScript('assets/plugins/leaflet-markercluster/leaflet.markercluster.js').always(function () {
+          mountPortfolioMap();
+        });
+      });
+    }
+
+    $(window).one(
+      'scroll.flPortfolioMapLazy mousemove.flPortfolioMapLazy touchstart.flPortfolioMapLazy pointerdown.flPortfolioMapLazy keydown.flPortfolioMapLazy',
+      initPortfolioMapLazy
+    );
+    $mapWrap.one('click.flPortfolioMapLazy', initPortfolioMapLazy);
   }
 
   /**

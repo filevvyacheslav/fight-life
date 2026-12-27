@@ -36,6 +36,20 @@
   background-color: #343332;
 }
 
+/* Статичный фасад карты для мгновенного LCP (плавно скрывается после загрузки живой карты) */
+.portfolio__map-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
 .portfolio__map {
   position: relative;
   z-index: 1;

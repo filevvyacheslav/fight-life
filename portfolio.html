@@ -7,17 +7,15 @@
   <meta name="description" content="Portfolioseite FIGHT LIFE: realisierte Kampfsport-Dojos, MMA-Arenen, funktionale Trainingsstudios und Fitnessstudios in ganz Europa.">
   <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
 
-  <!-- Предзагрузка локальных шрифтов WOFF2 -->
+  <!-- Предзагрузка локальных шрифтов WOFF2 и превью-фасада карты (LCP) -->
   <link rel="preload" href="assets/fonts/overpass-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/fight-life-map-preview.webp" as="image" fetchpriority="high">
 
-  <!-- Критические стили сторонних библиотек для карты -->
-  <link rel="stylesheet" href="assets/plugins/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/plugins/leaflet-markercluster/MarkerCluster.css">
-
-  <!-- Критические стили проекта (первый экран, шапка, хлебные крошки и карта) -->
+  <!-- Критические стили проекта (первый экран, шапка, хлебные крошки и фасад карты;
+       Leaflet CSS и JS подгружаются лениво при первом взаимодействии пользователя) -->
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/header.css">
@@ -341,9 +339,18 @@
           <p class="portfolio__subtitle text-p2">Europäische Sportgerätelieferant für Kampfkunst -Dojos, funktionale Trainingsstudios und Fitnessstudios</p>
         </div>
 
-        <!-- Интерактивная карта Leaflet (идентична блоку на главной странице) -->
+        <!-- Интерактивная карта Leaflet с фасадом-превью для быстрого LCP (ленивая загрузка при первом взаимодействии) -->
         <div class="portfolio__map-wrap">
-          <div class="portfolio__map js-portfolio-map" role="region" aria-label="Interaktive Projektkarte FIGHT LIFE"></div>
+          <img
+            src="assets/img/fight-life-map-preview.webp"
+            alt="Interaktive Projektkarte FIGHT LIFE — Europa"
+            class="portfolio__map-preview js-portfolio-map-preview"
+            width="1312"
+            height="600"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <div class="portfolio__map js-portfolio-map" data-lazy-map="true" role="region" aria-label="Interaktive Projektkarte FIGHT LIFE"></div>
 
           <!-- WP: массив объектов портфолио (выводить через wp_json_encode) -->
           <script type="application/json" class="js-portfolio-map-data">
@@ -860,10 +867,8 @@
   </div>
   <!-- /МОДАЛЬНОЕ ОКНО: Галерея объекта портфолио -->
 
-  <!-- Сторонние плагины (локально; Swiper подгружается лениво при первом клике на карточку) -->
+  <!-- Сторонние плагины (локально; Leaflet и Swiper подгружаются лениво при первом взаимодействии) -->
   <script src="assets/plugins/jquery/jquery.min.js" defer></script>
-  <script src="assets/plugins/leaflet/leaflet.js" defer></script>
-  <script src="assets/plugins/leaflet-markercluster/leaflet.markercluster.js" defer></script>
 
   <!-- Скрипты проекта -->
   <script src="assets/js/sprite-fallback.js" defer></script>
