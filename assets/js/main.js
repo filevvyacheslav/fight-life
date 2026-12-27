@@ -2021,7 +2021,26 @@
 
     var mainSwiper = null;
     var thumbsSwiper = null;
+    var swiperLoadPromise = null;
     var $lastTrigger = null;
+
+    // Ленивая однократная подгрузка Swiper при первом открытии лайтбокса (строго через jQuery)
+    function ensureSwiperLoaded(onReady) {
+      if (typeof window.Swiper !== 'undefined') {
+        onReady();
+        return;
+      }
+
+      if (!swiperLoadPromise) {
+        swiperLoadPromise = $.getScript('assets/plugins/swiper/swiper-bundle.min.js');
+      }
+
+      swiperLoadPromise.done(function () {
+        if ($modal.hasClass('is-open')) {
+          onReady();
+        }
+      });
+    }
 
     function lockScroll() {
       var scrollbarW = window.innerWidth - $(document.documentElement).prop('clientWidth');
@@ -2157,7 +2176,10 @@
 
       lockScroll();
       $modal.addClass('is-open').attr('aria-hidden', 'false').stop(true, true).fadeIn(200, function () {
-        initSwipers(images.length);
+        ensureSwiperLoaded(function () {
+          destroySwipers();
+          initSwipers(images.length);
+        });
         $modal.find('.js-portfolio-lightbox-close').trigger('focus');
       });
     }

@@ -13,20 +13,28 @@
   <link rel="preload" href="assets/fonts/overpass-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/overpass-black.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Стили сторонних библиотек (Swiper для лайтбокса, Leaflet + MarkerCluster для карты) -->
-  <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css">
+  <!-- Критические стили сторонних библиотек для карты -->
   <link rel="stylesheet" href="assets/plugins/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/plugins/leaflet-markercluster/MarkerCluster.css">
 
-  <!-- Стили проекта (только модули, используемые на странице «Портфолио») -->
+  <!-- Критические стили проекта (первый экран, шапка, хлебные крошки и карта) -->
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/breadcrumbs.css">
-  <link rel="stylesheet" href="assets/css/service.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
-  <link rel="stylesheet" href="assets/css/footer.css">
-  <link rel="stylesheet" href="assets/css/modal.css">
+
+  <!-- Некритичные стили (подвал, лайтбокс, слайдер Swiper): не блокируют отрисовку -->
+  <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/service.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/footer.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/modal.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="assets/plugins/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/service.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/modal.css">
+  </noscript>
 </head>
 <body>
 
@@ -462,6 +470,7 @@
                     height="960"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -495,6 +504,7 @@
                     height="800"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -528,6 +538,7 @@
                     height="683"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -561,6 +572,7 @@
                     height="960"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -594,6 +606,7 @@
                     height="766"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -627,6 +640,7 @@
                     height="854"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -660,6 +674,7 @@
                     height="960"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -693,6 +708,7 @@
                     height="851"
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   >
                   <span class="portfolio-card__overlay" aria-hidden="true">
                     <span class="portfolio-card__zoom chamfer-both">
@@ -844,9 +860,8 @@
   </div>
   <!-- /МОДАЛЬНОЕ ОКНО: Галерея объекта портфолио -->
 
-  <!-- Сторонние плагины (локально) -->
+  <!-- Сторонние плагины (локально; Swiper подгружается лениво при первом клике на карточку) -->
   <script src="assets/plugins/jquery/jquery.min.js" defer></script>
-  <script src="assets/plugins/swiper/swiper-bundle.min.js" defer></script>
   <script src="assets/plugins/leaflet/leaflet.js" defer></script>
   <script src="assets/plugins/leaflet-markercluster/leaflet.markercluster.js" defer></script>
 
