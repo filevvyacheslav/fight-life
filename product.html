@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Убрать при переносе на рабочий домен WordPress -->
+  <meta name="robots" content="noindex, nofollow">
   <title>FL-Amateur-Hochkäfig — Martial Arts Equipment | FIGHT LIFE</title>
   <meta name="description" content="FL-Amateur-Hochkäfig (SKU: A00001) von FIGHT LIFE — professioneller MMA-Podestkäfig mit individuellen Optionen, Polsterung und schlüsselfertiger Ausstattung.">
   <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
@@ -44,7 +46,7 @@
         <nav class="header-nav" aria-label="Hauptnavigation">
           <ul class="header-nav__list">
             <li class="header-nav__item">
-              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+              <a href="about.html" class="header-nav__link js-nav-link">Über uns</a>
             </li>
             <li class="header-nav__item">
               <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
@@ -53,7 +55,7 @@
               <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
             </li>
             <li class="header-nav__item">
-              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere Kunden</a>
             </li>
             <li class="header-nav__item">
               <a href="portfolio.html" class="header-nav__link js-nav-link">Portfolio</a>
@@ -251,22 +253,22 @@
 
         <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
         <div class="header__actions">
-          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 4 Artikel">
             <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
               <use href="assets/img/sprite.svg#icon-cart"></use>
             </svg>
             <span class="header-action__label">Warenkorb</span>
             <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
-            <span class="header-action__badge js-header-badge">5</span>
+            <span class="header-action__badge js-header-badge">4</span>
           </a>
 
-          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 6 Artikel">
             <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
               <use href="assets/img/sprite.svg#icon-heart"></use>
             </svg>
             <span class="header-action__label">Merkliste</span>
             <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
-            <span class="header-action__badge js-header-badge">72</span>
+            <span class="header-action__badge js-header-badge">6</span>
           </a>
 
           <a href="#login" class="header-action" aria-label="Login">
@@ -332,7 +334,7 @@
          - каждая доп. опция .js-product-option хранит цену за единицу в data-option-price;
          - итоговая сумма пересчитывается динамически в initProductPage() (assets/js/main.js).
          ==================================================================== -->
-    <section class="section section--first product js-product-page" data-base-price="110815" aria-labelledby="product-title">
+    <section class="section section--first product js-product-page" data-base-price="11815" aria-labelledby="product-title">
       <div class="container">
 
         <!-- Шапка товара: H1 (стиль H2, по центру) + артикул SKU (слева, отступ 8px) -->
@@ -607,7 +609,7 @@
               <div class="product-purchase">
                 <div class="product-purchase__price">
                   <span class="product-purchase__label text-p4">Preis:</span>
-                  <span class="product-purchase__amount title-h3 js-product-total" aria-live="polite">110 815,00 €</span>
+                  <span class="product-purchase__amount title-h3 js-product-total" aria-live="polite">11.815,00 €</span>
                 </div>
 
                 <div class="product-purchase__actions">
@@ -615,15 +617,15 @@
                   <button
                     type="button"
                     class="product-purchase__cart chamfer-both js-product-add-cart"
-                    data-label-default="IN DEN WARENKORB LEGEN"
-                    data-label-added="IN DEN WARENKORB GELEGT"
+                    data-label-default="In den Warenkorb"
+                    data-label-added="Im Warenkorb"
                     aria-pressed="false"
                   >
                     <span class="product-purchase__cart-inner chamfer-both">
                       <svg class="product-purchase__cart-check" width="14" height="11" aria-hidden="true">
                         <use href="assets/img/sprite.svg#icon-check-thin"></use>
                       </svg>
-                      <span class="js-product-cart-text">IN DEN WARENKORB LEGEN</span>
+                      <span class="js-product-cart-text">In den Warenkorb</span>
                     </span>
                   </button>
 
@@ -732,7 +734,7 @@
 
       <!-- Колонка меню 1 -->
       <nav class="footer__col" aria-labelledby="footer-nav-1">
-        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER FIGHT LIFE</h3>
         <ul class="footer__list">
           <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
           <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>
@@ -795,51 +797,55 @@
 
         <div class="modal__dialog">
           <form class="modal-form js-modal-form" action="#" method="post" novalidate>
+            <input type="hidden" name="form_type" value="callback" class="js-modal-form-type">
 
-            <!-- Шапка окна (WP: тексты настраиваются в ACF / настройках формы) -->
+            <!-- Шапка окна (WP: тексты задаются динамически через data-* триггера или ACF) -->
             <div class="modal-form__head">
-              <h2 id="modal-order-title" class="modal-form__title title-h2">YOUR ORDER</h2>
+              <h2 id="modal-order-title" class="modal-form__title title-h2 js-modal-title">Rückruf anfordern</h2>
               <p class="modal-form__subtitle text-p3">Füllen Sie die Felder aus und nach der Bestätigung wird sich der Manager mit Ihnen in Verbindung setzen, um die Bestellung weiter zu bearbeiten</p>
             </div>
 
             <!-- Поле 1: Имя -->
             <div class="modal-field chamfer-both js-modal-field">
-              <label for="order-name" class="modal-field__label">Ihr Name</label>
               <input
                 id="order-name"
                 type="text"
                 name="name"
+                placeholder=" "
                 class="modal-field__input js-modal-input js-order-name"
                 autocomplete="name"
                 required
               >
+              <label for="order-name" class="modal-field__label">Ihr Name</label>
             </div>
 
-            <!-- Поле 2: Телефон с маской (плагин jquery.inputmask) -->
+            <!-- Поле 2: Телефон с маской (плагин jquery.inputmask; перенос подсказки на 2 строки чистым CSS) -->
             <div class="modal-field chamfer-both js-modal-field">
-              <label for="order-phone" class="modal-field__label">Ihre Telefonnummer (bevorzugt bei WhatsApp)</label>
               <input
                 id="order-phone"
                 type="tel"
                 name="phone"
                 inputmode="tel"
+                placeholder=" "
                 class="modal-field__input js-modal-input js-order-phone js-phone-mask"
                 autocomplete="tel"
                 required
               >
+              <label for="order-phone" class="modal-field__label">Ihre Telefonnummer (bevorzugt per WhatsApp)</label>
             </div>
 
             <!-- Поле 3: E-Mail -->
             <div class="modal-field chamfer-both js-modal-field">
-              <label for="order-email" class="modal-field__label">E-Mail</label>
               <input
                 id="order-email"
                 type="email"
                 name="email"
+                placeholder=" "
                 class="modal-field__input js-modal-input js-order-email"
                 autocomplete="email"
                 required
               >
+              <label for="order-email" class="modal-field__label">E-Mail</label>
             </div>
 
             <!-- Чекбокс согласия с политикой конфиденциальности (по умолчанию выключен) -->
@@ -856,11 +862,11 @@
             <!-- Сообщение об ошибке валидации (по умолчанию скрыто) -->
             <p class="modal-form__error text-p3 js-modal-error" role="alert" aria-live="polite"></p>
 
-            <!-- Сообщение об успешной отправке (заглушка до интеграции AJAX / CF7) -->
+            <!-- Сообщение об успешной отправке (демо-подтверждение до интеграции AJAX / CF7) -->
             <p class="modal-form__success text-p3 js-modal-success" role="status" aria-live="polite"></p>
 
-            <!-- Кнопка отправки (WP: текст кнопки можно менять через настройки формы) -->
-            <button type="submit" class="btn-primary chamfer-both modal-form__submit">URLAUBSANTRAG</button>
+            <!-- Кнопка отправки (текст меняется динамически из data-modal-submit) -->
+            <button type="submit" class="btn-primary chamfer-both modal-form__submit js-modal-submit">Rückruf anfordern</button>
 
           </form>
         </div>

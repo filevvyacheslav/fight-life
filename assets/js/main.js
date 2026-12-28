@@ -275,14 +275,21 @@
         }
       }
 
+      var prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+
       return {
         loop: totalSlides > 1,
-        speed: 650,
+        speed: prefersReducedMotion ? 0 : 650,
         grabCursor: true,
-        autoplay: {
-          delay: 6000,
-          disableOnInteraction: false
-        },
+        autoplay: prefersReducedMotion
+          ? false
+          : {
+              delay: 6000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true
+            },
         navigation: {
           prevEl: $prevBtn.length ? $prevBtn[0] : null,
           nextEl: $nextBtn.length ? $nextBtn[0] : null
@@ -291,6 +298,14 @@
           init: function (swiper) {
             updateCounter(swiper);
             setProgress(0, 0);
+            if (!prefersReducedMotion && swiper.autoplay) {
+              $slider.on('focusin.flHeroA11y touchstart.flHeroA11y', function () {
+                swiper.autoplay.stop();
+              });
+              $slider.on('focusout.flHeroA11y', function () {
+                swiper.autoplay.start();
+              });
+            }
           },
           slideChange: function (swiper) {
             updateCounter(swiper);
@@ -825,10 +840,10 @@
       }
 
       $playBtn.on('click', function () {
-        var src = $.trim(String($card.data('video-src') || ''));
+        var src = $.trim(String($card.data('video-src') || '')) || 'https://www.youtube.com/embed/ib8puJp_0LQ';
         $mount.empty();
 
-        if (src && /\.mp4(\?.*)?$/i.test(src)) {
+        if (/\.mp4(\?.*)?$/i.test(src)) {
           $('<video>', {
             src: src,
             controls: true,
@@ -836,7 +851,7 @@
             playsinline: true,
             'class': 'video-card__embed'
           }).appendTo($mount);
-        } else if (src) {
+        } else {
           var sep = src.indexOf('?') === -1 ? '?' : '&';
           $('<iframe>', {
             src: src + sep + 'autoplay=1&rel=0',
@@ -845,12 +860,6 @@
             allowfullscreen: true,
             'class': 'video-card__embed'
           }).appendTo($mount);
-        } else {
-          // Заглушка до подключения ссылки на видео в WordPress (data-video-src)
-          $('<div class="video-card__placeholder">' +
-            '<p class="title-h3">TOP TEAM SIBERIA — VIDEO</p>' +
-            '<p class="text-p4">Videoquelle wird über WordPress (data-video-src) verbunden.</p>' +
-            '</div>').appendTo($mount);
         }
 
         $card.addClass('is-playing');
@@ -1464,6 +1473,20 @@
       $lastTrigger = $trigger || null;
       ensurePhoneMask($modal);
       resetModalForm($modal);
+
+      // Динамический заголовок, текст кнопки отправки и скрытое поле form_type из data-* триггера
+      var defaultTitle = 'Rückruf anfordern';
+      var defaultSubmit = 'Rückruf anfordern';
+      var defaultType = 'callback';
+
+      var modalTitle = ($trigger && $trigger.attr('data-modal-title')) || defaultTitle;
+      var modalSubmit = ($trigger && $trigger.attr('data-modal-submit')) || defaultSubmit;
+      var formType = ($trigger && $trigger.attr('data-form-type')) || defaultType;
+
+      $modal.find('.js-modal-title').text(modalTitle);
+      $modal.find('.js-modal-submit').text(modalSubmit);
+      $modal.find('.js-modal-form-type').val(formType);
+
       lockBodyScroll();
 
       $modal.addClass('is-open').attr('aria-hidden', 'false').stop(true, true).fadeIn(220, function () {
@@ -1937,14 +1960,14 @@
       }
     }
 
-    // 2. Форматирование цены в стиле «110 815,00 €» и динамический пересчёт
+    // 2. Форматирование цены в едином немецком формате «11.815,00 €» и динамический пересчёт
     var basePrice = parseFloat($page.data('base-price')) || 0;
     var $totalEl = $page.find('.js-product-total');
 
     function formatEuroPrice(value) {
       var fixed = Number(value || 0).toFixed(2);
       var parts = fixed.split('.');
-      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       return intPart + ',' + parts[1] + ' €';
     }
 
@@ -2363,7 +2386,7 @@
     function formatEuro(amount) {
       var fixed = Number(amount || 0).toFixed(2);
       var parts = fixed.split('.');
-      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       return intPart + ',' + parts[1] + ' €';
     }
 
@@ -2401,6 +2424,18 @@
 
         var lineTotal = unitPrice * qty + extrasTotal;
         $item.find('.js-cart-item-price').text(formatEuro(lineTotal));
+
+        // Понятная расшифровка цены единицы, количества и доп. опций
+        var $noteEl = $item.find('.js-cart-item-note');
+        if ($noteEl.length) {
+          var noteText = qty > 1
+            ? (qty + ' × ' + formatEuro(unitPrice))
+            : ('Einzelpreis: ' + formatEuro(unitPrice));
+          if (extrasTotal > 0) {
+            noteText += ' + Zusatzoptionen: ' + formatEuro(extrasTotal);
+          }
+          $noteEl.text(noteText);
+        }
 
         if (id) {
           $summaryList

@@ -170,6 +170,7 @@
 }
 
 .cart-qty__btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,6 +179,17 @@
   color: var(--color-white);
   cursor: pointer;
   transition: color var(--transition-fast);
+}
+
+/* Невидимая область касания по высоте 44px (ширина не перекрывает соседнюю кнопку) */
+.cart-qty__btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 40px;
+  min-height: 44px;
 }
 
 .cart-qty__btn:hover,
@@ -204,6 +216,7 @@
 
 /* Кнопка удаления товара (иконка корзины: 24px ПК / 20px планшет и мобильный, hover красный) */
 .cart-item__remove {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -213,6 +226,17 @@
   color: var(--color-white);
   cursor: pointer;
   transition: color var(--transition-fast);
+}
+
+/* Невидимая область касания 44x44px без визуального увеличения иконки */
+.cart-item__remove::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .cart-item__remove:hover,

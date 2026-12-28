@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Убрать при переносе на рабочий домен WordPress -->
+  <meta name="robots" content="noindex, nofollow">
   <title>Fehler 404 — FIGHT LIFE | Seite nicht gefunden</title>
   <meta name="description" content="Die gesuchte Seite wurde entfernt oder verschoben. Kehren Sie zur Startseite oder zum FIGHT LIFE Katalog zurück.">
   <link rel="icon" href="assets/img/fight-life-logo.svg" type="image/svg+xml">
@@ -33,7 +35,7 @@
         <nav class="header-nav" aria-label="Hauptnavigation">
           <ul class="header-nav__list">
             <li class="header-nav__item">
-              <a href="about.html" class="header-nav__link js-nav-link">Um</a>
+              <a href="about.html" class="header-nav__link js-nav-link">Über uns</a>
             </li>
             <li class="header-nav__item">
               <a href="index.html#team" class="header-nav__link js-nav-link">Team</a>
@@ -42,7 +44,7 @@
               <a href="index.html#vorteile" class="header-nav__link js-nav-link">Vorteile</a>
             </li>
             <li class="header-nav__item">
-              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere kunden</a>
+              <a href="index.html#unsere-kunden" class="header-nav__link js-nav-link">Unsere Kunden</a>
             </li>
             <li class="header-nav__item">
               <a href="portfolio.html" class="header-nav__link js-nav-link">Portfolio</a>
@@ -240,22 +242,22 @@
 
         <!-- Кнопки действий пользователя (WP / WooCommerce: динамические счётчики) -->
         <div class="header__actions">
-          <a href="cart.html" class="header-action" aria-label="Warenkorb, 5 Artikel">
+          <a href="cart.html" class="header-action" aria-label="Warenkorb, 4 Artikel">
             <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
               <use href="assets/img/sprite.svg#icon-cart"></use>
             </svg>
             <span class="header-action__label">Warenkorb</span>
             <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
-            <span class="header-action__badge js-header-badge">5</span>
+            <span class="header-action__badge js-header-badge">4</span>
           </a>
 
-          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 72 Artikel">
+          <a href="wishlist.html" class="header-action" aria-label="Merkliste, 6 Artikel">
             <svg class="header-action__icon" width="26" height="26" aria-hidden="true">
               <use href="assets/img/sprite.svg#icon-heart"></use>
             </svg>
             <span class="header-action__label">Merkliste</span>
             <!-- Для WordPress: класс is-empty скрывает бейдж при значении 0 -->
-            <span class="header-action__badge js-header-badge">72</span>
+            <span class="header-action__badge js-header-badge">6</span>
           </a>
 
           <a href="#login" class="header-action" aria-label="Login">
@@ -313,11 +315,11 @@
     <section class="hero-404 js-hero-404" aria-labelledby="error-404-title">
       <div class="container hero-404__inner">
         <div class="hero-404__content">
-          <h1 id="error-404-title" class="hero-404__title">ОШИБКА 404</h1>
-          <p class="hero-404__subtitle">Страница не найдена.<br>Не злитесь, лучше пните грушу!</p>
+          <h1 id="error-404-title" class="hero-404__title">Seite nicht gefunden</h1>
+          <p class="hero-404__subtitle">Ärgern Sie sich nicht, schlagen Sie lieber auf den Boxsack.</p>
           <div class="hero-404__cta-wrap">
             <!-- WP: ссылка на страницу каталога / архив WooCommerce -->
-            <a href="catalog.html" class="btn-primary chamfer-both hero-404__cta">ПЕРЕЙТИ В КАТАЛОГ</a>
+            <a href="catalog.html" class="btn-primary chamfer-both hero-404__cta">Zum Katalog</a>
           </div>
         </div>
 
@@ -354,7 +356,7 @@
                 >
                 <img
                   src="assets/img/fight-life-404-bag.webp"
-                  alt="Боксёрская груша FIGHT LIFE"
+                  alt="Boxsack FIGHT LIFE"
                   class="hero-404__bag-img hero-404__bag-img--main"
                   width="420"
                   height="1186"
@@ -396,7 +398,7 @@
 
       <!-- Колонка меню 1 -->
       <nav class="footer__col" aria-labelledby="footer-nav-1">
-        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER DAS KAMPFLEBEN</h3>
+        <h3 id="footer-nav-1" class="footer__heading title-h4">ÜBER FIGHT LIFE</h3>
         <ul class="footer__list">
           <li><a href="about.html" class="footer__link text-p4">Über Unternehmen</a></li>
           <li><a href="index.html#team" class="footer__link text-p4">Gründer</a></li>

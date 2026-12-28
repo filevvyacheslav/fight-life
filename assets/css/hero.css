@@ -159,10 +159,15 @@
   transition: color var(--transition-fast);
 }
 
-.hero-nav__arrow::before {
+/* Невидимая область нажатия 44x44px без изменения визуального размера стрелки */
+.hero-nav__arrow::after {
   content: "";
   position: absolute;
-  inset: -8px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .hero-nav__arrow:hover,
